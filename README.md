@@ -14,9 +14,10 @@ npm run build && npm run preview   # 서비스워커까지 확인: http://localh
 마이크와 오프라인 저장은 **HTTPS 또는 localhost** 에서만 됩니다. 휴대폰 시험은 배포 주소로 하세요.
 
 ### GitHub Pages 배포
-1. 공개 저장소의 `main` 에 이 폴더를 올립니다.
-2. Settings → Pages → Source 를 **GitHub Actions** 로 바꿉니다.
-3. Actions 탭에서 `deploy` 를 실행합니다. 모델은 배포 중에 자동으로 받습니다.
+주소: https://4langhago.github.io/aussie-talk/
+
+`main` 에 올리면 GitHub Actions 가 모델을 받아 빌드하고 `gh-pages` 브랜치로 배포합니다.
+Settings → Pages 의 Source 는 "Deploy from a branch / gh-pages" 로 둡니다.
 
 ## 구조
 
