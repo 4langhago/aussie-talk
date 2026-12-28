@@ -1,0 +1,93 @@
+import type { STTSession, STTState } from '../core/types';
+import { NoSpeechEngine, type SpeechService } from '../speech/speech-service';
+import { state } from './state';
+import { $ } from './dom';
+
+const TAP_MS = 300;       // 이보다 짧게 누르면 "켜 두기"로 본다(아이·부모님 배려)
+const MAX_MS = 20000;
+
+export interface MicEvents {
+  onPress(): void;
+  onPartial(text: string): void;
+  onFinal(text: string): void;
+  onProblem(message: string): void;
+}
+
+/** 누르는 동안 듣고, 떼면 번역. 짧게 톡 누르면 다시 누를 때까지 듣는다. */
+export function mountMic(speech: SpeechService, ev: MicEvents) {
+  const btn = $<HTMLButtonElement>('mic'), label = btn.querySelector('span')!;
+  let session: STTSession | null = null;
+  let phase: 'idle' | 'starting' | 'on' | 'closing' = 'idle';
+  let downAt = 0, latched = false, releaseWanted = false, timer = 0;
+
+  const draw = (s?: STTState) => {
+    btn.dataset.s = s ?? '';
+    label.textContent = !s ? state.from.ui.holdToTalk
+      : s === 'preparing' ? '준비 중…'
+      : s === 'recognizing' ? '알아듣는 중…'
+      : latched ? '듣고 있어요 · 다시 누르면 끝' : '듣고 있어요 · 떼면 번역';
+  };
+  const reset = () => { clearTimeout(timer); session = null; phase = 'idle'; latched = releaseWanted = false; draw(); };
+
+  const begin = async () => {
+    phase = 'starting';
+    ev.onPress();
+    try {
+      session = await speech.start(state.from, {
+        onState: (s) => { if (phase !== 'idle') draw(s); },
+        onPartial: (t) => { if (phase === 'on' || phase === 'closing') ev.onPartial(t); },
+      });
+      phase = 'on';
+      if (releaseWanted) { // 마이크 허용 창이 뜬 사이 손을 뗀 경우
+        session.cancel();
+        reset();
+        return ev.onProblem('마이크가 준비됐습니다. 다시 누르고 말해 주세요.');
+      }
+      timer = window.setTimeout(finish, MAX_MS);
+    } catch (e) {
+      reset();
+      const m = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+      ev.onProblem(e instanceof NoSpeechEngine ? '지금은 음성 인식을 쓸 수 없습니다. 왼쪽 위 상태를 눌러 음성팩을 받거나, 키보드의 마이크로 입력해 주세요.'
+        : /not-?allowed|Permission/i.test(m) ? '마이크가 꺼져 있습니다. 휴대폰 설정에서 마이크를 허용해 주세요.'
+        : '마이크를 켜지 못했습니다. 다시 눌러 주세요.');
+    }
+  };
+  const finish = async () => {
+    if (phase !== 'on' || !session) return;
+    phase = 'closing';
+    clearTimeout(timer);
+    const s = session;
+    try {
+      const text = await s.stop();
+      reset();
+      text ? ev.onFinal(text) : ev.onProblem('잘 못 들었습니다. 버튼이 빨간색일 때 말해 주세요.');
+    } catch (e) {
+      console.warn('음성 인식 실패', e);
+      reset();
+      ev.onProblem('알아듣지 못했습니다. 한 번 더 말해 주세요.');
+    }
+  };
+
+  const down = () => {
+    if (phase === 'on' && latched) return void finish();
+    if (phase !== 'idle') return;
+    downAt = performance.now();
+    void begin();
+  };
+  const up = () => {
+    if (phase !== 'starting' && phase !== 'on') return;
+    if (latched) return;
+    if (performance.now() - downAt < TAP_MS) { latched = true; if (phase === 'on') draw('listening'); return; }
+    if (phase === 'starting') { releaseWanted = true; return; }
+    void finish();
+  };
+
+  btn.addEventListener('pointerdown', (e) => { e.preventDefault(); btn.setPointerCapture(e.pointerId); down(); });
+  btn.addEventListener('pointerup', up);
+  btn.addEventListener('pointercancel', up);
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+  btn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); down(); } });
+  btn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') up(); });
+  state.subscribe(() => { if (phase === 'idle') draw(); });
+  draw();
+}

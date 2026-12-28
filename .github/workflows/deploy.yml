@@ -1,0 +1,25 @@
+# main 에 올리면 모델 팩을 받아 빌드하고 GitHub Pages 로 배포한다.
+# 저장소 Settings > Pages > Source 를 "GitHub Actions" 로 한 번 바꿔 둘 것.
+name: deploy
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v4
+        with: { path: .packs-tmp, key: "packs-${{ hashFiles('scripts/fetch-packs.mjs') }}" }
+      - run: npm run packs
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,25 @@
+{
+  "code": "ko",
+  "locale": "ko-KR",
+  "label": "한국어",
+  "enabled": true,
+  "rtl": false,
+  "speechModelId": "moonshine-tiny-ko",
+  "offlinePackUrl": "packs/ko/manifest.json",
+  "phrasebookPath": "phrasebooks/ko.json",
+  "scriptPattern": "[\\u3131-\\u318E\\uAC00-\\uD7A3]",
+  "colloquial": {
+    "기름을 가득": "휘발유를 가득",
+    "기름 가득": "휘발유 가득",
+    "기름을 넣": "휘발유를 넣",
+    "기름 넣": "휘발유 넣",
+    "기름은 어디서 넣": "휘발유는 어디서 넣",
+    "우리 애": "우리 아이",
+    "애기": "아기",
+    "아아 ": "아이스 아메리카노 "
+  },
+  "ui": {
+    "holdToTalk": "누르고 말하기",
+    "speak": "읽어주기"
+  }
+}
