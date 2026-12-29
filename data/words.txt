@@ -1,0 +1,354 @@
+// 문형에 끼워 넣는 단어. 한국어;다른말 | 관사 붙인 영어 | 다른 영어 표현 | 복수형(불규칙일 때만)
+// 셀 수 없는 것은 some 으로 적는다.
+
+# food 주문하는 음식·음료
+커피 | a coffee
+아메리카노;롱블랙 | a long black | americano
+아이스 아메리카노;아아 | an iced long black | iced americano
+라테;라떼;카페라테;카페라떼 | a latte
+아이스 라테;아이스 라떼;아이스라떼 | an iced latte
+카푸치노 | a cappuccino
+플랫 화이트;플랫화이트 | a flat white
+모카 | a mocha
+에스프레소 | an espresso | short black
+핫초코;핫초콜릿 | a hot chocolate
+차;홍차 | a tea | cup of tea
+녹차 | a green tea
+물 | some water
+생수;물병 | a bottle of water | bottled water | bottles of water
+탄산수 | some sparkling water
+수돗물 | some tap water
+콜라 | a Coke | cola
+제로콜라;콜라제로 | a Coke Zero | coke no sugar
+사이다;스프라이트 | a Sprite | lemonade
+주스 | a juice
+오렌지 주스 | an orange juice | oj
+사과 주스 | an apple juice
+우유 | some milk
+맥주 | a beer
+생맥주 | a draught beer | beer on tap
+와인 | a glass of wine | wine | glasses of wine
+레드 와인 | a glass of red wine | red wine;red | glasses of red wine
+화이트 와인 | a glass of white wine | white wine | glasses of white wine
+햄버거;버거 | a burger | hamburger
+치즈버거 | a cheeseburger
+샌드위치 | a sandwich
+피자 | a pizza
+파스타 | a pasta
+스파게티 | a spaghetti
+스테이크 | a steak
+샐러드 | a salad
+수프;스프 | a soup | soup of the day
+피시 앤 칩스;피쉬앤칩스 | the fish and chips
+감자튀김 | some chips | fries;hot chips
+치킨 | some fried chicken
+치킨 너겟;너겟 | some chicken nuggets | nuggets
+미트파이;파이 | a meat pie | pie
+소시지 | a sausage | sausage roll
+핫도그 | a hot dog
+볶음밥 | a fried rice
+밥;공깃밥 | some rice
+국수;쌀국수 | some noodles
+빵 | some bread
+토스트 | some toast
+크루아상;크로와상 | a croissant
+머핀 | a muffin
+케이크 | a piece of cake | cake | pieces of cake
+쿠키 | a cookie | biscuit
+도넛 | a doughnut | donut
+아이스크림 | an ice cream
+팬케이크 | some pancakes
+아침 메뉴 | a breakfast menu
+오믈렛 | an omelette
+어린이 메뉴 | a kids' meal | kids meal
+굴 | some oysters
+새우 | some prawns
+연어 | the salmon
+양고기 | the lamb
+디저트 | a dessert
+
+# ingr 재료·알레르기
+견과류 | some nuts | nuts
+땅콩 | some peanuts | peanut
+아몬드 | some almonds | almond
+캐슈넛 | some cashews | cashew
+호두 | some walnuts | walnut
+우유 | some milk
+유제품 | some dairy | dairy products
+달걀;계란 | some eggs | egg
+밀가루;밀 | some wheat
+글루텐 | some gluten
+콩;대두 | some soy
+참깨;깨 | some sesame | sesame seeds
+새우 | some prawns | prawn;shrimp
+게 | some crab
+조개 | some clams | clam
+갑각류 | some shellfish | crustaceans
+생선 | some fish
+해산물 | some seafood
+복숭아 | some peaches | peach
+키위 | some kiwi fruit | kiwi
+딸기 | some strawberries | strawberry
+토마토 | some tomato | tomatoes
+양파 | some onion | onions
+마늘 | some garlic
+고수 | some coriander | cilantro
+오이 | some cucumber
+버섯 | some mushrooms | mushroom
+피클 | some pickles | pickle
+고추 | some chilli | chili
+치즈 | some cheese
+버터 | some butter
+마요네즈 | some mayonnaise | mayo
+케첩 | some tomato sauce | ketchup
+머스터드 | some mustard
+소스 | some sauce
+소금 | some salt
+설탕 | some sugar
+후추 | some pepper
+얼음 | some ice
+돼지고기 | some pork
+소고기 | some beef
+닭고기 | some chicken
+양고기 | some lamb
+베이컨 | some bacon
+햄 | some ham
+알코올;술 | some alcohol
+페니실린 | some penicillin
+항생제 | some antibiotics
+아스피린 | some aspirin
+이부프로펜 | some ibuprofen | nurofen
+꿀 | some honey
+벌 | some bees | bee stings
+꽃가루 | some pollen
+고양이 | some cats | cat
+
+# item 물건
+빨대 | a straw
+냅킨;휴지 | a napkin | serviette
+물티슈 | some wet wipes
+포크 | a fork
+숟가락;수저 | a spoon
+나이프;칼 | a knife || knives
+젓가락 | some chopsticks
+접시 | a plate
+컵 | a cup
+잔;유리잔 | a glass
+그릇 | a bowl
+봉투;봉지;비닐봉지 | a bag
+메뉴판;메뉴 | a menu
+아기 의자;유아 의자 | a high chair
+수건 | a towel
+비누 | some soap
+샴푸 | some shampoo
+칫솔 | a toothbrush || toothbrushes
+치약 | some toothpaste
+화장지 | some toilet paper
+드라이기;헤어드라이어 | a hairdryer
+다리미 | an iron
+담요;이불 | a blanket
+베개 | a pillow
+옷걸이 | a coat hanger
+슬리퍼 | some slippers
+충전기 | a charger
+어댑터;돼지코;변환 플러그 | a power adaptor | adapter;adaptor
+보조 배터리;보조배터리 | a power bank
+케이블;충전 케이블 | a charging cable | cable
+이어폰 | some earphones
+유심;유심칩;심카드 | a SIM card | sim
+우산 | an umbrella
+우비 | a raincoat
+모자 | a hat
+선글라스 | some sunglasses | sunnies
+선크림;썬크림;자외선차단제 | some sunscreen
+수영복 | a swimsuit | swimmers;bathers
+티셔츠;티 | a T-shirt | t shirt
+바지 | some trousers | pants
+반바지 | some shorts
+치마 | a skirt
+원피스 | a dress
+재킷;자켓;외투;점퍼 | a jacket
+스웨터 | a jumper | sweater
+양말 | some socks
+신발 | some shoes
+운동화 | some sneakers | runners
+장갑 | some gloves
+가방 | a bag
+배낭 | a backpack
+캐리어;여행 가방;여행가방 | a suitcase
+시계 | a watch
+반지 | a ring
+목걸이 | a necklace
+기념품 | a souvenir
+엽서 | a postcard
+자석;마그넷 | a fridge magnet | magnet
+인형 | a soft toy | plush toy
+코알라 인형 | a toy koala
+장난감 | a toy
+영양제;비타민 | some vitamins
+마누카 꿀;마누카꿀 | some manuka honey
+초콜릿 | some chocolate
+과자 | some snacks
+과일 | some fruit
+기저귀 | some nappies | diapers
+분유 | some baby formula | formula
+생리대 | some sanitary pads | pads
+마스크 | a mask
+반창고;밴드 | a band-aid | plaster;bandaid
+체온계 | a thermometer
+진통제 | some painkillers | panadol
+감기약 | some cold medicine
+소화제 | some indigestion medicine
+멀미약 | some motion sickness tablets
+모기약;벌레퇴치제 | some insect repellent | mosquito repellent
+연고 | some ointment
+지갑 | a wallet
+여권 | a passport
+핸드폰;휴대폰;전화기 | a phone | mobile;mobile phone
+카메라 | a camera
+카드;신용카드 | a credit card | card
+열쇠;키 | a key
+카드키;방 키 | a key card | room key
+안경 | some glasses
+신분증 | some photo ID | id;identification
+면허증;운전면허증 | a driver's licence | drivers licence;licence;driver's license
+영수증 | a receipt
+표;티켓 | a ticket
+교통카드;마이키;마이키 카드 | a myki card | myki;travel card
+지도 | a map
+볼펜;펜 | a pen
+종이 | some paper
+유모차 | a pram | stroller
+휠체어 | a wheelchair
+카시트;어린이 카시트 | a child seat | car seat;booster seat
+자전거 | a bike | bicycle
+서핑보드 | a surfboard
+구명조끼 | a life jacket
+골프채 | some golf clubs
+골프공 | some golf balls
+
+# device 고장 나는 것
+에어컨 | the air conditioning | air con;aircon
+히터;난방 | the heater | heating
+텔레비전;티비;티브이;TV | the TV
+리모컨 | the remote control | remote
+냉장고 | the fridge
+샤워기 | the shower
+변기;화장실 | the toilet
+세면대 | the sink
+전자레인지 | the microwave
+세탁기 | the washing machine
+커피 머신;커피머신 | the coffee machine
+전등;불;조명 | the light
+콘센트 | the power point | power outlet
+금고 | the safe
+엘리베이터 | the lift | elevator
+와이파이;인터넷 | the Wi-Fi | internet;wifi
+카드키 | the key card
+핸드폰;휴대폰 | the phone
+기계 | the machine
+
+# place 종류로 찾는 장소
+화장실 | a toilet | bathroom;restroom;toilets
+약국 | a chemist | pharmacy
+병원 | a hospital
+슈퍼;슈퍼마켓;마트 | a supermarket
+편의점 | a convenience store
+식당;음식점 | a restaurant
+한국 식당;한식당 | a Korean restaurant
+카페;커피숍 | a cafe
+빵집 | a bakery || bakeries
+은행 | a bank
+현금인출기;에이티엠;ATM | an ATM | cash machine
+환전소 | a currency exchange | money exchange
+주유소 | a petrol station | servo;gas station
+주차장 | a car park | parking lot
+버스 정류장;버스정류장 | a bus stop
+트램 정류장;트램정류장 | a tram stop
+기차역;역;전철역;지하철역 | a train station | station
+택시 승강장;택시 정류장 | a taxi rank
+쇼핑몰;백화점 | a shopping centre | mall;shopping mall
+시장 | a market
+우체국 | a post office
+경찰서 | a police station
+공원 | a park
+놀이터 | a playground
+해변;해수욕장;바닷가 | a beach
+수영장 | a swimming pool | pool
+호텔 | a hotel
+헬스장 | a gym
+빨래방 | a laundromat
+미용실 | a hairdresser
+서점 | a bookshop
+영화관 | a cinema
+박물관 | a museum
+미술관 | a gallery
+동물원 | a zoo
+교회 | a church
+골프장 | a golf course
+골프 연습장;골프연습장 | a driving range
+안내소;관광안내소;인포메이션 | an information centre | information desk;visitor centre
+서비스 센터 | a service centre
+엘리베이터 | a lift | elevator
+에스컬레이터 | an escalator
+계단 | some stairs | stairs
+출구;나가는 곳 | an exit
+입구 | an entrance
+흡연실;흡연 구역;흡연구역 | a smoking area
+수유실 | a parents' room | parents room;baby change room
+물 마시는 곳;식수대 | a drinking fountain | water fountain;bubbler
+
+# spot 정해진 장소
+공항;멜버른 공항;멜번 공항 | the airport
+아발론 공항;아발론공항 | Avalon Airport
+시내;도심;시티 | the city | city centre;cbd
+호텔 | my hotel | the hotel
+이 호텔 | this hotel
+이 주소 | this address
+여기 | this place
+서던크로스역;서던 크로스 역 | Southern Cross Station
+플린더스 스트리트 역;플린더스역;플린더스 스트리트역 | Flinders Street Station
+페더레이션 스퀘어 | Federation Square | fed square
+퀸 빅토리아 마켓;빅토리아 마켓;퀸빅토리아마켓 | the Queen Victoria Market | queen vic market
+그레이트 오션 로드;그레이트오션로드 | the Great Ocean Road
+십이사도;12사도 | the Twelve Apostles
+필립 아일랜드;필립아일랜드 | Phillip Island
+멜버른 동물원;멜번 동물원 | Melbourne Zoo
+힐스빌 동물원;힐스빌 생추어리 | Healesville Sanctuary
+브라이턴 비치;브라이튼 비치;브라이튼비치 | Brighton Beach | the brighton bathing boxes
+세인트킬다;세인트 킬다;세인트킬다 해변 | St Kilda
+왕립 식물원;보타닉 가든;로열 보타닉 가든 | the Royal Botanic Gardens | botanic gardens;botanical gardens
+멜버른 박물관;멜번 박물관 | the Melbourne Museum
+빅토리아 주립 도서관;주립 도서관 | the State Library
+크라운 카지노;크라운 | Crown Casino | crown
+단데농;단데농 산맥 | the Dandenong Ranges | the dandenongs
+퍼핑빌리;퍼핑 빌리 | Puffing Billy
+야라 밸리;야라밸리 | the Yarra Valley
+차이나타운 | Chinatown
+도클랜즈;도클랜드 | Docklands
+시드니 | Sydney
+오페라 하우스;오페라하우스 | the Opera House
+
+# body 신체
+머리 | a head
+눈 | an eye
+귀 | an ear
+코 | a nose
+목 | a throat | neck
+어깨 | a shoulder
+팔 | an arm
+팔꿈치 | an elbow
+손 | a hand
+손목 | a wrist
+손가락 | a finger
+가슴 | a chest
+배 | a stomach | tummy;belly
+허리;등 | a back
+엉덩이 | a bottom | hip
+다리 | a leg
+무릎 | a knee
+발목 | an ankle
+발 | a foot || feet
+발가락 | a toe
+이;이빨;치아 | a tooth || teeth
+피부 | some skin

@@ -25,6 +25,7 @@ const TENS_RE = new RegExp(`\\b(${TENS.join('|')})(?:[ -](${UNIT.slice(1).join('
 /** 번역 전: 지역 표현과 말로 읽은 금액을 모델이 잘 아는 꼴로 바꾼다. */
 export function standardise(text: string, lang: string) {
   let t = swap(text.replace(/[’‘]/g, "'"), language(lang).colloquial);
+  if (lang === 'ko' && !/\?|나요|까요/.test(t)) t = t.replace(/(?<!제 |우리 |저희 |다른 )아이(가|는) /g, '제 아이$1 '); // 주어가 엉뚱하게 바뀌는 것을 줄인다
   if (lang === 'en') {
     t = t.replace(/,?\s+mate\b/gi, '')
       // forty two -> 42 (단, "seven thirty" 같은 시각은 그대로 둔다)
@@ -41,6 +42,6 @@ export function localise(out: string, source: string, lang: string) {
   let t = swap(out, language(lang).preferred);
   if (lang === 'en' && !/오전|오후|아침|점심|저녁|밤|새벽|낮|[ap]\.?m\b/i.test(source))
     t = t.replace(/\b(\d{1,2})(:\d{2})?\s?[ap]\.?m\b\.?/gi, (_, h, m) => (m ? h + m : `${h} o'clock`));
-  if (lang === 'ko') t = t.replace(/(\d) (?=[가-힣%])/g, '$1'); // "10 분" -> "10분"
+  if (lang === 'ko') t = t.replace(/(^|[.?!] |, )(?:당신은|나는|저는|우리는|당신이) /g, '$1').replace(/당신의 /g, '').replace(/(\d) (?=[가-힣%])/g, '$1'); // "10 분" -> "10분"
   return t;
 }

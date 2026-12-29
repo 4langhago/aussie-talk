@@ -1,11 +1,12 @@
 import index from '../phrasebooks/index.json';
 import type { Suggestion } from './types';
+import { canonEn, canonKo, translateByGrammar } from './grammar';
 
 export interface Phrase { text: string; alt?: string[] }
 type Book = Record<string, Phrase>;
 
 // 앱 번들에 포함되므로 첫 실행부터, 모델을 받기 전에도 오프라인에서 동작한다.
-const files = import.meta.glob<Book>(['../phrasebooks/*.json', '!../phrasebooks/index.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<Book>(['../phrasebooks/*.json', '!../phrasebooks/index.json', '!../phrasebooks/grammar.*.json'], { eager: true, import: 'default' });
 const books = new Map(Object.entries(files).map(([p, b]) => [p.match(/([^/]+)\.json$/)![1], b]));
 const byLocal = new Set<string>(index.spokenByLocal);
 
@@ -16,7 +17,6 @@ export const normalize = (s: string) =>
 
 interface Row { id: string; form: string; norm: string; grams: Set<string> }
 const rows = new Map<string, Row[]>();
-const exact = new Map<string, Map<string, string>>();
 
 function grams(n: string) {
   const g = new Set<string>();
@@ -28,24 +28,76 @@ function table(lang: string) {
   let r = rows.get(lang);
   if (!r) {
     r = [];
-    const ex = new Map<string, string>();
     for (const [id, p] of Object.entries(books.get(lang) ?? {}))
       for (const form of [p.text, ...(p.alt ?? [])]) {
         const norm = normalize(form);
         r.push({ id, form, norm, grams: grams(norm) });
-        ex.set(norm, id);
       }
     rows.set(lang, r);
-    exact.set(lang, ex);
   }
   return r;
 }
 
-/** 완전히 같은 문장일 때만 번역으로 인정한다. */
+const isQ = (s: string) => /\?\s*$/.test(s);
+/** 말투·군말·조동사 차이를 없앤 열쇠. "혹시 화장실 어디 있나요" = "화장실 어디 있어요" */
+const loose = (s: string, lang: string) => lang === 'ko' ? canonKo(s)
+  : lang === 'en' ? canonEn(s).replace(/^(?:could|would|will|may|can) (i|we|you)\b/, 'can $1').replace(/^can i (?:grab|have|get)\b/, 'can i get').replace(/ today$/, '').replace(/\b(?:just|really|actually) /g, '').replace(/[ '.]/g, '') : normalize(s);
+
+/** 열쇠 -> [평서문 id, 의문문 id]. "괜찮아요."와 "괜찮아요?"는 다른 말이다. */
+type Index = Map<string, [string?, string?]>;
+const indexes = new Map<string, { strict: Index; loose: Index }>();
+function indexFor(lang: string) {
+  let x = indexes.get(lang);
+  if (!x) {
+    x = { strict: new Map(), loose: new Map() };
+    const put = (m: Index, k: string, q: boolean, id: string) => {
+      const e = m.get(k) ?? [];
+      e[q ? 1 : 0] ??= id;
+      m.set(k, e);
+    };
+    for (const [id, p] of Object.entries(books.get(lang) ?? {}))
+      for (const f of [p.text, ...(p.alt ?? [])]) {
+        // 영어 alt 는 물음표 없이 적으므로 대표 문장을 따른다
+        const q = lang === 'en' && f !== p.text ? isQ(p.text) || /^(?:what|where|when|how|who|which|why|do|does|did|is|are|can|could|would|have|has|any|need|shall|should)\b/.test(f) : isQ(f);
+        put(x.strict, normalize(f), q, id);
+        put(x.loose, loose(f, lang), q, id);
+      }
+    indexes.set(lang, x);
+  }
+  return x;
+}
+
+/** 문장집에 있는 말이거나 문형에 정확히 맞을 때만 번역으로 인정한다. */
 export function matchExact(text: string, from: string, to: string): string | null {
-  table(from);
-  const id = exact.get(from)!.get(normalize(text));
-  return (id && books.get(to)?.[id]?.text) || null;
+  const x = indexFor(from), q = isQ(text), dot = /[.!]\s*$/.test(text);
+  for (const [m, k] of [[x.strict, normalize(text)], [x.loose, loose(text, from)]] as const) {
+    if (!k) continue;
+    const e = m.get(k);
+    // 부호를 안 쳤거나 음성 인식이 잘못 붙였을 수 있어, 한 가지 뜻뿐이면 그대로 쓴다
+    const id = q ? e?.[1] ?? e?.[0] : dot && /있어요[.!]\s*$/.test(text) ? e?.[0] : e?.[0] ?? e?.[1];
+    const hit = id && books.get(to)?.[id]?.text;
+    if (hit) return hit;
+  }
+  return translateByGrammar(text, from, to);
+}
+
+/** 여러 문장이면 하나씩 찾는다. 못 찾은 조각은 hit 가 null 이고 기기 모델이 맡는다. */
+export function matchPieces(text: string, from: string, to: string): { source: string; hit: string | null }[] {
+  const whole = matchExact(text, from, to);
+  if (whole) return [{ source: text, hit: whole }];
+  const out: { source: string; hit: string | null }[] = [];
+  for (const s of text.match(/[^.?!。？！]+(?:[.?!。？！]+(?=\s|$)|[.?!](?=\S)[^.?!。？！]*)*[.?!。？！]*/g) ?? [text]) {
+    const t = s.trim();
+    if (!t) continue;
+    const hit = matchExact(t, from, to);
+    if (hit) { out.push({ source: t, hit }); continue; }
+    // "네, 창가 자리로 주세요" / "Sorry, we're fully booked": 앞 토막과 뒤 문장이 둘 다 있으면 이어 붙인다
+    const c = t.match(/^([^,]{1,14}),\s*(.+)$/) ?? t.match(/^(안녕하세요|감사합니다|죄송합니다|네|아니요)\s+(.+)$/);
+    const a = c && matchExact(c[1], from, to), b = c && matchExact(c[2], from, to);
+    if (a && b) out.push({ source: t, hit: `${a.replace(/[.]$/, '')}. ${b}` });
+    else out.push({ source: t, hit: null });
+  }
+  return out;
 }
 
 /**

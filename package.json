@@ -6,7 +6,9 @@
   "scripts": {
     "packs": "node scripts/fetch-packs.mjs",
     "dev": "vite --host",
-    "build": "tsc --noEmit && vite build && node scripts/build-sw.mjs",
+    "phrases": "node scripts/build-phrases.mjs",
+    "test": "node scripts/build-phrases.mjs && node scripts/test-phrases.mjs",
+    "build": "npm test && tsc --noEmit && vite build && node scripts/build-sw.mjs",
     "preview": "vite preview --host --port 4173"
   },
   "dependencies": {

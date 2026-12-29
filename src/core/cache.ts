@@ -1,5 +1,5 @@
 /** 번역 결과 로컬 캐시. 메모리 -> IndexedDB. 서버로 보내지 않는다. */
-const DB = 'aussie-talk';
+const DB = 'aussie-talk-2'; // 문장·보정 규칙이 크게 바뀌면 올려서 옛 번역을 버린다
 const STORE = 'translations';
 const MAX = 2000;
 

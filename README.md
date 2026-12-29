@@ -52,6 +52,14 @@ server/       worker.js(선택: 클라우드 번역 프록시)
 
 클라우드는 기본으로 꺼져 있습니다. `server/worker.js` 를 배포하고 `public/config.json` 의 `cloudEndpoint` 에 주소를 넣으면 켜집니다.
 
+## 회화 데이터 늘리기
+
+- `data/phrases.txt` 문장: `한국어;다른 표현 | English;another way`, 현지인이 하는 말은 앞에 `>`
+- `data/words.txt` 문형에 끼우는 단어, `data/patterns.txt` 문형
+- `data/tests.txt` 꼭 맞아야 하는 번역. `npm test` 로 확인하며, 틀리면 배포가 멈춥니다.
+
+앱은 문장집(말투 차이 허용) → 문형 → 기기 모델 순서로 번역합니다.
+
 ## 언어 추가 (예: 일본어)
 
 1. `src/languages/ja.json` 추가(`enabled: true`)

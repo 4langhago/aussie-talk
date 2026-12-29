@@ -139,13 +139,17 @@ function warmModels() {
   const [a, b] = [state.from.code, state.to.code];
   void neural.warmUp(a, b).then(() => neural.warmUp(b, a)).catch(() => { warmed = false; });
 }
+// 새 버전이 깔리면, 대화 중이 아닐 때 한 번 새로 고쳐 바로 적용한다.
+if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => {
+  if (!input.value && !document.querySelector('.card') && !$('mic').dataset.s) location.reload();
+});
 network.start();
 void cloud.init();
 onPackChange(warmModels);
 void refreshPacks();
 idle(() => {
   void warmCache();
-  if (import.meta.env.PROD) void navigator.serviceWorker?.register('sw.js');
+  if (import.meta.env.PROD) void navigator.serviceWorker?.register('sw.js', { updateViaCache: 'none' });
 });
 if (input.value) input.dispatchEvent(new Event('input')); // 스크립트가 뜨기 전에 친 글자 반영
 performance.mark('ready');

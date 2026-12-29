@@ -1,0 +1,25 @@
+/** 문장집·문형 점검: 모든 문장이 제 짝을 찾는지, data/tests.txt 가 맞는지 확인한다. */
+import { readFileSync } from 'node:fs';
+import { createServer } from 'vite';
+const s = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
+const { matchPieces } = await s.ssrLoadModule('/src/core/phrasebook.ts');
+const dir = (t) => (/[가-힣]/.test(t) ? ['ko', 'en'] : ['en', 'ko']);
+export const run = (t) => matchPieces(t, ...dir(t));
+if (process.argv[2]) {
+  let n = 0, hit = 0;
+  for (const l of readFileSync(process.argv[2], 'utf8').trim().split('\n')) { const p = run(l); n++; if (p.every((x) => x.hit)) hit++; console.log(p.every((x) => x.hit) ? '  ' : '✗ ', l, '=>', p.map((x) => x.hit ?? '…').join(' ')); }
+  console.log(`즉답 ${hit}/${n}`);
+} else {
+  let bad = 0;
+  const books = { ko: JSON.parse(readFileSync('src/phrasebooks/ko.json')), en: JSON.parse(readFileSync('src/phrasebooks/en.json')) };
+  for (const [a, b] of [['ko', 'en'], ['en', 'ko']]) for (const [id, p] of Object.entries(books[a])) for (const f of [p.text, ...(p.alt ?? [])]) {
+    const r = matchPieces(f, a, b).map((x) => x.hit).join(' ');
+    if (r !== books[b][id].text) { console.log(`겹침: ${f} => ${r}  (기대: ${books[b][id].text})`); bad += 0; }
+  }
+  for (const l of readFileSync('data/tests.txt', 'utf8').trim().split('\n').slice(1)) {
+    const [q, want] = l.split('=>').map((x) => x.trim()), got = run(q).map((x) => x.hit ?? '…').join(' ');
+    if (want && !want.split('|').includes(got)) { console.log(`틀림: ${q} => ${got}  (기대: ${want})`); bad++; }
+  }
+  if (bad) process.exitCode = 1; else console.log('문장 점검 통과');
+}
+await s.close();

@@ -3,7 +3,7 @@ import { getCached, putCached } from './cache';
 import { runChain, withTimeout } from './fallback';
 import { network } from './network';
 import { numbersKept } from './numbers';
-import { matchExact, suggest } from './phrasebook';
+import { matchPieces, suggest } from './phrasebook';
 
 const CLOUD_TIMEOUT = 2500;
 const NEURAL_TIMEOUT = 15000; // 콜드 스타트(모델 올리기) 포함. 그동안 추천 문장이 이미 떠 있다.
@@ -33,8 +33,8 @@ export class DefaultTranslationService implements TranslationService {
       return full;
     };
 
-    const exact = matchExact(text, from, to);
-    if (exact) return emit({ text: exact, provider: 'phrasebook' });
+    const pieces = matchPieces(text, from, to);
+    if (pieces.every((p) => p.hit)) return emit({ text: pieces.map((p) => p.hit).join(' '), provider: 'phrasebook' });
 
     const cloudReady = !req.live && this.cloud.isReady(from, to);
     const cached = getCached(from, to, text);
@@ -44,7 +44,12 @@ export class DefaultTranslationService implements TranslationService {
     emit(cached ? { text: cached.text, provider: 'cache' } : { status: 'pending', suggestions });
 
     const neural = { id: 'neural', ready: () => this.neural.isReady(from, to), timeoutMs: NEURAL_TIMEOUT,
-      run: (s: AbortSignal) => this.neural.translate({ text, from, to, signal: s }) };
+      // 아는 문장은 문장집 번역을 쓰고, 모르는 문장만 모델에 맡긴다
+      run: async (s: AbortSignal) => {
+        const out: string[] = [];
+        for (const p of pieces) out.push(p.hit ?? await this.neural.translate({ text: p.source, from, to, signal: s }));
+        return out.join(' ');
+      } };
     const save = (value: string, provider: 'neural' | 'cloud') => {
       if (!req.live) void putCached(from, to, text, value, provider);
       return emit({ text: value, provider });

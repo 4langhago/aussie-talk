@@ -7,6 +7,8 @@ import { iosBrowser, mb } from './top-bar';
 import { $, h } from './dom';
 
 const LABEL = { phrasebook: '여행 문장집', cache: '저장된 번역', neural: '기기에서 번역', cloud: '온라인 번역' } as const;
+/** 자동 번역이 틀리면 위험한 말 */
+const HEALTH = /아파|아프|열이 |토했|토할|설사|배탈|알레르기|임신|피가|다쳤|숨을|숨쉬|혈압|당뇨|천식|처방|복용|약을|allerg|medicine|tablet|pill|dose|symptom|pregnan|blood/i;
 const KEEP = 60; // 화면에는 최근 대화만 둔다
 
 export class TalkLog {
@@ -37,7 +39,7 @@ export class TalkLog {
       const src = h('p', { className: 'src', lang: from.locale, dir: from.rtl ? 'rtl' : 'ltr' }, source);
       if (r.status === 'done') {
         const out = h('button', { type: 'button', className: `out${r.text.length > 70 ? ' long' : ''}`, lang: to.locale, dir: to.rtl ? 'rtl' : 'ltr', ariaLabel: `${r.text}. 크게 보기`, onclick: () => this.big(r.text, to) }, r.text);
-        el.replaceChildren(src, out, r.checkNumbers ? h('p', { className: 'note' }, '⚠️ 숫자가 다를 수 있습니다. 원문과 비교해 주세요.') : '', h('div', { className: 'acts' },
+        el.replaceChildren(src, out, r.provider !== 'phrasebook' && r.provider !== 'cloud' && HEALTH.test(source) ? h('p', { className: 'note' }, '⚠️ 건강 관련 문장은 자동 번역이 틀릴 수 있습니다. 아래 병원 버튼의 문장을 쓰거나 짧게 나눠 말해 주세요.') : '', r.checkNumbers ? h('p', { className: 'note' }, '⚠️ 숫자가 다를 수 있습니다. 원문과 비교해 주세요.') : '', h('div', { className: 'acts' },
           h('button', { type: 'button', className: 'main', onclick: () => this.speak(r.text, to) }, '🔊 읽어주기'),
           h('button', { type: 'button', onclick: () => this.speak(source, from) }, '원문 듣기'),
           h('small', {}, `${LABEL[r.provider!]} · ${r.ms < 5 ? '즉시' : `${(r.ms / 1000).toFixed(2)}초`}`)));
@@ -102,7 +104,7 @@ export class TalkLog {
     this.el.replaceChildren(h('div', { className: 'list' }, setup,
       h('h2', {}, state.from.code === HOME ? '처음 건넬 말' : '상대가 자주 하는 말'),
       ...phrasesFor('basic', state.from.code, state.to.code, state.from.code === HOME)
-        .filter((p) => !['yes', 'no', 'hello', 'sorry'].includes(p.id)).slice(0, 5).map((s) => this.row(s))));
+        .slice(0, 5).map((s) => this.row(s))));
   }
 
   private row(s: Suggestion) {
