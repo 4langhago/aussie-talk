@@ -1,4 +1,4 @@
-# 바로통역 (한↔영, 호주 여행용)
+# 바로통역 (한국어 · English · Indonesia)
 
 설치형 웹앱(PWA). 번역과 음성 인식이 휴대폰 안에서 돌아 비행기 모드에서도 동작합니다.
 
@@ -50,13 +50,16 @@ server/       worker.js(선택: 클라우드 번역 프록시)
 | 음성 인식 | 브라우저 실시간 인식 → 음성팩 | 음성팩 → 키보드 받아쓰기 안내 |
 | 읽어주기 | OS 음성(en-AU, ko-KR) | OS 음성(기기에 저장된 것) |
 
-클라우드는 기본으로 꺼져 있습니다. `server/worker.js` 를 배포하고 `public/config.json` 의 `cloudEndpoint` 에 주소를 넣으면 켜집니다.
+온라인 번역은 Gemini(사용자가 앱 설정에 넣은 키, 그 기기에만 저장) → 프록시(`server/worker.js`, 선택) → MyMemory(키 없음, IP 당 하루 한도) 순서로 씁니다. 설정에서 끌 수 있습니다.
+
+마이크를 누르고 있으면 한 문장 통역, 짧게 누르면 말이 끊길 때마다 번역하는 실시간 통역입니다.
 
 ## 회화 데이터 늘리기
 
-- `data/phrases.txt` 문장: `한국어;다른 표현 | English;another way`, 현지인이 하는 말은 앞에 `>`
+- `data/phrases.txt` 문장: `한국어;다른 표현 | English;another way | Bahasa;variasi`, 현지인이 하는 말은 앞에 `>`, 인니어 전용은 `[id]`
 - `data/words.txt` 문형에 끼우는 단어, `data/patterns.txt` 문형
 - `data/tests.txt` 꼭 맞아야 하는 번역. `npm test` 로 확인하며, 틀리면 배포가 멈춥니다.
+- `scripts/simulate.mjs` 대화 시뮬레이션: `printf 'ko>id 얼마예요?\n' | node scripts/simulate.mjs`
 
 앱은 문장집(말투 차이 허용) → 문형 → 기기 모델 순서로 번역합니다.
 
@@ -66,7 +69,7 @@ server/       worker.js(선택: 클라우드 번역 프록시)
 2. `src/phrasebooks/ja.json` 추가(같은 문장 id 사용)
 3. `scripts/fetch-packs.mjs` 에 `mt-ja-en`, `mt-en-ja`, 음성 모델을 넣어 `packs/ja` 생성
 
-언어가 3개가 되면 상단에 선택기가 자동으로 나타납니다. 영어가 끼지 않는 쌍(한↔일)은 영어 경유 번역을 `neural.ts` 에 추가해야 합니다.
+선택기에 자동으로 나타납니다. 영어가 끼지 않는 쌍(한↔일)은 영어를 거쳐 번역합니다. 문형 엔진(`grammar.ts`)은 한·영·인니만 지원합니다.
 
 ## 모델과 라이선스
 

@@ -42,6 +42,7 @@ export function localise(out: string, source: string, lang: string) {
   let t = swap(out, language(lang).preferred);
   if (lang === 'en' && !/오전|오후|아침|점심|저녁|밤|새벽|낮|[ap]\.?m\b/i.test(source))
     t = t.replace(/\b(\d{1,2})(:\d{2})?\s?[ap]\.?m\b\.?/gi, (_, h, m) => (m ? h + m : `${h} o'clock`));
+  if (lang === 'id') t = t.replace(/\b([Rr])upee\b/g, '$1upiah').replace(/\baku\b/g, 'saya').replace(/\bAku\b/g, 'Saya').replace(/\bkau\b/g, 'Anda').replace(/\bKau\b/g, 'Anda').replace(/\b([a-z]{3,}[^\W\d_])ku\b/g, (m, w) => (/^(?:buku|suku|kuku|paku|laku|saku|beku|siku|berlaku|perilaku)$/.test(m) ? m : `${w} saya`));
   if (lang === 'ko') t = t.replace(/(^|[.?!] |, )(?:당신은|나는|저는|우리는|당신이) /g, '$1').replace(/당신의 /g, '').replace(/(\d) (?=[가-힣%])/g, '$1'); // "10 분" -> "10분"
   return t;
 }

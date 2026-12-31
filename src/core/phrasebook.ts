@@ -40,27 +40,25 @@ function table(lang: string) {
   return r;
 }
 
-const isQ = (s: string) => /\?\s*$/.test(s);
+// "열이 나요·떠나요·끝나요"의 나요는 묻는 말이 아니다
+const isQ = (s: string) => /\?\s*$/.test(s) || (/(?:나요|까요|습니까|인가요)[.!\s]*$/.test(s) && !/(?:[이가] ?나요|[떠끝만열]나요|[어생타]나요)[.!\s]*$/.test(s));
 /** 말투·군말·조동사 차이를 없앤 열쇠. "혹시 화장실 어디 있나요" = "화장실 어디 있어요" */
 const loose = (s: string, lang: string) => lang === 'ko' ? canonKo(s)
-  : lang === 'en' ? canonEn(s).replace(/^(?:could|would|will|may|can) (i|we|you)\b/, 'can $1').replace(/^can i (?:grab|have|get)\b/, 'can i get').replace(/ today$/, '').replace(/\b(?:just|really|actually) /g, '').replace(/[ '.]/g, '') : lang === 'id' ? canonId(s).replace(/ /g, '') : normalize(s);
+  : lang === 'en' ? canonEn(s).replace(/^(?:could|would|will|may|can) (i|we|you)\b/, 'can $1').replace(/^can i (?:grab|have|get)\b/, 'can i get').replace(/ today$/, '').replace(/\b(?:just|actually) /g, '').replace(/[ '.]/g, '') : lang === 'id' ? canonId(s).replace(/ /g, '') : normalize(s);
 
-/** 열쇠 -> [평서문 id, 의문문 id]. "괜찮아요."와 "괜찮아요?"는 다른 말이다. */
-type Index = Map<string, [string?, string?]>;
+/** 같은 열쇠를 가진 문장들. "괜찮아요."와 "괜찮아요?"는 다른 말이라 의문문 여부(q)를 함께 둔다. */
+type Index = Map<string, { id: string; q: boolean }[]>;
 const indexes = new Map<string, { strict: Index; loose: Index }>();
 function indexFor(lang: string) {
   let x = indexes.get(lang);
   if (!x) {
     x = { strict: new Map(), loose: new Map() };
-    const put = (m: Index, k: string, q: boolean, id: string) => {
-      const e = m.get(k) ?? [];
-      e[q ? 1 : 0] ??= id;
-      m.set(k, e);
-    };
+    const put = (m: Index, k: string, q: boolean, id: string) => { if (k) m.set(k, [...(m.get(k) ?? []), { id, q }]); };
     for (const [id, p] of Object.entries(books.get(lang) ?? {}))
       for (const f of [p.text, ...(p.alt ?? [])]) {
-        // 영어 alt 는 물음표 없이 적으므로 대표 문장을 따른다
-        const q = lang === 'en' && f !== p.text ? isQ(p.text) || /^(?:what|where|when|how|who|which|why|do|does|did|is|are|can|could|would|have|has|any|need|shall|should)\b/.test(f) : lang === 'id' ? isQ(p.text) : isQ(f);
+        // alt 는 물음표 없이 적으므로 대표 문장을 따른다
+        const q = isQ(f) || (isQ(p.text) && !/[.!]$/.test(f))
+          || (lang === 'en' && f !== p.text && /^(?:what|where|when|how|who|which|why|do|does|did|is|are|can|could|would|have|has|any|need|shall|should)\b/.test(f));
         put(x.strict, normalize(f), q, id);
         put(x.loose, loose(f, lang), q, id);
       }
@@ -71,16 +69,26 @@ function indexFor(lang: string) {
 
 /** 문장집에 있는 말이거나 문형에 정확히 맞을 때만 번역으로 인정한다. */
 export function matchExact(text: string, from: string, to: string): string | null {
-  const x = indexFor(from), q = isQ(text), dot = /[.!]\s*$/.test(text);
+  const x = indexFor(from), asks = isQ(text), states = !asks && /[.!]\s*$/.test(text);
+  const rank = (id: string) => (only[id] ? 2 : 0) + (byLocal.has(id) === (from !== 'ko') ? 1 : 0);
+  let other: string | null = null;
   for (const [m, k] of [[x.strict, normalize(text)], [x.loose, loose(text, from)]] as const) {
-    if (!k) continue;
-    const e = m.get(k);
-    // 부호를 안 쳤거나 음성 인식이 잘못 붙였을 수 있어, 한 가지 뜻뿐이면 그대로 쓴다
-    const id = q ? e?.[1] ?? e?.[0] : dot && /있어요[.!]\s*$/.test(text) ? e?.[0] : e?.[0] ?? e?.[1];
-    const hit = id && books.get(to)?.[id]?.text;
-    if (hit) return hit;
+    const hits = (m.get(k) ?? []).filter((h) => usable(h.id, from, to) && books.get(to)?.[h.id])
+      // 지금 언어 전용 문장, 그다음 말하는 사람(여행자/현지인)에 맞는 문장이 먼저
+      .sort((a, b) => rank(b.id) - rank(a.id));
+    const right = hits.find((h) => h.q === asks);
+    if (right) return books.get(to)![right.id].text;
+    other ??= hits[0]?.id ?? null;
   }
-  return translateByGrammar(text, from, to);
+  const pattern = translateByGrammar(text, from, to);
+  if (pattern) return pattern;
+  if (!other) return null;
+  const requests = /(?:주세요|주시겠어요|싶어요|please|ya)[?.!\s]*$/i;
+  // 물음/평서가 반대인 문장은 뜻이 뒤집히므로 쓰지 않는다(부탁하는 말은 예외).
+  if (asks) return requests.test(books.get(from)![other].text) || requests.test(books.get(to)![other].text) ? books.get(to)![other].text : null;
+  if (states && !requests.test(text)) return null;
+  // 부호 없이 받아쓴 현지인의 말을, 여행자가 묻는 문장으로 옮기지 않는다("jauh" = 멀어요)
+  return from !== 'ko' && !byLocal.has(other) && isQ(books.get(from)![other].text) && from === 'id' && !/\b(?:berapa\w*|apa|siapa|kapan|bagaimana|kenapa|di ?mana|ke ?mana|minta|tolong)\b/i.test(text) ? null : books.get(to)![other].text;
 }
 
 /** 여러 문장이면 하나씩 찾는다. 못 찾은 조각은 hit 가 null 이고 기기 모델이 맡는다. */

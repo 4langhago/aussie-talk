@@ -1,5 +1,5 @@
 import type { LanguagePack } from '../core/types';
-import { ENGINE_URL, hasPackFile, packStatus, readPackFile } from '../core/packs';
+import { ENGINE_URL, fileReady, readPackFile } from '../core/packs';
 import { RpcWorker } from '../workers/rpc';
 import { RecorderSTT } from './recorder-stt';
 
@@ -13,7 +13,8 @@ export class OnDeviceSTT extends RecorderSTT {
   private engines = new Map<string, Promise<RpcWorker>>();
 
   isReady(lang: LanguagePack) {
-    return !!lang.speechModelId && packStatus('voice').ready && hasPackFile(lang.offlinePackUrl, `${lang.speechModelId}.encoder`);
+    return !!lang.speechModelId && fileReady(ENGINE_URL, 'ort.wasm')
+      && ['encoder', 'decoder', 'tokens'].every((x) => fileReady(lang.offlinePackUrl, `${lang.speechModelId}.${x}`));
   }
   protected prepare(lang: LanguagePack) { this.warmUp(lang).catch(() => {}); } // 말하는 동안 모델을 올린다
   protected async transcribe(pcm: Float32Array<ArrayBuffer>, lang: LanguagePack) {

@@ -20,6 +20,13 @@ if (process.argv[2]) {
     const m = l.match(/^\[(\w+>\w+)\] /), [q, want] = l.replace(/^\[\w+>\w+\] /, '').split('=>').map((x) => x.trim()), got = run(q, m?.[1]).map((x) => x.hit ?? '…').join(' ');
     if (want && !want.split('|').includes(got)) { console.log(`틀림: ${q} => ${got}  (기대: ${want})`); bad++; }
   }
+  const { remainder, norm } = await s.ssrLoadModule('/src/speech/remainder.ts');
+  for (const [sent, all, want] of [
+    ['I would like a coffee with milk', "I'd like a coffee with milk and a sandwich", 'and a sandwich'], ['오만원이에요', '5만 원이에요', ''],
+    ['파란우산을', '파란 우산을 두고 왔습니다', '두고 왔습니다'], ['nice weather', 'Nice weather.', ''], ['fifty five thousand', '55,000', ''],
+    ['lima puluh ribu saja', 'mobilnya sudah menunggu', 'mobilnya sudah menunggu'], ['go to the bank', 'go to the bank and then the bank closes', 'and then the bank closes'],
+    ['No', 'Nobody likes bananas', 'Nobody likes bananas']])
+    if (norm(remainder(all, sent)) !== norm(want)) { console.log(`실시간 자르기 틀림: ${sent} | ${all} => ${remainder(all, sent)}`); bad++; }
   if (bad) process.exitCode = 1; else console.log('문장 점검 통과');
 }
 await s.close();

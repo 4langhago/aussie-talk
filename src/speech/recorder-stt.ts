@@ -21,13 +21,13 @@ export abstract class RecorderSTT implements STTEngine {
     // 실시간 통역: 말이 끊길 때마다 그 부분만 인식해 넘긴다
     const timer = setInterval(() => {
       if (!cb.continuous?.() || !cb.onSegment) return;
-      if (!rec.pausedAfterSpeech(PAUSE_MS) && rec.seconds() < MAX_SECONDS - 2) return;
+      if (!rec.pausedAfterSpeech(PAUSE_MS) && !(rec.seconds() > 10 && rec.pausedAfterSpeech(180)) && rec.seconds() < MAX_SECONDS - 2) return; // 쉬지 않고 말하면 10초 뒤부터는 짧은 틈에서 나눈다
       const chunk = rec.take();
       queue = queue.then(async () => {
         const pcm = await chunk;
         const text = pcm && await this.transcribe(pcm, lang);
         if (text) cb.onSegment!(text);
-      }).catch((e) => console.warn('실시간 인식 실패', e));
+      }).catch((e) => { console.warn('실시간 인식 실패', e); cb.onMiss?.(); });
     }, 150);
     return {
       cancel: () => { clearInterval(timer); void rec.stop(); },

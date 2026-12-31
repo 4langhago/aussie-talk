@@ -9,7 +9,7 @@ import { CloudProvider } from './providers/cloud';
 import { NeuralProvider } from './providers/neural';
 import { SpeechService } from './speech/speech-service';
 import { WebTTS } from './speech/web-tts';
-import { mountMic } from './ui/mic-button';
+import { mountMic, type Pair } from './ui/mic-button';
 import { state } from './ui/state';
 import { TalkLog } from './ui/talk-log';
 import { mountTopBar } from './ui/top-bar';
@@ -24,49 +24,48 @@ const log = new TalkLog(tts, pick);
 const input = $<HTMLTextAreaElement>('input'), send = $<HTMLButtonElement>('send');
 
 // ── 확정 번역 ───────────────────────────────
-let current: AbortController | null = null;
+let lastTurn = 0;
 /** 최근 대화. 온라인 번역이 생략된 주어를 알아듣는 데만 쓰고 저장하지 않는다. */
 const recent: { source: string; target: string }[] = [];
-async function commit(text: string, speakResult: boolean, keep = false) {
+async function commit(text: string, speakResult: boolean, pair: Pair = { from: state.from, to: state.to }) {
   text = text.trim();
   if (!text) return;
   clearChips();
-  if (!keep) current?.abort(); // 실시간 통역에서는 앞 문장 번역을 끊지 않는다
-  const ctl = (current = new AbortController());
-  const { from, to } = state;
+  const turn = ++lastTurn; // 확정한 문장은 뒤 문장이 와도 끝까지 번역한다
+  const { from, to } = pair;
   const card = log.card(text, from, to);
-  let shown = false;
-  try {
-    const r = await translator.translate({ text, from: from.code, to: to.code, signal: ctl.signal, context: recent.slice(-4) }, (x) => {
-      shown ||= x.status === 'done';
-      card.update(x);
-    });
-    if (r.status !== 'done') return;
-    recent.push({ source: text, target: r.text });
-    if (recent.length > 8) recent.shift();
-    if (speakResult) log.speak(r.text, to);
-  } catch { if (!shown) card.el.remove(); } // 새 문장이 먼저 들어온 경우
+  const r = await translator.translate({ text, from: from.code, to: to.code, context: recent.slice(-4) }, card.update);
+  if (r.status !== 'done') return;
+  recent.push({ source: text, target: r.text });
+  if (recent.length > 8) recent.shift();
+  if (speakResult && turn === lastTurn) log.speak(r.text, to);
 }
 
 function pick(s: Suggestion) {
   clearChips();
   log.dropLive();
   setInput('');
-  current?.abort();
+  lastTurn++;
   const { from, to } = state;
   log.card(s.source, from, to).update({ status: 'done', text: s.target, provider: 'phrasebook', ms: 0, suggestions: [] });
   log.speak(s.target, to);
 }
 
+/** 친 글의 언어로 방향을 정한다. 듣는 중에는 화면의 방향을 바꾸지 않으므로 따로 판단한다. */
+function typedPair(t: string): Pair {
+  const other = detectLanguage(t, [state.from.code, state.to.code]) === state.to.code;
+  return other ? { from: state.to, to: state.from } : { from: state.from, to: state.to };
+}
+
 // ── 입력하는 동안 바로 번역 ─────────────────
 let liveBusy = false, liveDirty = false, debounce = 0, liveCtl: AbortController | null = null;
-let spoken = ''; // 말하는 중인 자막
+let spoken = '', spokenPair: Pair | null = null; // 말하는 중인 자막
 async function live() {
   const text = input.value.trim() || spoken;
   if (liveBusy) { liveDirty = true; return; } // 밀린 중간 입력은 건너뛰고 마지막 것만 번역한다
   if (!text) return log.dropLive();
   liveBusy = true;
-  const { from, to } = state;
+  const { from, to } = input.value.trim() ? typedPair(text) : spokenPair ?? state;
   const ctl = (liveCtl = new AbortController());
   const card = log.card(text, from, to, true);
   await translator.translate({ text, from: from.code, to: to.code, live: true, signal: ctl.signal }, card.update).catch(() => {});
@@ -84,7 +83,7 @@ input.addEventListener('input', () => {
   clearChips();
   // 한글이면 한→영, 영문만 있으면 영→한. 방향 버튼을 누를 필요가 없다.
   const d = detectLanguage(input.value, [state.from.code, state.to.code]);
-  if (d && d !== state.from.code) state.swap();
+  if (d && d !== state.from.code && !document.body.classList.contains('listening')) state.swap();
   clearTimeout(debounce);
   debounce = window.setTimeout(live, 90);
 });
@@ -96,7 +95,7 @@ const submit = () => {
   liveDirty = false;
   setInput('');
   log.dropLive();
-  void commit(text, false);
+  void commit(text, false, typedPair(text));
 };
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); }
@@ -124,10 +123,10 @@ state.subscribe(() => { const c = chips.find((x) => x.id === openChip); if (c) l
 // ── 음성 대화 ───────────────────────────────
 const micEvents = {
   onPress: () => { tts.stop(); tts.unlock(); liveCtl?.abort(); spoken = ''; log.dropLive(); clearChips(); log.show(); },
-  onPartial: (t: string) => { spoken = t; void live(); }, // 말하는 동안에도 번역이 따라 나온다
-  onSegment: (t: string) => { endLive(); void commit(t, false, true); }, // 스피커 소리를 다시 알아듣지 않도록 읽지 않는다
-  onFinal: (t: string) => { endLive(); void commit(t, state.autoSpeak); },
-  onProblem: (m: string) => { endLive(); log.home(); log.say(m); },
+  onPartial: (t: string, p: Pair) => { spoken = t; spokenPair = p; void live(); }, // 말하는 동안에도 번역이 따라 나온다
+  onSegment: (t: string, p: Pair) => { endLive(); void commit(t, false, p); }, // 스피커 소리를 다시 알아듣지 않도록 읽지 않는다
+  onFinal: (t: string, p: Pair) => { endLive(); void commit(t, state.autoSpeak, p); },
+  onProblem: (m: string) => { endLive(); if (!document.body.classList.contains('listening')) log.home(); log.say(m); },
 };
 function endLive() { spoken = ''; liveCtl?.abort(); liveDirty = false; log.dropLive(); }
 document.querySelectorAll<HTMLButtonElement>('.mic').forEach((b, i) => mountMic(b, () => state.sides[i], speech, micEvents));
@@ -135,6 +134,7 @@ document.querySelectorAll<HTMLButtonElement>('.mic').forEach((b, i) => mountMic(
 // ── 키보드가 올라오면 그만큼 화면을 줄인다(iOS) ──
 const vv = window.visualViewport;
 vv?.addEventListener('resize', () => {
+  if (vv.scale > 1.01) return; // 손가락으로 확대한 상태
   document.documentElement.style.setProperty('--h', `${vv.height}px`);
   document.body.classList.toggle('typing', vv.height < screen.height * 0.62 && document.activeElement === input);
   scrollTo(0, 0);
@@ -152,7 +152,7 @@ async function warmModels() {
 }
 // 새 버전이 깔리면, 대화 중이 아닐 때 한 번 새로 고쳐 바로 적용한다.
 if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => {
-  if (!input.value && !document.querySelector('.card') && !$('mics').classList.contains('busy')) location.reload();
+  if (!input.value && !document.querySelector('.card') && !document.body.classList.contains('listening')) location.reload();
 });
 network.start();
 void cloud.init();

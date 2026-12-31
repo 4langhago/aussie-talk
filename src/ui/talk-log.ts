@@ -42,7 +42,7 @@ export class TalkLog {
         el.replaceChildren(src, out, r.provider !== 'phrasebook' && r.provider !== 'cloud' && HEALTH.test(source) ? h('p', { className: 'note' }, '⚠️ 건강 관련 문장은 자동 번역이 틀릴 수 있습니다. 아래 병원 버튼의 문장을 쓰거나 짧게 나눠 말해 주세요.') : '', r.checkNumbers ? h('p', { className: 'note' }, '⚠️ 숫자가 다를 수 있습니다. 원문과 비교해 주세요.') : '', h('div', { className: 'acts' },
           h('button', { type: 'button', className: 'main', onclick: () => this.speak(r.text, to) }, '🔊 읽어주기'),
           h('button', { type: 'button', onclick: () => this.speak(source, from) }, '원문 듣기'),
-          h('small', {}, `${LABEL[r.provider!]} · ${r.ms < 5 ? '즉시' : `${(r.ms / 1000).toFixed(2)}초`}`)));
+          h('small', {}, `${r.limited ? '온라인 한도 초과 · ' : ''}${LABEL[r.provider!]} · ${r.ms < 5 ? '즉시' : `${(r.ms / 1000).toFixed(2)}초`}`)));
       } else {
         const waiting = r.status === 'pending';
         // 미리보기 중 글자가 깜빡이지 않도록 직전 결과를 흐리게 남겨 둔다.
@@ -52,6 +52,7 @@ export class TalkLog {
           h('p', { className: 'note' }, waiting ? '번역하는 중…'
             : r.suggestions.length ? '그대로 번역할 수 없어 비슷한 문장을 찾았습니다. 뜻이 맞는지 보고 고르세요.'
             : packStatus('text').ready ? '번역하지 못했습니다. 문장을 짧게 나눠 다시 입력해 주세요.'
+            : r.online ? '온라인 번역을 지금 쓸 수 없고 번역팩도 없습니다. 왼쪽 위 상태를 눌러 번역팩을 받아 두세요.'
             : '번역팩이 없어 문장집에 있는 말만 됩니다. 왼쪽 위 상태를 눌러 번역팩을 받아 주세요.'),
           ...r.suggestions.map((s) => this.row(s)));
       }

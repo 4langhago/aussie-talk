@@ -6,7 +6,7 @@ import { network } from './network';
 import { numbersKept } from './numbers';
 import { matchPieces, suggest } from './phrasebook';
 
-const CLOUD_TIMEOUT = 5000;
+const CLOUD_TIMEOUT = 6500; // 서비스마다 3초씩, 기기 결과는 LOCAL_HOLD 뒤에 이미 보인다
 const LOCAL_HOLD = 900;
 const NEURAL_TIMEOUT = 15000; // 콜드 스타트(모델 올리기) 포함. 그동안 추천 문장이 이미 떠 있다.
 
@@ -54,7 +54,7 @@ export class DefaultTranslationService implements TranslationService {
       } };
     const save = (value: string, provider: 'neural' | 'cloud') => {
       if (!req.live) void putCached(from, to, text, value, provider);
-      return emit({ text: value, provider });
+      return emit({ text: value, provider, limited: provider === 'neural' && !req.live && !!(this.cloud as { limited?: boolean }).limited });
     };
 
     try {
@@ -80,7 +80,7 @@ export class DefaultTranslationService implements TranslationService {
       return save((await runChain([neural], signal)).value, 'neural');
     } catch (e) {
       if (signal?.aborted) throw e;
-      return emit({ status: 'suggest', suggestions });
+      return emit({ status: 'suggest', suggestions, online: network.online });
     }
   }
 }

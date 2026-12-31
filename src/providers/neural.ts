@@ -1,5 +1,5 @@
 import type { TranslateRequest, TranslationProvider } from '../core/types';
-import { ENGINE_URL, findPair, hasPackFile, packStatus, readPackFile } from '../core/packs';
+import { ENGINE_URL, findPair, hasPackFile, fileReady, readPackFile } from '../core/packs';
 import { RpcWorker } from '../workers/rpc';
 import { localise, standardise } from './polish';
 
@@ -21,7 +21,7 @@ export class NeuralProvider implements TranslationProvider {
     if (findPair(from, to)) return [[from, to]];
     return findPair(from, HUB) && findPair(HUB, to) ? [[from, HUB], [HUB, to]] : null;
   }
-  isReady(from: string, to: string) { return packStatus('text').ready && !!this.route(from, to); }
+  isReady(from: string, to: string) { return !!this.route(from, to)?.every(([a, b]) => fileReady(findPair(a, b)!, `mt-${a}-${b}.model`)) && fileReady(ENGINE_URL, 'bergamot.wasm'); }
   async warmRoute(from: string, to: string) { for (const [a, b] of this.route(from, to) ?? []) await this.warmUp(a, b); }
 
   /** 앱이 뜬 직후 유휴 시간에 미리 올려 두면 첫 번역도 기다리지 않는다. */

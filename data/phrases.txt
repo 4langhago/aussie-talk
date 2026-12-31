@@ -11,9 +11,9 @@
 어린이 메뉴 있나요?;키즈 메뉴 있어요 | Do you have a kids' menu?;do you have a kids menu | Ada menu anak-anak?
 추천 메뉴가 뭐예요?;뭐가 맛있어요;추천해 주세요 | What do you recommend? | Menu apa yang direkomendasikan?
 안 맵게 해 주세요.;맵지 않게 해주세요 | Could you make it not spicy, please? | Tolong jangan pedas, ya.
-견과류 알레르기가 있어요. 이 음식에 견과류가 들어가나요?;견과류 알레르기 있어요;견과류 알레르기가 있어요 | I have a nut allergy. Does this contain nuts?;i have a nut allergy | Saya alergi kacang. Apakah makanan ini mengandung kacang?
+견과류 알레르기가 있어요. 이 음식에 견과류가 들어가나요?;견과류 알레르기 있어요;견과류 알레르기가 있어요 | I have a nut allergy. Does this contain nuts?;i have a nut allergy | Saya alergi kacang-kacangan, termasuk mete dan almond. Apakah makanan ini mengandung kacang?
 땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?;땅콩 알레르기가 있어요;땅콩 알레르기 있어요 | I have a peanut allergy. Does this contain peanuts?;i have a peanut allergy | Saya alergi kacang tanah. Apakah makanan ini mengandung kacang tanah?
-갑각류 알레르기가 있어요. 새우나 게가 들어가나요?;갑각류 알레르기가 있어요 | I have a shellfish allergy. Does this contain prawns or crab?;i have a shellfish allergy | Saya alergi udang dan kepiting. Apakah makanan ini mengandung udang atau kepiting?
+갑각류 알레르기가 있어요. 새우나 게가 들어가나요?;갑각류 알레르기가 있어요 | I have a shellfish allergy. Does this contain prawns or crab?;i have a shellfish allergy | Saya alergi udang dan kepiting. Apakah makanan ini mengandung udang, kepiting, atau terasi?
 플랫 화이트 한 잔 주세요.;플랫화이트 하나 주세요 | One flat white, please.;can i get a flat white | Minta satu flat white.
 얼음 넣은 롱블랙 주세요.;아이스 아메리카노 주세요;아아 주세요 | An iced long black, please.;iced long black please | Minta satu es americano.
 물 좀 주세요. 그냥 수돗물이면 돼요.;물 주세요;물 좀 주세요 | Could we have some tap water, please?;can i have some water;tap water please | Boleh minta air putih?
@@ -47,7 +47,7 @@
 아이가 먹기에 괜찮아요?;아이도 먹을 수 있어요? | Is it OK for kids?;is this suitable for children | Ini cocok untuk anak-anak?
 양이 많아요?;양이 얼마나 돼요? | Is it a big serve?;how big is the serve | Porsinya besar?
 몇 명이 먹을 수 있어요?;몇 인분이에요? | How many people does it serve? | Ini untuk berapa orang?
-같이 나눠 먹을게요.;나눠 먹을 거예요. | We're going to share. | Kami mau makan bersama, berbagi.
+같이 나눠 먹을게요.;나눠 먹을 거예요. | We're going to share. | Ini mau kami makan bareng-bareng.
 앞접시 좀 주세요.;접시 하나 더 주세요. | Could we have some extra plates, please?;can we get some share plates | Boleh minta piring tambahan?
 젓가락 있어요?;젓가락 주세요. | Do you have any chopsticks? | Ada sumpit?
 아기 의자 있어요?;유아용 의자 있나요? | Do you have a high chair? | Ada kursi bayi?
@@ -69,16 +69,16 @@
 좀 더 익혀 주세요.;더 구워 주세요. | Could you cook it a bit more, please? | Tolong dimasak lebih matang lagi.
 이거 다시 데워 주세요.;데워 주세요. | Could you heat this up, please? | Tolong dipanaskan, ya.
 머리카락이 들어 있어요.;음식에서 머리카락이 나왔어요. | There's a hair in my food. | Ada rambut di makanan saya.
-주문한 게 아직 안 나왔어요.;음식이 아직 안 나왔어요.;아직 안 나왔어요. | Our food hasn't come yet.;our order hasn't come out yet | Pesanan kami belum datang.
+주문한 게 아직 안 나왔어요.;아까 주문한 거 아직 안 나왔어요.;음식이 아직 안 나왔어요.;아직 안 나왔어요. | Our food hasn't come yet.;our order hasn't come out yet | Pesanan kami belum datang.
 얼마나 더 걸려요? | How much longer will it be? | Berapa lama lagi?
-제가 시킨 게 아니에요.;이거 안 시켰어요.;저희가 주문한 게 아니에요. | This isn't what I ordered.;i didn't order this | Ini bukan pesanan saya.
+제가 시킨 게 아니에요.;이거 안 시켰어요.;이거 우리가 시킨 거 아니에요.;저희가 주문한 게 아니에요. | This isn't what I ordered.;i didn't order this | Ini bukan pesanan saya.
 주문을 바꿔도 돼요?;주문 바꾸고 싶어요. | Can I change my order? | Boleh ganti pesanan?
 주문 취소할 수 있어요?;주문 취소해 주세요. | Can I cancel my order? | Boleh batalkan pesanan?
-남은 거 싸 주세요.;남은 음식 포장해 주세요. | Could we have a takeaway container for the rest, please?;can i get this to go | Tolong sisanya dibungkus, ya.
+남은 거 싸 주세요.;남은 거 포장해 주세요.;남은 음식 포장해 주세요. | Could we have a takeaway container for the rest, please?;can i get this to go | Tolong sisanya dibungkus, ya.
 이거 어떻게 먹어요? | How do you eat this? | Ini cara makannya bagaimana?
-배고파요. | I'm hungry. | Saya lapar.
+배고파요.;배가 고파요. | I'm hungry. | Saya lapar.
 배불러요.;배가 불러요. | I'm full. | Saya sudah kenyang.
-목말라요. | I'm thirsty. | Saya haus.
+목말라요.;목이 말라요. | I'm thirsty. | Saya haus.
 다 먹었어요.;다 먹었습니다. | We've finished, thanks. | Kami sudah selesai, terima kasih.
 치워 주세요.;접시 치워 주세요. | Could you clear the table, please? | Tolong mejanya dibereskan, ya.
 아직 먹고 있어요. | We're still eating, thanks. | Kami masih makan.
@@ -95,7 +95,7 @@
 > 주문하시겠어요?;주문하실 준비 되셨어요? | Are you ready to order?;ready to order;can i take your order;what can i get you;what can i get for you;what'll it be;what are you having;what would you like | Sudah mau pesan?
 > 음료부터 드릴까요? | Can I get you a drink to start?;anything to drink;can i get you something to drink;would you like something to drink;can i get you any drinks;any drinks | Mau pesan minum dulu?
 > 음식은 입에 맞으세요? | How is everything?;how's everything;how's it all tasting;how's the food;is everything ok;how was everything;how was your meal | Bagaimana makanannya?
-> 다 드셨어요? | Are you finished?;are you done;are you still working on that;have you finished;can i take that;all done;can i clear these | Sudah selesai makannya?
+> 다 드셨어요? | Are you finished?;are you done;are you still working on that;have you finished;all done;can i clear these | Sudah selesai makannya?
 > 디저트 드시겠어요? | Would you like any dessert?;would you like to see the dessert menu;any dessert | Mau pesan pencuci mulut?
 > 편한 자리에 앉으세요. | Take a seat anywhere you like.;sit anywhere you like;grab a seat anywhere;sit wherever you like | Silakan duduk di mana saja.
 > 자리에 앉아 계시면 가져다드릴게요. | Take a seat and we'll bring it out to you.;have a seat and we'll bring it over | Silakan duduk, nanti kami antar.
@@ -112,7 +112,7 @@
 > 그 메뉴는 다 떨어졌어요. | Sorry, we've run out of that.;we're out of that;that's sold out;we've sold out of that | Maaf, yang itu sudah habis.
 > 오늘은 그 메뉴가 없어요. | That's not on the menu today.;we don't have that today | Hari ini menu itu tidak ada.
 > 따로 계산은 안 돼요. | We don't split bills, sorry.;we don't do separate bills;we can't split the bill;no split bills | Maaf, tidak bisa bayar terpisah.
-> 음식이 곧 나와요. | Your food won't be long.;it won't be long;it's on its way;it's coming | Sebentar lagi makanannya datang.
+> 음식이 곧 나와요. | Your food won't be long. | Sebentar lagi makanannya datang.
 > 맛있게 드세요. | Enjoy!;enjoy your meal;enjoy your food | Selamat makan!
 > 접시가 뜨거우니 조심하세요. | Careful, the plate is hot.;watch out the plate's hot;hot plate | Hati-hati, piringnya panas.
 > 감자튀김하고 샐러드가 같이 나와요. | It comes with chips and salad.;that comes with chips and salad | Sudah termasuk kentang goreng dan salad.
@@ -137,12 +137,12 @@
 반만 주세요. | Just half, please. | Setengah saja, ya.
 따로 담아 주세요. | Could you pack them separately, please? | Tolong dibungkus terpisah, ya.
 > 크림 넣어 드릴까요? | Do you want cream with that?;would you like cream with that | Mau pakai krim?
-> 그거 하나만 드릴까요? | Just that one?;just the one;just the coffee | Yang itu saja?
+> 그거 하나만 드릴까요? | Just that one?;just the coffee | Yang itu saja?
 > 음식이 15분 정도 걸려요. | It'll be about 15 minutes on the food. | Makanannya sekitar 15 menit.
 > 매니저를 불러 드릴게요. | I'll grab the manager for you.;i'll get the manager | Saya panggilkan manajernya.
 > 곧 마감이에요. | We're closing soon.;we're about to close | Sebentar lagi kami tutup.
 > 주방이 이미 마감했어요. | Sorry, the kitchen has closed.;the kitchen's already closed | Maaf, dapurnya sudah tutup.
-와인 한 잔 추천해 주세요.;와인 추천해 주세요. | Could you recommend a wine? | Ada rekomendasi anggur?
+와인 한 잔 추천해 주세요.;와인 추천해 주세요. | Could you recommend a wine? | Ada rekomendasi wine?
 저녁 먹기 좋은 곳 추천해 주세요.;맛집 추천해 주세요.;괜찮은 식당 추천해 주세요. | Could you recommend a good place for dinner? | Ada rekomendasi tempat makan malam yang enak?
 치즈 많이 넣어 주세요. | Extra cheese, please. | Minta tambah keju, ya.
 > 테이블이 준비됐어요. | Your table's ready.;your table is ready now | Mejanya sudah siap.
@@ -152,10 +152,34 @@
 [id] 생수로 주세요. 뚜껑 안 딴 걸로요.;밀봉된 생수 주세요. | A sealed bottle of water, please. | Air mineral yang masih segel, ya.
 [id] 이 얼음은 정수로 만든 거예요?;얼음 먹어도 돼요? | Is the ice made from purified water? | Es batunya dari air matang?
 > [id] 매운 거 괜찮으세요?;맵게 해 드릴까요? | Do you want it spicy? | Mau pedas?;pakai sambal;pedas atau tidak;pakai cabe
-> [id] 세금하고 봉사료는 별도예요. | Tax and service are not included. | Belum termasuk pajak dan servis.;belum termasuk pajak
-> [id] 물은 찬 거 드릴까요, 미지근한 거 드릴까요? | Cold or room temperature water? | Airnya dingin atau biasa?;dingin atau biasa;es atau panas;mau es atau panas
+> [id] 세금하고 봉사료는 별도예요. | Tax and service are not included. | Belum termasuk pajak dan servis.
+> [id] 물은 찬 거 드릴까요, 미지근한 거 드릴까요? | Cold or room temperature water? | Airnya dingin atau biasa?;dingin atau biasa
+> [id] 매워요. | It's spicy. | Ini pedas.;pedas
+핫초코는 너무 뜨겁지 않게 해 주세요. | Could you make the hot chocolate not too hot, please? | Tolong cokelatnya jangan terlalu panas, ya.
+안 매운 거 있어요?;안 매운 메뉴 있어요? | Do you have anything that's not spicy? | Ada yang tidak pedas?
+우유 대신 두유로 주세요.;두유로 바꿔 주세요. | With soy milk instead, please. | Pakai susu kedelai saja, ya.
+땅콩 안 들어가죠?;이거 땅콩 안 들어가죠?;땅콩 안 들어가요? | There are no peanuts in this, are there? | Ini tidak ada kacang tanahnya, kan?
+이거 매워요.;매워요. | This is spicy. | Ini pedas.
+> 제가 알아야 할 알레르기가 있으세요? | Any allergies I should know about?;any allergies we should know about;any food allergies | Ada alergi makanan?
+> 다 드셨어요, 아니면 아직 드시는 중이세요? | Are you still working on that or can I take it?;are you finished with that or still going | Sudah selesai atau masih makan?
+이거 안 맵게 해 주세요.;안 맵게요. | Could you make this not spicy, please? | Yang ini jangan pedas, ya.
+아이가 먹을 거라서 고추 빼 주세요.;아이가 먹을 거니까 고추 빼 주세요. | It's for a child, no chilli please. | Ini untuk anak, tolong jangan pakai cabai.
+땅콩이 들어가면 절대 안 돼요.;땅콩 들어가면 안 돼요. | It must not contain any peanuts. | Tolong jangan sampai ada kacang tanah sama sekali.
+> [id] 뭐 드시겠어요?;뭐 주문하시겠어요? | What would you like? | Mau pesan apa?;mau pesan apa kak;mau makan apa
+> [id] 음료는 뭐로 드릴까요? | What would you like to drink? | Minumnya apa?;minumnya mau apa;mau minum apa
+> [id] 닭고기는 떨어지고 생선만 있어요. | We're out of chicken, only fish left. | Ayamnya habis, tinggal ikan.
+> [id] 밥도 드릴까요? | Would you like rice with it? | Pakai nasi atau tidak?;pakai nasi;mau pakai nasi
+> [id] 지금 만들고 있으니 조금만 기다려 주세요. | It's being cooked, just a moment. | Tunggu sebentar, ya, lagi dimasak.;masih dimasak
+> [id] 안 매워요. | It's not spicy. | Tidak pedas.;ini tidak pedas;tidak pedas kok
+> [id] 차가운 거요, 뜨거운 거요? | Iced or hot? | Es atau panas?;mau es atau panas;yang dingin atau yang panas
+> [id] 세금은 별도예요. | Tax is not included. | Belum termasuk pajak.
+[id] 물 주세요.;물 좀 주세요. | Could we have some bottled water, please? | Boleh minta air mineral?
+이만 할게요. | That's all for now, thanks. | Cukup, terima kasih.
 
 # transport 🚋 교통 | 대중교통·길 묻기
+이번 트램 어디서 타요?;이번 버스 어디서 타요? | Where do I catch this one? | Yang ini naiknya dari mana?
+여권 있어요.;여권 여기 있어요. | I have my passport here. | Paspor saya ada.
+보조 배터리 있어요.;네, 보조 배터리 있어요. | I have a power bank. | Saya bawa power bank.
 가장 가까운 역이 어디예요?;기차역이 어디예요;역이 어디예요 | Where's the nearest train station?;where is the train station | Stasiun kereta terdekat di mana?
 트램 정류장이 어디예요?;트램 어디서 타요 | Where's the tram stop?
 이거 시내로 가나요?;시내 가나요;이 트램 시내 가요 | Does this go to the city?;does this tram go to the city | Ini ke pusat kota?
@@ -165,10 +189,10 @@
 이 주소로 가 주세요.;여기로 가 주세요 | Could you take me to this address, please?;take me here please | Tolong antar ke alamat ini.
 거기까지 얼마나 걸려요?;얼마나 걸려요 | How long does it take to get there?;how long does it take | Ke sana berapa lama?
 걸어갈 수 있는 거리예요?;걸어갈 수 있어요 | Is it within walking distance?;can i walk there | Bisa jalan kaki ke sana?
-여기서 내려 주세요.;여기 세워 주세요 | Could you drop us off here, please?;stop here please | Tolong turunkan kami di sini.
+여기서 내려 주세요.;여기 세워 주세요;여기서 세워 주세요 | Could you drop us off here, please?;stop here please | Tolong turunkan kami di sini.
 공항까지 어떻게 가요?;공항 어떻게 가요;공항에 가고 싶어요 | How do I get to the airport? | Bagaimana cara ke bandara?
 길을 잃었어요. 도와주시겠어요?;길을 잃었어요;길을 잃어버렸어요 | I'm lost. Could you help me, please?;i am lost | Saya tersesat. Bisa bantu saya?
-화장실이 어디예요?;화장실 어디 있어요;화장실 어디에요 | Where are the toilets, please?;where is the toilet;where's the bathroom | Toilet di mana?
+화장실이 어디예요?;화장실 어디 있어요;화장실 어디에요;여기 화장실 어디예요 | Where are the toilets, please?;where is the toilet;where's the bathroom | Toilet di mana?
 우버 타는 곳이 어디예요?;우버 어디서 타요 | Where's the rideshare pick-up area?;where is the uber pick up | Tempat jemput Grab atau Gojek di mana?
 주유소가 어디예요?;가까운 주유소가 어디예요 | Where's the nearest petrol station?;where is the petrol station;where's the servo | Pom bensin terdekat di mana?
 > 다음 정류장에서 내리세요. | You need to get off at the next stop.;get off at the next stop | Turun di halte berikutnya.
@@ -288,8 +312,46 @@
 > [id] 도착했어요.;저 도착했습니다. | I've arrived. | Saya sudah sampai.;sudah di lokasi;saya sudah di depan;sudah sampai
 > [id] 지도 위치로 가면 되나요?;앱에 나온 위치 맞으세요? | Is the pin location correct? | Sesuai titik, ya?;sesuai aplikasi;sesuai map
 > [id] 잠깐만 기다려 주세요. 차가 막혀요. | Please wait, I'm stuck in traffic. | Tunggu sebentar ya, lagi macet.;masih macet
-> [id] 잔돈이 없어요. | I don't have change. | Tidak ada kembalian.;tidak ada uang kecil;uang pas saja
+> [id] 잔돈이 없어요. | I don't have change. | Tidak ada kembalian.;tidak ada uang kecil;tidak ada uang kembalian
 > [id] 택시 필요하세요? | Need a taxi? | Taksi, Pak?;taksi;mau taksi;transport;butuh taksi
+여기서 내려야 해요?;여기서 내려야 돼요? | Do we need to get off here? | Kami harus turun di sini?
+여기서 내려요.;여기서 내리면 돼요. | We get off here. | Kita turun di sini.
+짐이 네 개인데 트렁크에 다 들어갈까요? | We have four bags. Will they all fit in the boot? | Kami ada empat koper. Muat semua di bagasi?
+비행기 시간이 얼마 안 남았어요. | We don't have much time before our flight. | Pesawat kami sebentar lagi berangkat.
+짐 두 개 부칠 거예요.;가방 두 개 부칠게요. | We're checking in two bags. | Kami mau masukkan dua koper ke bagasi.
+두 개는 부치고 두 개는 들고 탈게요. | We'll check in two bags and carry two on. | Dua masuk bagasi, dua lagi dibawa ke kabin.
+가방 무게가 초과됐어요?;무게 초과예요? | Is my bag overweight? | Koper saya kelebihan berat?
+가족이 같이 앉을 수 있게 해 주세요.;가족끼리 같이 앉고 싶어요. | Could we sit together as a family, please? | Tolong kami sekeluarga duduk bersebelahan, ya.
+창가 자리로 바꿀 수 있어요?;창가 좌석으로 바꿔 주세요. | Could I change to a window seat? | Bisa pindah ke kursi dekat jendela?
+이거 기내에 들고 타도 돼요? | Can I take this on board? | Ini boleh dibawa ke kabin?
+이 물 가지고 들어가도 돼요?;물 가지고 들어가도 돼요? | Can I take this water through? | Air ini boleh dibawa masuk?
+제가 직접 쌌어요.;짐은 제가 직접 쌌어요. | I packed it myself. | Saya sendiri yang mengemasnya.
+신발 벗어야 돼요?;신발 벗어야 되나요? | Do I need to take my shoes off? | Sepatunya harus dilepas?
+멀어요. | It's far. | Jauh.
+가까워요. | It's close. | Dekat.
+> 오늘 어디로 가세요? | Where are you flying today?;where are you flying to today;where are you off to today | Hari ini terbang ke mana?
+> 부치실 짐이 몇 개예요? | How many bags are you checking in?;how many bags are you checking;any bags to check in | Berapa koper yang masuk bagasi?
+> 가방이 3킬로 초과됐어요. | Your bag is three kilos over.;you're three kilos over;it's three kilos over | Kopernya kelebihan tiga kilo.
+> 보조 배터리나 리튬 배터리 있으세요? | Are you carrying any power banks or lithium batteries?;any power banks or lithium batteries;any power banks in your bag | Ada power bank atau baterai litium?
+> 보조 배터리는 부치는 짐에 넣으시면 안 돼요. | Power banks can't go in checked baggage.;you can't put power banks in your checked bag;power banks have to go in your carry on | Power bank tidak boleh masuk bagasi.
+> 노트북과 액체류는 가방에서 꺼내 주세요. | Laptops and liquids out of your bags, please.;take your laptop out please;laptops and liquids out please | Tolong keluarkan laptop dan cairan dari tas.
+> 팔을 들고 지나가 주세요. | Step through please, arms up.;arms up please;step through please | Silakan lewat, angkat tangannya.
+> 이쪽으로 지나오세요. | Come through, please.;come on through | Silakan lewat sini.
+> 신고할 물건 있으세요? | Anything to declare?;do you have anything to declare | Ada barang yang perlu dilaporkan?
+> 호주에 얼마나 계셨어요? | How long did you stay in Australia?;how long have you been in australia | Berapa lama tinggal di Australia?
+> 이 트램은 시내에 안 가요. 다음 정류장에서 갈아타세요. | This tram doesn't go to the city. You need to change at the next stop.
+> 트램을 잘못 타셨어요. | You're on the wrong tram.;this is the wrong tram
+> 곧 와요. | It won't be long.;it's on its way;it's coming;shouldn't be long | Sebentar lagi datang.
+중간에 편의점에 잠깐 들러 주세요.;편의점에 들러 주세요. | Could we stop at a convenience store on the way? | Tolong mampir sebentar ke minimarket, ya.
+천천히 가 주세요. 아이가 멀미해요.;아이가 멀미해요. | Please drive slowly, my child gets carsick. | Tolong pelan-pelan, anak saya mabuk perjalanan.
+여기 말고 저 앞에서 세워 주세요.;저 앞에서 세워 주세요. | Not here, please stop just up ahead. | Jangan di sini, berhenti di depan sana, ya.
+[id] 하루 종일 차 빌리면 얼마예요?;내일 하루 종일 차 빌리면 얼마예요? | How much is a car with a driver for the whole day? | Sewa mobil dengan sopir seharian berapa?
+> [id] 톨비 포함이에요. | Tolls are included. | Sudah termasuk tol.
+> [id] 한국에서 오셨어요? | Are you from Korea? | Dari Korea, ya?;orang korea ya
+> [id] 주차장에서 기다릴게요. | I'll wait in the car park. | Saya tunggu di parkiran, ya.;saya tunggu di tempat parkir
+> [id] 끝나면 왓츠앱으로 연락 주세요. | Message me on WhatsApp when you're done. | Kalau sudah selesai, WhatsApp saya saja.;nanti kalau sudah selesai whatsapp saya saja;nanti wa saya saja
+> [id] 가는 길에 식사하고 가실래요? | Do you want to stop for a meal? | Mau mampir makan dulu?
+> [id] 딱 맞게 주시겠어요? | Do you have the exact amount? | Uang pas saja.;ada uang pas
 
 # hotel 🛏️ 숙소 | 숙소
 체크인할게요. 예약했어요.;체크인하고 싶어요;체크인 할게요;체크인이요 | Hi, I'd like to check in. I have a booking.;i'd like to check in;check in please | Saya mau check-in. Saya sudah pesan kamar.
@@ -299,10 +361,10 @@
 체크아웃은 몇 시예요?;체크아웃 시간이 언제예요 | What time is check-out? | Check-out jam berapa?
 와이파이 비밀번호가 뭐예요?;와이파이 비번 알려주세요 | What's the Wi-Fi password? | Kata sandi Wi-Fi-nya apa?
 조식은 몇 시부터예요?;아침 식사는 몇 시예요 | What time does breakfast start? | Sarapan mulai jam berapa?
-추가 침대 하나 부탁드려요.;침대 하나 더 주세요 | Could we have an extra bed, please? | Boleh minta kasur tambahan?
+추가 침대 하나 부탁드려요.;침대 하나 더 주세요 | Could we have an extra bed, please? | Boleh minta extra bed?;boleh minta kasur tambahan
 수건 좀 더 주세요.;수건 더 주세요 | Could we have some more towels, please?;more towels please | Boleh minta handuk lagi?
-에어컨이 안 돼요.;에어컨이 고장 났어요 | The air conditioning isn't working.;the aircon is not working | AC-nya tidak dingin.
-뜨거운 물이 안 나와요.;온수가 안 나와요 | There's no hot water. | Air panasnya tidak keluar.
+에어컨이 안 돼요.;에어컨이 고장 났어요;방에 에어컨이 안 돼요 | The air conditioning isn't working.;the aircon is not working | AC-nya rusak.;AC-nya tidak dingin
+뜨거운 물이 안 나와요.;방에 뜨거운 물이 안 나와요;온수가 안 나와요 | There's no hot water. | Air panasnya tidak keluar.
 방에 키를 두고 나왔어요.;카드키를 두고 나왔어요 | I've locked myself out of my room.;i am locked out | Kunci saya ketinggalan di dalam kamar.
 택시 좀 불러 주세요.;택시 불러 주세요 | Could you call me a taxi, please? | Tolong panggilkan taksi.
 > 여권과 신용카드 보여 주시겠어요? | Could I see your passport and a credit card, please?;can i see your passport | Boleh lihat paspor dan kartu kreditnya?
@@ -326,8 +388,8 @@
 문이 안 잠겨요. | The door won't lock. | Pintunya tidak bisa dikunci.
 카드키가 안 돼요.;키가 안 돼요. | My key card isn't working. | Kartu kuncinya tidak berfungsi.
 변기가 막혔어요. | The toilet is blocked. | Toiletnya mampet.
-물이 안 내려가요. | The water won't drain. | Airnya tidak mau turun.
-물이 새요. | There's a water leak. | Ada air bocor.
+물이 안 내려가요. | The water won't drain. | Airnya mampet, tidak mengalir.
+물이 새요. | There's a water leak. | Airnya bocor.
 와이파이가 안 돼요.;인터넷이 안 돼요. | The Wi-Fi isn't working. | Wi-Fi-nya tidak bisa.
 티브이가 안 나와요.;텔레비전이 안 돼요. | The TV isn't working. | TV-nya tidak menyala.
 방이 너무 추워요. | The room is too cold. | Kamarnya terlalu dingin.
@@ -368,8 +430,23 @@
 [id] 공항 픽업 돼요?;공항까지 데려다줄 수 있어요? | Do you offer airport transfers? | Ada antar jemput bandara?
 > [id] 웰컴 드링크 드릴게요. | Here's a welcome drink. | Ini minuman selamat datangnya.;silakan welcome drinknya
 > [id] 환불되는 보증금이 있어요. | There's a refundable deposit. | Ada deposit yang bisa dikembalikan.
+네 명이에요.;저희 네 명이에요. | There are four of us. | Kami berempat.
+세 명이에요.;저희 세 명이에요. | There are three of us. | Kami bertiga.
+조식 포함이에요. | Breakfast is included. | Sudah termasuk sarapan.
+체크인 전에 짐을 맡겨도 돼요?;짐 먼저 맡겨도 돼요? | Can I leave my bags before check-in? | Boleh titip barang dulu sebelum check-in?
+체크아웃 한 시간만 늦게 해도 돼요?;한 시간 늦게 체크아웃해도 돼요? | Could we check out an hour later? | Boleh check-out satu jam lebih lambat?
+방에 개미가 많아요.;방에 개미가 있어요. | There are a lot of ants in my room. | Banyak semut di kamar saya.
+> 방이 아직 준비 안 됐지만 짐은 맡기셔도 돼요. | Your room's not ready yet, but you can leave your bags with us.;the room's not ready but you can leave your bags here | Kamarnya belum siap, tapi kopernya boleh dititip.
+> 보증금 결제할 신용카드가 필요해요. | I'll need a credit card for the deposit.;i need a credit card for the deposit | Saya perlu kartu kredit untuk deposit.
+> [id] 빈방 있어요. | We have rooms. | Ada kamar kosong.
+> [id] 공항 픽업 돼요. | We offer airport transfers. | Ada antar jemput bandara.
+> [id] 방이 아직 준비가 안 됐어요. 2시에 체크인하실 수 있어요. | Your room isn't ready; you can check in at 2. | Kamarnya belum siap, bisa check-in jam 2.
+> [id] 기사가 방으로 갈 거예요. | The technician will come to your room. | Nanti teknisinya ke kamar, ya.;teknisinya segera ke kamar
+> [id] 싱글 침대 두 개로 드릴까요, 큰 침대 하나로 드릴까요? | Twin beds or one double bed? | Mau dua kasur atau satu kasur besar?;mau kamar yang dua kasur atau satu kasur besar;twin atau double
 
 # payment 🛍️ 쇼핑 | 쇼핑·결제·환불
+영수증 있어요.;영수증 여기 있어요. | I have the receipt. | Struknya ada.
+신분증 있어요.;신분증 여기 있어요. | I have my ID here. | Kartu identitas saya ada.
 이거 얼마예요?;얼마예요;얼마에요;얼마입니까 | How much is this?;how much is it;how much | Ini berapa?;harganya berapa;berapa harganya;berapaan;ini harganya berapa;berapa ini;berapa
 카드로 계산할게요.;카드로 할게요 | I'll pay by card.;card please | Saya bayar pakai kartu.
 현금으로 낼게요.;현금으로 할게요 | I'll pay in cash.;cash please | Saya bayar tunai.
@@ -408,7 +485,7 @@
 너무 작아요. | It's too small. | Terlalu kecil.
 더 큰 거 있어요?;큰 사이즈 있어요?;더 큰 사이즈 있어요? | Do you have a bigger size? | Ada ukuran yang lebih besar?
 더 작은 거 있어요?;작은 거 있어요?;작은 사이즈 있어요?;더 작은 사이즈 있어요? | Do you have a smaller size? | Ada ukuran yang lebih kecil?
-다른 색 있어요?;다른 색깔 있어요? | Do you have this in another colour? | Ada warna lain?
+다른 색 있어요?;이거 다른 색 있어요?;다른 색깔 있어요? | Do you have this in another colour? | Ada warna lain?
 다른 디자인 있어요? | Do you have any other styles? | Ada model lain?
 새 거 있어요?;새 걸로 주세요. | Do you have a new one? | Ada yang baru?
 이거 하나 주세요. | I'll take one of these, please. | Saya ambil satu.
@@ -462,21 +539,40 @@
 아이 신발을 찾고 있어요. | I'm looking for kids' shoes. | Saya cari sepatu anak.
 > 봉투 필요하세요? | Do you need a bag for that?;need a bag | Perlu kantong untuk itu?
 > 현금은 안 받아요. | We don't take cash.;we don't accept cash;no cash sorry | Kami tidak terima tunai.
-[id] 너무 비싸요. 좀 깎아 주세요.;비싸요, 깎아 주세요. | That's too expensive. Can you lower the price? | Terlalu mahal. Bisa kurang, ya?
+[id] 너무 비싸요. 좀 깎아 주세요.;비싸요, 깎아 주세요. | That's too expensive. Can you lower the price? | Kemahalan. Bisa kurang?
 [id] 마지막 가격이 얼마예요?;최종 가격 얼마예요? | What's your best price? | Harga pasnya berapa?
 [id] 두 개 사면 깎아 줘요?;여러 개 사면 깎아 주세요? | Is it cheaper if I buy two? | Kalau beli dua, bisa lebih murah?
 [id] 큐리스로 할게요.;QRIS로 할게요.;큐리스 돼요? | Can I pay with QRIS? | Bisa pakai QRIS?
-> [id] 얼마 생각하세요?;얼마 원하세요? | How much do you want to pay? | Maunya berapa?;mau berapa;nawar berapa
+> [id] 얼마 생각하세요?;얼마 원하세요? | How much do you want to pay? | Maunya berapa?;nawar berapa
 > [id] 그 가격에는 안 돼요. | I can't go that low. | Belum bisa segitu.;tidak bisa segitu;belum dapat;rugi saya
-> [id] 정찰제예요. | It's a fixed price. | Harga pas.;sudah harga pas;tidak bisa ditawar
-> [id] 구경하고 가세요.;보고 가세요. | Come and have a look. | Silakan lihat-lihat dulu, Pak.;mampir dulu;boleh kak
+> [id] 정찰제예요. | It's a fixed price. | Harga pas.;sudah harga pas;tidak bisa ditawar;ini harga pas
+> [id] 구경하고 가세요.;보고 가세요. | Come and have a look. | Silakan lihat-lihat dulu, Pak.;mampir dulu
+제가 계산할게요. | I'll pay. | Saya yang bayar.
+좀 작은데 한 치수 큰 거 있어요?;한 치수 큰 거 있어요? | It's a bit small. Do you have the next size up? | Agak kekecilan. Ada satu ukuran lebih besar?
+따로 계산해도 돼요?;계산 따로 해도 돼요? | Can we pay separately? | Boleh bayar terpisah?
+두 개 사면 얼마예요? | How much for two? | Kalau beli dua, berapa?
+잔돈 주세요.;거스름돈 주세요. | Could I have my change, please? | Boleh minta kembaliannya?
+> 그냥 구경하시는 거예요? | Are you just browsing?;are you just having a look | Lihat-lihat saja?
+> 이건 세일 중이라 반값이에요. | This one's on sale, it's half price.;it's half price;that's half price | Ini lagi diskon, setengah harga.
+> 하나만 드릴까요? | Just one?;just the one | Satu saja?
+> 두 개 드릴까요? | Just two? | Dua saja?
+> [id] 할인돼요. | There's a discount. | Ada diskon.
+> [id] 다른 색도 있어요. | We have other colours. | Ada warna lain.
+> [id] 더 큰 사이즈 있어요. | We have a bigger size. | Ada ukuran yang lebih besar.
+> [id] 더 싼 것도 있어요. | We have cheaper ones. | Ada yang lebih murah.
+> [id] 깎아 드릴 수 있어요. | I can lower the price. | Bisa kurang.
+> [id] 큐리스 돼요. | We take QRIS. | Bisa pakai QRIS.;bisa qris
+> [id] 입어 보셔도 돼요. | You can try it. | Boleh dicoba.
+> [id] 카드는 안 되고 현금만 돼요. | No cards, cash only. | Tidak bisa pakai kartu, cash saja.;tidak bisa pakai kartu;tidak bisa kartu;cash saja
+> [id] 세금과 봉사료 포함이에요. | Tax and service are included. | Sudah termasuk pajak dan servis.;sudah termasuk pajak
+> [id] 발리에서 만든 거예요. | It's made in Bali. | Ini asli buatan Bali.;ini barang asli buatan bali
 
 # medical 🩹 병원 | 병원·약국
 구급차를 불러 주세요!;구급차 불러 주세요;119 불러 주세요 | Please call an ambulance!;call an ambulance | Tolong panggil ambulans!
 도와주세요!;살려 주세요;도와줘요 | Help, please!;help me;help | Tolong!
 병원에 가야 해요.;병원 가고 싶어요;의사가 필요해요 | I need to see a doctor.;i need a doctor | Saya perlu ke dokter.
 가장 가까운 병원이 어디예요?;병원이 어디예요 | Where's the nearest hospital?;where is the hospital | Rumah sakit terdekat di mana?
-응급실이 어디예요?;응급실 어디예요 | Where's the emergency department?;where is the emergency room | UGD di mana?
+응급실이 어디예요?;응급실 어디예요 | Where's the emergency department?;where is the emergency room | IGD di mana?;UGD di mana
 아이를 잃어버렸어요. 도와주세요!;아이를 잃어버렸어요 | I've lost my child. Please help!;i lost my child | Anak saya hilang. Tolong bantu saya!
 가장 가까운 약국이 어디예요?;약국이 어디예요;약국 어디 있어요 | Where's the nearest chemist?;where is the pharmacy | Apotek terdekat di mana?
 아이가 열이 나요.;아이가 열이 있어요;우리 애가 열나요 | My child has a fever. | Anak saya demam.
@@ -495,7 +591,7 @@
 > 알레르기가 있으세요? | Do you have any allergies?;any allergies;are you allergic to anything | Ada alergi?
 > 한 알씩 하루 두 번, 식후에 드세요. | Take one tablet twice a day after food.;take one tablet twice a day after meals | Minum satu tablet dua kali sehari sesudah makan.
 > 여행자 보험이 있으세요? | Do you have travel insurance?;have you got travel insurance | Punya asuransi perjalanan?
-> 지금 드시는 약이 있나요? | Are you taking any medication?;are you on any medication | Sedang minum obat apa?
+> 지금 드시는 약이 있나요? | Are you taking any medication?;are you on any medication | Apakah sedang minum obat tertentu?;sedang minum obat apa
 몸이 안 좋아요.;몸이 아파요. | I don't feel well.;i feel sick;i'm not feeling well | Saya tidak enak badan.
 열이 나요.;열이 있어요. | I have a fever.;i've got a fever | Saya demam.
 기침이 나요.;기침을 해요. | I have a cough. | Saya batuk.
@@ -506,7 +602,7 @@
 토할 것 같아요.;속이 안 좋아요.;메스꺼워요. | I feel nauseous.;i feel like throwing up | Saya mual.
 토했어요. | I threw up. | Saya muntah.
 설사를 해요.;설사해요. | I have diarrhoea. | Saya diare.
-어지러워요. | I feel dizzy. | Saya pusing.
+어지러워요. | I feel dizzy. | Kepala saya pusing, rasanya berputar.
 숨쉬기가 힘들어요.;숨을 못 쉬겠어요. | I'm having trouble breathing.;i can't breathe | Saya sulit bernapas.
 가슴이 아파요. | I have chest pain. | Dada saya sakit.
 이가 아파요.;치통이 있어요. | I have a toothache. | Gigi saya sakit.
@@ -518,17 +614,17 @@
 피가 나요. | I'm bleeding. | Saya berdarah.
 피가 안 멈춰요. | The bleeding won't stop. | Darahnya tidak berhenti.
 화상을 입었어요.;데었어요. | I've burnt myself. | Saya kena luka bakar.
-벌레에 물렸어요.;모기에 물렸어요. | I've been bitten by an insect. | Saya digigit serangga.
+벌레에 물렸어요. | I've been bitten by an insect. | Saya digigit serangga.
 벌에 쏘였어요. | I've been stung by a bee. | Saya disengat lebah.
 뱀에 물렸어요. | I've been bitten by a snake. | Saya digigit ular.
 해파리에 쏘였어요. | I've been stung by a jellyfish. | Saya disengat ubur-ubur.
-두드러기가 났어요.;발진이 났어요. | I've got a rash. | Kulit saya ruam.
+두드러기가 났어요.;두드러기 났어요. | I've got a rash. | Kulit saya biduran.
 아이가 아파요. | My child is sick. | Anak saya sakit.
 아이가 토했어요.;우리 아이가 토했어요. | My child threw up. | Anak saya muntah.
 아이가 기침을 해요. | My child has a cough. | Anak saya batuk.
 아이가 어제부터 열이 나고 기침을 해요. | My child has had a fever and a cough since yesterday. | Anak saya demam dan batuk sejak kemarin.
 아이가 넘어졌어요. | My child fell over. | Anak saya jatuh.
-아이가 의식이 없어요. | My child is unconscious. | Anak saya tidak sadar.
+아이가 의식이 없어요. | My child is unconscious. | Anak saya pingsan, tidak sadarkan diri.
 사람이 쓰러졌어요. | Someone has collapsed. | Ada orang pingsan.
 임신 중이에요.;임신했어요. | I'm pregnant. | Saya sedang hamil.
 처방전이 필요해요? | Do I need a prescription?;do i need a script | Perlu resep dokter?
@@ -566,7 +662,7 @@
 배탈약 있어요?;배탈 약 있어요? | Do you have anything for an upset stomach? | Ada obat sakit perut?
 어제부터 열이 있어요.;어제부터 열이 나요. | I've had a fever since yesterday. | Saya demam sejak kemarin.
 아이가 배가 아파요. | My child has a stomach ache. | Anak saya sakit perut.
-아이가 두드러기가 났어요. | My child has a rash. | Anak saya ruam.
+아이가 두드러기가 났어요. | My child has a rash. | Anak saya biduran.
 아이가 다쳤어요. | My child is hurt. | Anak saya terluka.
 어린이용 해열제 있어요?;아이 해열제 있어요? | Do you have children's fever medicine? | Ada obat penurun panas untuk anak?
 고혈압이 있어요. | I have high blood pressure. | Saya punya darah tinggi.
@@ -580,6 +676,21 @@
 [id] 뎅기열 검사 받고 싶어요. | I'd like a dengue test. | Saya mau tes demam berdarah.
 [id] 원숭이한테 물렸어요.;원숭이에게 물렸어요. | I've been bitten by a monkey. | Saya digigit monyet.
 [id] 개한테 물렸어요.;개에게 물렸어요. | I've been bitten by a dog. | Saya digigit anjing.
+심장 박동기가 있어요.;저는 심장 박동기가 있어요. | I have a pacemaker. | Saya pakai alat pacu jantung.
+다섯 살 아이가 먹어도 되는 약이에요?;아이가 다섯 살인데 이 약 먹어도 돼요?;다섯 살인데 이 약 먹어도 돼요? | Is this medicine OK for a five-year-old? | Anak saya umur lima tahun. Boleh minum obat ini?
+배탈 났는데 뭐가 좋아요?;배탈에 뭐가 좋아요? | I have an upset stomach. What would you recommend? | Perut saya sakit. Obat apa yang bagus?
+배가 아프고 설사를 해요. | I have a stomach ache and diarrhoea. | Perut saya sakit dan saya diare.
+아이가 열이 나고 토했어요. | My child has a fever and vomited. | Anak saya demam dan muntah.
+모기에 물렸어요.;모기에 많이 물렸어요. | I've been bitten by mosquitoes. | Saya digigit nyamuk.
+발진이 났어요. | I've got a rash on my skin. | Kulit saya ruam.
+> [id] 약 알레르기 있으세요? | Are you allergic to any medicine? | Ada alergi obat?;alergi obat apa
+> [id] 언제부터 아프셨어요? | Since when have you been sick? | Sakitnya sejak kapan?;sejak kapan
+> [id] 몇 살이에요? | How old is the patient? | Umurnya berapa?;umurnya berapa tahun;berapa umurnya
+> [id] 6세 미만 아이는 먹으면 안 돼요. | Not for children under 6. | Tidak boleh untuk anak di bawah 6 tahun.;ini tidak boleh untuk anak di bawah 6 tahun
+> [id] 임신 중이거나 수유 중이세요? | Are you pregnant or breastfeeding? | Sedang hamil atau menyusui?
+> [id] 항생제는 끝까지 다 드세요. | Finish the whole course of antibiotics. | Antibiotiknya harus dihabiskan.;habiskan antibiotiknya
+> [id] 나아지지 않으면 꼭 병원에 가세요. | See a doctor if it doesn't get better. | Kalau tidak membaik, harus ke dokter.
+> [id] 감기약 있어요. | We have cold medicine. | Ada obat flu.
 
 # sights 📷 관광 | 관광·입장권
 입장료가 얼마예요?;입장료 얼마예요? | How much is the entry fee?;how much is admission | Tiket masuknya berapa?
@@ -589,7 +700,7 @@
 가족 티켓 있어요?;가족 할인 있어요? | Do you have a family ticket? | Ada tiket keluarga?
 몇 시에 시작해요? | What time does it start? | Mulainya jam berapa?
 몇 시에 끝나요? | What time does it finish? | Selesainya jam berapa?
-몇 시에 문 닫아요?;몇 시까지 해요?;언제 닫아요? | What time do you close? | Tutup jam berapa?
+몇 시에 문 닫아요?;몇 시에 닫아요?;몇 시까지 해요?;언제 닫아요? | What time do you close? | Tutup jam berapa?
 몇 시에 문 열어요?;언제 열어요? | What time do you open? | Buka jam berapa?
 내일도 열어요?;내일 문 열어요? | Are you open tomorrow? | Besok buka?
 오늘 열어요?;오늘 문 열어요? | Are you open today? | Hari ini buka?
@@ -646,13 +757,27 @@
 > 그레이트 오션 로드에 꼭 가 보세요. | You should go to the Great Ocean Road.
 [id] 스노클링 하고 싶어요. | I'd like to go snorkelling. | Saya mau snorkeling.
 [id] 원숭이 조심해야 돼요?;원숭이가 위험해요? | Do I need to watch out for the monkeys? | Monyetnya berbahaya?
-[id] 사롱 빌려야 돼요?;사롱 입어야 돼요? | Do I need to wear a sarong? | Harus pakai sarung?
+[id] 사롱 빌려야 돼요? | Do I need to rent a sarong? | Harus sewa sarung?
 [id] 마사지 한 시간에 얼마예요? | How much is a one-hour massage? | Pijat satu jam berapa?
 [id] 좀 살살 해 주세요.;약하게 해 주세요. | A bit softer, please. | Tolong lebih pelan, ya.
 [id] 좀 세게 해 주세요.;더 세게 해 주세요. | A bit harder, please. | Tolong lebih kuat, ya.
 > [id] 원숭이 조심하세요. 물건 잘 챙기세요. | Watch out for the monkeys and hold on to your things. | Hati-hati monyet, jaga barangnya.
 > [id] 사롱을 입으셔야 해요. | You need to wear a sarong. | Harus pakai sarung, ya.
-> [id] 세기는 괜찮으세요? | Is the pressure OK? | Tekanannya pas?;sudah pas;kurang kuat;terlalu keras
+> [id] 세기는 괜찮으세요? | Is the pressure OK? | Tekanannya pas?
+[id] 사롱 입어야 돼요? | Do I have to wear a sarong? | Harus pakai sarung?
+[id] 여자 마사지사로 해 주세요. | A female therapist, please. | Minta terapis perempuan, ya.
+허리는 만지지 마세요.;허리는 하지 마세요. | Please don't massage my lower back. | Tolong pinggangnya jangan dipijat.
+네 명이 같이 받을 수 있어요?;네 명 같이 받을 수 있어요? | Can four of us have a massage together? | Bisa pijat berempat bersamaan?
+> [id] 엎드려 주세요. | Please lie face down. | Tengkurap, ya.;silakan tengkurap
+> [id] 돌아누워 주세요. | Please turn over. | Balik badan, ya.;sekarang balik badan;silakan telentang
+> [id] 원숭이가 안경을 잘 가져가니 조심하세요. | Careful, the monkeys take glasses. | Hati-hati, monyetnya suka ambil kacamata.
+> [id] 원숭이에게 먹이를 주지 마세요. | Don't feed the monkeys. | Jangan kasih makan monyet.
+> [id] 내일 열어요. | We're open tomorrow. | Besok buka.
+> [id] 여기서 사진 찍어도 돼요. | You can take photos here. | Boleh foto di sini.
+> [id] 들어가셔도 돼요. | You can go in. | Boleh masuk.
+> [id] 사롱을 꼭 입으셔야 해요. | You must wear a sarong. | Harus pakai sarung.;harus pakai sarung kalau masuk pura
+> [id] 너무 세요? | Is it too hard? | Terlalu keras?
+> [id] 약해요?;더 세게 해 드릴까요? | Harder? | Kurang kuat?;mau lebih kuat
 
 # talk 💬 대화 | 일상 대화
 > 어디서 오셨어요?;어느 나라에서 왔어요? | Where are you from?;where do you come from | Dari mana?
@@ -672,7 +797,7 @@
 혼자 왔어요. | I'm here by myself. | Saya datang sendiri.
 혼자 왔어요?;혼자 오셨어요? | Are you here by yourself?;are you on your own | Datang sendiri?
 친구랑 왔어요. | I'm here with a friend. | Saya datang bersama teman.
-> 아이가 몇 살이에요?;아이가 몇 살이에요? 귀엽네요. | How old is your child?;how old is your son;how old is your daughter;how old is he;how old is she;how old are the kids;how old are your kids | Anaknya umur berapa?
+> 아이가 몇 살이에요?;아이가 몇 살이에요? 귀엽네요. | How old is your child?;how old is the child;how old is your son;how old is your daughter;how old is he;how old is she;how old are the kids;how old are your kids | Anaknya umur berapa?
 초등학교 6학년이에요. | My child is in Year 6. | Anak saya kelas 6 SD.
 이쪽은 제 아내예요.;제 아내예요. | This is my wife. | Ini istri saya.
 이쪽은 제 남편이에요.;제 남편이에요. | This is my husband. | Ini suami saya.
@@ -721,7 +846,7 @@
 지나갈게요.;잠깐 지나갈게요.;비켜 주세요. | Excuse me, can I get past?;can i squeeze past | Permisi, numpang lewat.
 먼저 하세요.;먼저 가세요. | After you.;you go first;go ahead | Silakan duluan.
 제가 먼저 왔어요. | I was here first. | Saya duluan yang antre.
-조심하세요. | Be careful.;watch out;take care | Hati-hati, ya.
+조심하세요. | Be careful.;watch out | Hati-hati, ya.
 좀 도와주세요.;도와주실 수 있어요? | Could you help me, please?;can you help me;can you give me a hand | Bisa bantu saya?
 질문 있어요.;뭐 좀 물어봐도 돼요?;뭐 하나 물어봐도 돼요? | Can I ask you something?;can i ask a question | Boleh tanya sesuatu?
 도와주셔서 정말 감사해요.;도와주셔서 감사합니다. | Thank you so much for your help.;thanks for your help | Terima kasih banyak atas bantuannya.
@@ -814,16 +939,28 @@
 [id] 이거 인도네시아어로 뭐라고 해요? | How do you say this in Indonesian? | Ini bahasa Indonesianya apa?
 [id] 발리는 처음이에요. | It's my first time in Bali. | Ini pertama kalinya saya ke Bali.
 [id] 발리 정말 아름다워요. | Bali is beautiful. | Bali indah sekali.
-> [id] 발리는 처음이세요? | Is this your first time in Bali? | Pertama kali ke Bali?;baru pertama ke sini;sudah pernah ke bali
+> [id] 발리는 처음이세요? | Is this your first time in Bali? | Pertama kali ke Bali?;baru pertama ke sini
 > [id] 인도네시아어 잘하시네요. | Your Indonesian is good. | Bahasa Indonesianya bagus.;wah lancar bahasa indonesianya
 > [id] 식사하셨어요? | Have you eaten? | Sudah makan?;sudah makan belum
 > [id] 결혼하셨어요? | Are you married? | Sudah menikah?
 > [id] 들어오세요. | Please come in. | Silakan masuk.;mari masuk;silahkan masuk
 > [id] 여기서 신발을 벗어 주세요. | Please take off your shoes here. | Tolong lepas sepatunya di sini.;sepatunya dilepas
-> [id] 안 돼요, 다 떨어졌어요. | It's all gone. | Sudah habis.;habis
+> [id] 다 떨어졌어요. | It's all gone. | Sudah habis.;habis
 > [id] 없어요. | We don't have it. | Tidak ada.;kosong
 > [id] 있어요. | Yes, we have it. | Ada.;masih ada
 > [id] 돼요.;네, 됩니다. | Yes, you can. | Bisa.;boleh;bisa kok
+맞아요? | Is that right? | Betul?
+안 돼요? | Is that not allowed? | Tidak boleh?
+있어요. | Yes, I do. | Ada.
+없어요.;아니요, 없어요. | No, I don't. | Tidak ada.
+> 안녕히 가세요. 몸조심하세요. | Take care. | Hati-hati, ya.
+> 감사합니다. | Cheers.;cheers mate | Makasih, ya.
+> 뜨거워요. | It's hot. | Panas.
+> 여기 앉으실래요? | Would you like to sit down?;do you want to sit down;would you like a seat;have my seat | Mau duduk di sini?
+> 다들 어디서 오셨어요? | Where are you guys from?;where are you all from;where are you guys visiting from | Kalian dari mana?
+> [id] 괜찮아요, 문제없어요. | It's OK. | Tidak apa-apa.
+> [id] 발리에 와 보신 적 있어요? | Have you been to Bali before? | Sudah pernah ke Bali?
+[id] 인도네시아어를 잘 못해요.;인도네시아어 못해요. | I don't speak much Indonesian. | Saya kurang bisa bahasa Indonesia.
 
 # trouble 🆘 문제 | 분실·긴급 상황
 지갑을 잃어버렸어요. | I've lost my wallet. | Dompet saya hilang.

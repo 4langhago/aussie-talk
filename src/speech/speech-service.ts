@@ -17,17 +17,18 @@ export class SpeechService {
   async start(lang: LanguagePack, cb: Parameters<STTEngine['start']>[1]): Promise<STTSession> {
     if (this.web.isReady()) {
       try {
-        const s = await this.web.start(lang, cb);
+        const s = await this.web.start(lang, { ...cb, onEnd: (m) => { if (/network/.test(m)) network.reportFailure(); cb.onEnd?.(m); } });
         return {
           cancel: s.cancel,
           stop: async () => {
-            try { return await s.stop(); } catch (e) { this.onWebFail(e); throw e; }
+            try { return await s.stop(); } catch (e) { if (/network/.test(String(e))) network.reportFailure(); throw e; }
           },
         };
       } catch (e) {
+        if (cb.signal?.aborted) throw e;
         this.onWebFail(e);
-        // 권한 거부는 다른 엔진으로 넘어가도 같은 결과라 바로 알린다.
-        if (/not-allowed/.test(String(e)) && !this.device.isReady(lang)) throw e;
+        // 마이크 권한 거부는 다른 엔진으로 넘어가도 같은 결과라 바로 알린다. (service-not-allowed 는 기기가 지원하지 않는 것)
+        if (/not-allowed/.test(String(e)) && !/service-not-allowed/.test(String(e))) throw e;
       }
     }
     if (this.gemini.isReady()) return this.gemini.start(lang, cb);
@@ -36,7 +37,9 @@ export class SpeechService {
   }
 
   private onWebFail(e: unknown) {
-    if (/network/.test(String(e))) network.reportFailure();
-    else this.web.markBroken();
+    const m = String(e);
+    if (/network/.test(m)) network.reportFailure();
+    // 아이폰 홈 화면 앱처럼 음성 인식이 막힌 환경. 권한 거부나 일시 오류로는 끄지 않는다.
+    else if (/service-not-allowed|language-not-supported|aborted|start-timeout/.test(m)) this.web.markBroken();
   }
 }

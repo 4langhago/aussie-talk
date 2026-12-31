@@ -12,10 +12,10 @@
 모카 | a mocha |  |  | mocha
 에스프레소 | an espresso | short black |  | espresso
 핫초코;핫초콜릿 | a hot chocolate |  |  | cokelat panas
-차;홍차 | a tea | cup of tea |  | teh
+홍차;따뜻한 차 | a tea | cup of tea |  | teh
 녹차 | a green tea |  |  | teh hijau
 물 | some water |  |  | air putih;air
-생수;물병 | a bottle of water | bottled water | bottles of water | air mineral;aqua
+생수;물병 | a bottle of water | bottled water | bottles of water | botol air mineral;air mineral;aqua
 탄산수 | some sparkling water |  |  | air soda
 수돗물 | some tap water |  |  | air keran
 콜라 | a Coke | cola |  | Coca-Cola;coke;cola
@@ -27,9 +27,9 @@
 우유 | some milk |  |  | susu
 맥주 | a beer |  |  | bir
 생맥주 | a draught beer | beer on tap |  | bir draft
-와인 | a glass of wine | wine | glasses of wine | anggur;wine
-레드 와인 | a glass of red wine | red wine;red | glasses of red wine | anggur merah;red wine
-화이트 와인 | a glass of white wine | white wine | glasses of white wine | anggur putih;white wine
+와인 | a glass of wine | wine | glasses of wine | wine;anggur
+레드 와인 | a glass of red wine | red wine;red | glasses of red wine | red wine;anggur merah
+화이트 와인 | a glass of white wine | white wine | glasses of white wine | white wine;anggur putih
 햄버거;버거 | a burger | hamburger |  | burger
 치즈버거 | a cheeseburger |  |  | burger keju
 샌드위치 | a sandwich |  |  | sandwich;roti lapis
@@ -81,7 +81,7 @@
 빈땅;빈땅 맥주 | a Bintang ||| bintang;bir bintang
 
 # ingr 재료·알레르기
-견과류 | some nuts | nuts |  | kacang
+견과류 | some nuts | nuts |  | kacang-kacangan;kacang
 땅콩 | some peanuts | peanut |  | kacang tanah
 아몬드 | some almonds | almond |  | almond
 캐슈넛 | some cashews | cashew |  | kacang mete;mete
@@ -103,7 +103,7 @@
 키위 | some kiwi fruit | kiwi |  | kiwi
 딸기 | some strawberries | strawberry |  | stroberi
 토마토 | some tomato | tomatoes |  | tomat
-양파 | some onion | onions |  | bawang bombai;bawang
+양파 | some onion | onions |  | bawang bombai
 마늘 | some garlic |  |  | bawang putih
 고수 | some coriander | cilantro |  | daun ketumbar;ketumbar
 오이 | some cucumber |  |  | timun
@@ -131,6 +131,7 @@
 항생제 | some antibiotics |  |  | antibiotik
 아스피린 | some aspirin |  |  | aspirin
 이부프로펜 | some ibuprofen | nurofen |  | ibuprofen
+새우젓;새우 페이스트;테라시 | some shrimp paste |  |  | terasi
 꿀 | some honey |  |  | madu
 벌 | some bees | bee stings |  | lebah
 꽃가루 | some pollen |  |  | serbuk bunga
@@ -138,14 +139,14 @@
 
 # item 물건
 빨대 | a straw |  |  | sedotan
-냅킨;휴지 | a napkin | serviette |  | serbet;tisu
+냅킨;휴지 | a napkin | serviette |  | tisu;serbet
 물티슈 | some wet wipes |  |  | tisu basah
 포크 | a fork |  |  | garpu
 숟가락;수저 | a spoon |  |  | sendok
 나이프;칼 | a knife |  | knives | pisau
 젓가락 | some chopsticks |  |  | sumpit
 접시 | a plate |  |  | piring
-컵 | a cup |  |  | cangkir
+컵 | a cup |  |  | gelas;cangkir
 잔;유리잔 | a glass |  |  | gelas
 그릇 | a bowl |  |  | mangkuk
 봉투;봉지;비닐봉지 | a bag |  |  | kantong;plastik;kresek
@@ -213,7 +214,7 @@
 감기약 | some cold medicine |  |  | obat flu
 소화제 | some indigestion medicine |  |  | obat pencernaan
 멀미약 | some motion sickness tablets |  |  | obat mabuk
-모기약;벌레퇴치제 | some insect repellent | mosquito repellent |  | obat nyamuk;losion antinyamuk
+모기약;벌레퇴치제 | some insect repellent | mosquito repellent |  | losion antinyamuk;obat nyamuk
 연고 | some ointment |  |  | salep
 지갑 | a wallet |  |  | dompet
 여권 | a passport |  |  | paspor
@@ -295,7 +296,7 @@
 수영장 | a swimming pool | pool |  | kolam renang
 호텔 | a hotel |  |  | hotel
 헬스장 | a gym |  |  | gym
-빨래방 | a laundromat |  |  | binatu;laundry
+빨래방 | a laundromat |  |  | laundry;binatu
 미용실 | a hairdresser |  |  | salon
 서점 | a bookshop |  |  | toko buku
 영화관 | a cinema |  |  | bioskop
@@ -328,7 +329,7 @@
 이 호텔 | this hotel |  |  | hotel ini
 이 주소 | this address |  |  | alamat ini
 여기 | this place |  |  | sini
-서던크로스역;서던 크로스 역 | Southern Cross Station
+서던크로스역;서던 크로스;서던 크로스 역 | Southern Cross Station | southern cross
 플린더스 스트리트 역;플린더스역;플린더스 스트리트역 | Flinders Street Station
 페더레이션 스퀘어 | Federation Square | fed square
 퀸 빅토리아 마켓;빅토리아 마켓;퀸빅토리아마켓 | the Queen Victoria Market | queen vic market
@@ -384,7 +385,8 @@
 손가락 | a finger |  |  | jari
 가슴 | a chest |  |  | dada
 배 | a stomach | tummy;belly |  | perut
-허리;등 | a back |  |  | pinggang;punggung
+허리 | a back |  |  | pinggang
+등 | a back |  |  | punggung
 엉덩이 | a bottom | hip |  | pantat;pinggul
 다리 | a leg |  |  | kaki
 무릎 | a knee |  |  | lutut

@@ -78,7 +78,7 @@ export function mountTopBar(onCloudChange: () => void) {
       h('h2', { className: 'next' }, `오프라인 준비 (${state.from.label} ↔ ${state.to.label})`),
       (iosBrowser && h('p', { className: 'note' }, '아이폰은 먼저 공유 버튼에서 "홈 화면에 추가"를 하고, 홈 화면 아이콘으로 연 뒤 받으세요. Safari에서 받은 팩은 홈 화면 앱과 따로 저장됩니다.')) || '',
       pack('text', '번역팩', '인터넷 없이 모든 문장을 번역합니다.'),
-      pack('voice', '음성팩', [state.from, state.to].some((l) => !l.speechModelId) ? '인터넷 없이 한국어를 알아듣습니다. 인도네시아어 말소리는 인터넷이 필요합니다.' : '인터넷 없이 두 언어의 말소리를 알아듣습니다.'),
+      pack('voice', '음성팩', [state.from, state.to].some((l) => !l.speechModelId) ? `인터넷 없이 ${[state.from, state.to].filter((l) => l.speechModelId).map((l) => l.label).join(', ')}만 알아듣습니다. ${[state.from, state.to].filter((l) => !l.speechModelId).map((l) => l.label).join(', ')} 말소리는 인터넷이 필요합니다.` : '인터넷 없이 두 언어의 말소리를 알아듣습니다.'),
       h('label', { className: 'toggle' }, '누르고 말한 뒤 번역 읽어주기', auto),
       h('div', { className: 'sheet-end' },
         h('button', { type: 'button', className: 'plain', onclick: async (e) => { await clearCache(); (e.target as HTMLElement).textContent = '삭제했습니다'; } }, '저장된 번역 삭제'),

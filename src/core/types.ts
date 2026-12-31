@@ -48,6 +48,10 @@ export interface TranslationResult {
   text: string;
   provider?: Source;
   ms: number;
+  /** 온라인 번역까지 시도했지만 실패했다 */
+  online?: boolean;
+  /** 인터넷은 되지만 온라인 번역 한도를 다 써서 기기 모델로 번역했다 */
+  limited?: boolean;
   /** 숫자가 빠지거나 바뀐 것 같으면 true. 금액·시간·약 용량 실수를 막는다. */
   checkNumbers?: boolean;
   suggestions: Suggestion[];
@@ -76,7 +80,13 @@ export interface STTEngine {
   /** onSegment 가 있으면 실시간 통역: 말이 잠깐 끊길 때마다 한 문장씩 넘기고 계속 듣는다. */
   start(lang: LanguagePack, cb: {
     continuous?: () => boolean;
+    /** 시작을 기다리는 중에 취소할 때 */
+    signal?: AbortSignal;
     onSegment?: (text: string) => void;
+    /** 듣기가 저절로 끝났을 때(연결 끊김 등) */
+    onEnd?: (error: string) => void;
+    /** 듣기는 계속되지만 한 문장을 알아듣지 못했을 때 */
+    onMiss?: () => void;
     onState(s: STTState): void;
     onPartial(text: string): void;
   }): Promise<STTSession>;

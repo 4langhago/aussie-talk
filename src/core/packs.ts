@@ -27,19 +27,53 @@ export function setActiveLanguages(codes: string[]) { active = codes; return ref
 const packUrls = () => [ENGINE_URL, ...languages().filter((l) => active.includes(l.code)).map((l) => l.offlinePackUrl)];
 const abs = (manifest: string, part: string) => new URL(part, new URL(manifest, document.baseURI)).href;
 
-/** 처음엔 캐시된 목록으로 즉시 판단하고, 없을 때만 네트워크에서 가져온다. */
+const missing = new Set<string>();   // 아직 한 번도 받지 못한 목록
+const checked = new Set<string>();   // 이번 실행에서 최신인지 확인한 목록
+let stored = new Set<string>();      // 저장된 조각 주소
+
+/** 저장된 목록으로 즉시 판단하고, 새 목록은 뒤에서 확인한다. 하나를 못 받아도 나머지는 쓴다. */
 async function loadManifests(cache: Cache) {
+  let error: unknown;
   await Promise.all(packUrls().map(async (u) => {
     if (manifests.has(u)) return;
-    let r = await cache.match(new URL(u, document.baseURI).href);
-    if (!r) {
-      r = await fetch(u);
-      if (!r.ok) throw new Error(`목록을 받지 못했습니다 (${r.status})`);
-      await cache.put(new URL(u, document.baseURI).href, r.clone());
-    }
-    manifests.set(u, await r.json());
+    const url = new URL(u, document.baseURI).href;
+    try {
+      let r = await cache.match(url);
+      if (r) void revalidate(cache, u, url);
+      else {
+        r = await fetch(url);
+        if (!r.ok) throw new Error(`목록을 받지 못했습니다 (${r.status})`);
+        await cache.put(url, r.clone());
+        checked.add(u);
+      }
+      manifests.set(u, await r.json());
+      missing.delete(u);
+    } catch (e) { missing.add(u); error = e; }
   }));
+  return error;
 }
+
+/** 팩이 갱신됐으면(예: 인니어→영어 모델 추가) 새 목록으로 바꾼다. 받아 둔 조각은 그대로 쓴다. */
+async function revalidate(cache: Cache, u: string, url: string) {
+  if (checked.has(u) || !navigator.onLine) return;
+  checked.add(u);
+  try {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r.ok) return;
+    const text = await r.text();
+    const next = JSON.parse(text) as Manifest;
+    if (JSON.stringify(next) === JSON.stringify(manifests.get(u))) return;
+    await cache.put(url, new Response(text));
+    manifests.set(u, next);
+    await refreshPacks();
+  } catch { checked.delete(u); }
+}
+
+/** 이 파일의 모든 조각이 저장돼 있는가. 다른 언어 팩이 없어도 받은 것은 쓸 수 있게 파일별로 본다. */
+export const fileReady = (manifestUrl: string, name: string) => {
+  const f = manifests.get(manifestUrl)?.files.find((x) => x.name === name);
+  return !!f && f.parts.every((p) => stored.has(abs(manifestUrl, p.url)));
+};
 
 function* partsOf(group: Group) {
   for (const [m, man] of manifests) if (packUrls().includes(m))
@@ -50,12 +84,14 @@ function* partsOf(group: Group) {
 export async function refreshPacks() {
   try {
     const cache = await caches.open(CACHE);
-    await loadManifests(cache);
-    const have = new Set((await cache.keys()).map((r) => r.url));
+    const failed = await loadManifests(cache);
+    const have = (stored = new Set((await cache.keys()).map((r) => r.url)));
+    const lacks = [...missing].some((u) => packUrls().includes(u) && !u.includes('/en/')); // 영어 팩에는 번역 모델이 없다
     for (const g of ['text', 'voice'] as Group[]) {
       let got = 0, total = 0;
       for (const p of partsOf(g)) { total += p.bytes; if (have.has(p.url)) got += p.bytes; }
-      Object.assign(status[g], { have: got, total, ready: total > 0 && got === total, error: undefined });
+      Object.assign(status[g], { have: got, total, ready: total > 0 && got === total && !(g === 'text' ? lacks : [...missing].some((u) => packUrls().includes(u))), error: undefined });
+    if (failed) for (const s of Object.values(status)) if (!s.ready) s.error = message(failed);
     }
   } catch (e) {
     for (const s of Object.values(status)) Object.assign(s, { ready: false, error: message(e) });
@@ -71,7 +107,8 @@ export async function downloadPack(group: Group) {
   try {
     void navigator.storage?.persist?.();
     const cache = await caches.open(CACHE);
-    await loadManifests(cache);
+    const failed = await loadManifests(cache);
+    if (failed) throw failed;
     const have = new Set((await cache.keys()).map((r) => r.url));
     const todo = [...partsOf(group)].filter((p) => !have.has(p.url));
     const next = async (): Promise<void> => {

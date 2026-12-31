@@ -110,10 +110,12 @@ dialog { border: 0; color: inherit; }
 #mics .mic b { grid-row: 1; font-size: 19px; }
 #mics .mic span { grid-column: 1 / -1; font-size: 13px; font-weight: 600; opacity: .9; }
 #mics .mic:nth-child(2) { background: var(--ink); color: var(--bg); }
-#mics.busy { grid-template-columns: 1fr; }
-#mics.busy .mic:not([data-s]), #mics.busy .mic[data-s=""] { display: none; }
-#mics .mic[data-s="listening"] { background: var(--red); color: #fff; }
-body.typing #mics { display: none; }
+body.listening #mics { grid-template-columns: 1fr; }
+body.listening #mics .mic:not([data-s]), body.listening #mics .mic[data-s=""] { display: none; }
+#mics .mic[data-s="listening"] { background: var(--red); }
+#mics .mic[data-s="preparing"], #mics .mic[data-s="recognizing"] { background: var(--muted); color: var(--bg); }
+body.listening #direction { pointer-events: none; opacity: .5; }
+body.typing:not(.listening) #mics { display: none; }
 #direction { align-items: center; gap: 4px; }
 #direction select { font-size: 16px; font-weight: 700; padding: 0 8px; max-width: 34vw; }
 .swap.only { padding: 0 10px; }
@@ -125,3 +127,6 @@ body.typing #mics { display: none; }
 #sheet details { margin-top: 10px; }
 #sheet summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 #gkey { width: 100%; min-height: 48px; margin-top: 10px; padding: 0 12px; font-size: 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+#direction { min-width: 0; }
+#direction select { min-width: 0; flex: 0 1 auto; }
+@media (max-width: 359px) { #badge span { display: none; } #direction select { max-width: 32vw; font-size: 15px; } }

@@ -14,7 +14,7 @@ const patterns = data.patterns as unknown as Record<Lang, [string, Partial<Recor
 export function canonKo(s: string): string {
   let t = s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}:.%]/gu, ' ').replace(/[.:](?!\d)/g, ' ');
   t = ` ${t.replace(/\s+/g, ' ')} `;
-  t = t.replace(/ (?:저기요|저기|혹시|음|어|그|좀|그럼|그러면|그런데|근데|실례지만|실례합니다만|죄송한데|죄송하지만|죄송한데요|저는|제가|저희는|저희|우리는|지금|여기요) (?=\S)/g, ' ')
+  t = t.replace(/ (?:저기요|혹시|음|어|그|좀|그럼|그러면|그런데|근데|실례지만|실례합니다만|죄송한데|죄송하지만|죄송한데요|저는|제가|저희는|저희|우리는|지금|여기요) (?=\S)/g, ' ')
     .replace(/ (?:좀|혹시) /g, ' ').replace(/\s+/g, '');
   return t
     .replace(/에요/g, '예요').replace(/되요/g, '돼요')
@@ -67,10 +67,17 @@ function idDigits(t: string): string {
   const out: string[] = [];
   let total = 0, cur = 0, on = false;
   const flush = () => { if (on) out.push(String(total + cur)); total = cur = 0; on = false; };
+  // "dua juta lima ratus"는 말할 때 250만을 뜻한다
+  t = t.replace(/\bjuta ((?:\w+) ratus)(?! (?:ribu|\w+ puluh|\w+ ribu))\b/g, 'juta $1 ribu');
   const ws = t.split(/\s+/).filter(Boolean);
   for (let i = 0; i < ws.length; i++) {
     const w = ws[i];
-    if (w in ID_N && ID_N[w] < 1000) { cur += ID_N[w]; on = true; }
+    // "75 ribu satu"(하나에 7만 5천)처럼 값 뒤에 오는 작은 수는 수량이다. "dua seratus ribu"도 두 개에 10만.
+    if (w in ID_N && ID_N[w] < 1000) {
+      const joins = /^(?:puluh|belas|ratus|ribu)$/.test(ws[i + 1] ?? '');
+      if (on && ((total && !cur && !joins && !ws.slice(i + 1).includes('ribu')) || (w === 'seratus' && cur > 0 && cur < 10))) flush();
+      cur += ID_N[w]; on = true;
+    }
     else if (on && w === 'belas') cur += 10;
     else if (on && w === 'puluh') cur = cur - (cur % 10) + (cur % 10) * 10;
     else if (on && w === 'ratus') cur *= 100;
@@ -214,7 +221,7 @@ function rules(lang: Lang): Rule[] {
       const slots: Rule['slots'] = [];
       // 인니어 입력은 -nya 를 떼고 비교하므로 틀에서도 있어도 되고 없어도 되게 한다
       const body = (lang === 'id' ? src.replace(/([a-z]{4,})nya/g, '$1(?:nya)?') : src).replace(/\{(\w+)\}/g, (_, name: string) => {
-        if (name === 'o') return '(?:은|는|이|가|을|를|도|만)?';
+        if (name === 'o') return '(?:은|는|이|가|을|를)?';
         if (name === 'cnt') return '(?:개|잔|병|인분|접시|그릇|조각|명|장|캔|컵|켤레|벌|줄|세트|판)?';
         if (name === 'det') return DET;
         const type = name.replace(/\d$/, '');
@@ -315,8 +322,11 @@ function apply(from: Lang, to: Lang, text: string): string | null {
 export function translateByGrammar(text: string, from: string, to: string): string | null {
   if (from === 'ko' && (to === 'en' || to === 'id')) {
     const out = apply('ko', to, canonKo(text));
+    // 물음표가 있는데 "나는 ~해요" 꼴로 옮기면 뜻이 뒤집힌다
+    const asks = /(?:\?|[있없되하가오]나요|까요)[.!?\s]*$/.test(text), said = asks && out ? apply('ko', 'en', canonKo(text)) : null;
+    if (said && /^(?:I'm|I|I've|I can't|My|We're|It's|\w+ years|.*(?:isn't working|hasn't come yet))\b/.test(said) && !/^I'd like/.test(said)) return null;
     // "영수증 있어요."(가지고 있다)와 "영수증 있어요?"(있나요)를 문장부호로 구분한다.
-    return out?.endsWith('?') && /[.!]\s*$/.test(text) && !/(주세요|주시겠어요|까요|나요|싶어요|해요)[.!]\s*$/.test(text) ? null : out;
+    return out?.endsWith('?') && /[.!]\s*$/.test(text) && !/(주세요|주시겠어요|까요|나요|싶어요)[.!]\s*$/.test(text) ? null : out;
   }
   if (from === 'en' && to === 'ko') return apply('en', 'ko', digits(canonEn(text)));
   if (from === 'id' && to === 'ko') return apply('id', 'ko', idDigits(canonId(text)));

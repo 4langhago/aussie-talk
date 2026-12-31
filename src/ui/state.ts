@@ -16,8 +16,8 @@ export const state = {
   get from() { return language(from); },
   get to() { return language(to); },
   set(f: string, t: string) {
-    if (f === t) t = codes.find((c) => c !== f)!;
-    if (f === from && t === to) return;
+    if (f === t) [f, t] = [to, from]; // 반대쪽 언어를 고르면 방향을 바꾸는 뜻으로 본다
+    if (f === from && t === to) { subs.forEach((s) => s()); return; }
     from = f; to = t;
     write('pair', `${from}-${to}`);
     subs.forEach((s) => s());
