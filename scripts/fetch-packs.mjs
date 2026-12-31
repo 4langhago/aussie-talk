@@ -24,6 +24,17 @@ const MT = {
   'ko-en': ['@langle/mt-ko-en@2026.1210.0', '7cb30cbc0a86e242084756445268a2346136771c92b884d9b4ebb077f67d5507'],
   'en-ko': ['@langle/mt-en-ko@2026.1125.0', 'ffe5ef2ce3f2e944055e35310bab186f6a70d533a0ee4394adf716a0e383afbb'],
 };
+const MT_ID = {
+  'en-id': ['@langle/mt-en-id@2026.1125.0', 'f81f13eef703a4e0650ffc3138a0f4bab7b6c8bfd173ef1b7bda68d16b8bc7e8'],
+};
+Object.assign(MT, MT_ID);
+/** npm 에 없는 방향은 Mozilla(Firefox) 공식 배포처에서 직접 받는다. */
+const CDN = 'https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/translations-models/';
+const IDEN = {
+  model: ['411195b7-3320-4390-87b8-47efed847e45.bin', 'eeed3d8c2c78ec7011b31b2419e1d2dfdf2a7cc0ee0dbb1fcd164c934cb5d328'],
+  lex: ['b1ef3f20-d635-454f-8936-9d9d9dc52a95.bin', '7a543087d4e9c1fe2f6b6f735b5e31aeadab80235e734c0388278722042ee3a2'],
+  vocab: ['a166d34f-91f1-46aa-bd74-3f0698cade5d.spm', 'a2dd1462abd17cccbbf3fefc562131f06b293f8ff6a5efad73ebb0176810d835'],
+};
 const ASR = { ko: 'moonshine-tiny-ko', en: 'moonshine-tiny-en' };
 const ASR_DATE = '2026-02-27';
 const ASR_SHA = {
@@ -48,6 +59,27 @@ function mt(pair) {
   const f = { [`mt-${pair}.model`]: model, [`mt-${pair}.lex`]: join_('lex.') };
   for (const v of ['vocab', 'srcvocab', 'trgvocab']) if (names.some((n) => n.startsWith(`${v}.`))) f[`mt-${pair}.${v}`] = join_(`${v}.`);
   return f;
+}
+
+/** 인니어→영어. 못 받으면 경고만 하고 뺀다(그 방향은 온라인에서만 번역). */
+async function idEn() {
+  const out = {};
+  try {
+    for (const [k, [f, hash]] of Object.entries(IDEN)) {
+      const p = join(TMP, `iden.${k}`);
+      if (!existsSync(p)) {
+        const r = await fetch(CDN + f);
+        if (!r.ok) throw new Error(`${k}: HTTP ${r.status}`);
+        writeFileSync(p, Buffer.from(await r.arrayBuffer()));
+      }
+      out[`mt-id-en.${k}`] = readFileSync(p);
+      if (sha(out[`mt-id-en.${k}`]) !== hash) throw new Error(`${k}: 해시 불일치`);
+    }
+    return out;
+  } catch (e) {
+    console.log(`::warning::인니어→영어 모델을 빼고 진행합니다: ${e.message}`);
+    return {};
+  }
 }
 
 function asr(lang) {
@@ -89,4 +121,5 @@ write('engine', {
 });
 write('ko', { text: { ...mt('ko-en'), ...mt('en-ko') }, voice: asr('ko') });
 write('en', { voice: asr('en') });
+write('id', { text: { ...mt('en-id'), ...await idEn() } });
 console.log('완료');

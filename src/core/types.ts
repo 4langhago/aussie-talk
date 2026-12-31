@@ -14,6 +14,8 @@ export interface LanguagePack {
   colloquial?: Record<string, string>;
   /** 번역 결과를 그 지역에서 쓰는 말로 바꾼다. 예: gasoline -> petrol */
   preferred?: Record<string, string>;
+  /** 이 언어를 쓰는 곳의 긴급전화 */
+  emergency?: { number: string; label: string };
   /** 상대가 보게 될 짧은 UI 문구 */
   ui: { holdToTalk: string; speak: string };
 }
@@ -27,6 +29,8 @@ export interface TranslateRequest {
   signal?: AbortSignal;
   /** 입력 중 미리보기: 클라우드 호출과 캐시 저장을 하지 않는다. */
   live?: boolean;
+  /** 앞선 대화. 클라우드 번역이 생략된 주어·지시어를 알아듣게 한다. */
+  context?: { source: string; target: string }[];
 }
 
 export interface TranslationProvider {
@@ -69,7 +73,10 @@ export interface STTEngine {
   readonly id: string;
   readonly requiresNetwork: boolean;
   isReady(lang: LanguagePack): boolean;
+  /** onSegment 가 있으면 실시간 통역: 말이 잠깐 끊길 때마다 한 문장씩 넘기고 계속 듣는다. */
   start(lang: LanguagePack, cb: {
+    continuous?: () => boolean;
+    onSegment?: (text: string) => void;
     onState(s: STTState): void;
     onPartial(text: string): void;
   }): Promise<STTSession>;

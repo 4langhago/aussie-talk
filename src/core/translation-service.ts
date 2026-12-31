@@ -1,11 +1,13 @@
 import type { TranslateRequest, TranslationProvider, TranslationResult, TranslationService } from './types';
 import { getCached, putCached } from './cache';
+import { ServiceError } from '../providers/cloud';
 import { runChain, withTimeout } from './fallback';
 import { network } from './network';
 import { numbersKept } from './numbers';
 import { matchPieces, suggest } from './phrasebook';
 
-const CLOUD_TIMEOUT = 2500;
+const CLOUD_TIMEOUT = 5000;
+const LOCAL_HOLD = 900;
 const NEURAL_TIMEOUT = 15000; // 콜드 스타트(모델 올리기) 포함. 그동안 추천 문장이 이미 떠 있다.
 
 /**
@@ -13,7 +15,7 @@ const NEURAL_TIMEOUT = 15000; // 콜드 스타트(모델 올리기) 포함. 그�
  *  1) 문장집 완전 일치 (0ms, 사람이 검수한 호주식 문장)
  *  2) 로컬 캐시 (0ms)
  *  3) 비슷한 문장 추천을 즉시 표시하면서
- *     - 온라인 + 클라우드 설정됨: 기기 모델과 동시에 출발 -> 먼저 온 것을 보여 주고 클라우드로 교체
+ *     - 온라인 + 클라우드 설정됨: 기기 모델과 동시에 출발 -> 온라인 결과를 쓰고, 늦으면 기기 결과를 먼저 보여 준다
  *     - 그 외: 기기 모델
  *  4) 모두 실패: 추천 문장만 남긴다
  */
@@ -57,21 +59,23 @@ export class DefaultTranslationService implements TranslationService {
 
     try {
       if (cloudReady) {
-        let cloudDone = false;
-        const local = cached ? Promise.reject(new Error('캐시로 표시 중')) : runChain([neural], signal);
-        const localShown = local.then((r) => { if (!cloudDone) save(r.value, 'neural'); });
-        localShown.catch(() => {});
+        // 기기 모델도 함께 돌리되, 온라인 결과가 LOCAL_HOLD 안에 오면 그것만 보여 준다(엉뚱한 문장이 먼저 번쩍이지 않게).
+        const local = cached ? null : runChain([neural], signal).then((r) => r.value);
+        local?.catch(() => {});
+        let done = false;
+        const hold = setTimeout(() => { local?.then((v) => { if (!done) emit({ text: v, provider: 'neural' }); }, () => {}); }, LOCAL_HOLD);
         try {
-          const v = await withTimeout((s) => this.cloud.translate({ text, from, to, signal: s }), CLOUD_TIMEOUT, signal);
-          cloudDone = true;
+          const v = await withTimeout((s) => this.cloud.translate({ ...req, text, signal: s }), CLOUD_TIMEOUT, signal);
+          done = true;
           return save(v, 'cloud');
         } catch (e) {
           if (signal?.aborted) throw e;
-          network.reportFailure();
+          if (!(e instanceof ServiceError)) network.reportFailure(); // 한도 초과 등은 오프라인이 아니다
           if (cached) return settled!;
-          await localShown;
-          return settled!;
-        }
+          const v = await local!;
+          done = true;
+          return save(v, 'neural');
+        } finally { clearTimeout(hold); }
       }
       return save((await runChain([neural], signal)).value, 'neural');
     } catch (e) {

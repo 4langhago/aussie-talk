@@ -1,29 +1,42 @@
 import type { TranslateRequest, TranslationProvider } from '../core/types';
 import { ENGINE_URL, findPair, hasPackFile, packStatus, readPackFile } from '../core/packs';
 import { RpcWorker } from '../workers/rpc';
-import { language } from '../languages/registry';
 import { localise, standardise } from './polish';
 
 /** 빔 폭. 한→영은 넓힐 때 시간·숫자 오역이 줄어 4, 영→한은 차이가 없어 1(최고 속도). */
 const BEAM: Record<string, number> = { 'ko-en': 4 };
 
 /** 기기 안에서 도는 신경망 번역(Mozilla Firefox 번역 모델 + Bergamot WASM). */
+const HUB = 'en';
+/** 폰 메모리를 지키려고 모델을 이만큼만 올려 둔다. 한↔인니는 영어를 거쳐 4개가 필요하다. */
+const MAX_LOADED = 4;
+
 export class NeuralProvider implements TranslationProvider {
   readonly id = 'neural' as const;
   readonly requiresNetwork = false;
   private loading = new Map<string, Promise<RpcWorker>>();
-  private loaded = new Set<string>();
 
-  isReady(from: string, to: string) { return packStatus('text').ready && !!findPair(from, to); }
-  isLoaded(from: string, to: string) { return this.loaded.has(`${from}-${to}`); }
+  /** 직접 번역 모델이 없으면 영어를 거친다: 한→영→인니 */
+  private route(from: string, to: string): [string, string][] | null {
+    if (findPair(from, to)) return [[from, to]];
+    return findPair(from, HUB) && findPair(HUB, to) ? [[from, HUB], [HUB, to]] : null;
+  }
+  isReady(from: string, to: string) { return packStatus('text').ready && !!this.route(from, to); }
+  async warmRoute(from: string, to: string) { for (const [a, b] of this.route(from, to) ?? []) await this.warmUp(a, b); }
 
   /** 앱이 뜬 직후 유휴 시간에 미리 올려 두면 첫 번역도 기다리지 않는다. */
   warmUp(from: string, to: string): Promise<RpcWorker> {
     const pair = `${from}-${to}`;
     let p = this.loading.get(pair);
-    if (!p) {
+    if (p) { this.loading.delete(pair); this.loading.set(pair, p); }
+    else {
+      while (this.loading.size >= MAX_LOADED) {
+        const [old, w] = this.loading.entries().next().value!;
+        this.loading.delete(old);
+        void w.then((x) => x.terminate(), () => {});
+      }
       p = this.load(from, to);
-      p.then(() => this.loaded.add(pair), () => this.loading.delete(pair));
+      p.catch(() => this.loading.delete(pair));
       this.loading.set(pair, p);
     }
     return p;
@@ -40,19 +53,24 @@ export class NeuralProvider implements TranslationProvider {
     ]);
     const w = new RpcWorker(new Worker(new URL('../workers/mt.worker.ts', import.meta.url), { type: 'module' }));
     await w.call('load', { wasm, model, lex, vocabs, beam: BEAM[`${from}-${to}`] ?? 1 }, [wasm, model, lex, ...vocabs]);
-    await w.call('translate', { text: language(from).code === 'ko' ? '안녕하세요' : 'Hello' }); // 첫 추론 지연 제거
+    await w.call('translate', { text: from === 'ko' ? '안녕하세요' : 'Hello' }); // 첫 추론 지연 제거
     return w;
   }
 
   async translate({ text, from, to }: TranslateRequest) {
+    let t = standardise(text, from);
+    for (const [a, b] of this.route(from, to) ?? []) t = await this.step(t, a, b);
+    return localise(t, text, to);
+  }
+
+  private async step(text: string, from: string, to: string) {
     const w = await this.warmUp(from, to);
     try {
-      return localise(await w.call<string>('translate', { text: standardise(text, from) }), text, to);
+      return await w.call<string>('translate', { text });
     } catch (e) {
       // 워커가 죽었으면 다음 요청 때 새로 띄운다.
       w.terminate();
       this.loading.delete(`${from}-${to}`);
-      this.loaded.delete(`${from}-${to}`);
       throw e;
     }
   }

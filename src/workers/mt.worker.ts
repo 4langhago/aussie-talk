@@ -14,7 +14,7 @@ quiet: true
 quiet-translation: true
 max-length-break: 128
 mini-batch-words: 1024
-workspace: 128
+workspace: 64
 max-length-factor: 2.0
 `;
 

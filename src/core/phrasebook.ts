@@ -1,13 +1,15 @@
 import index from '../phrasebooks/index.json';
 import type { Suggestion } from './types';
-import { canonEn, canonKo, translateByGrammar } from './grammar';
+import { canonEn, canonId, canonKo, translateByGrammar } from './grammar';
 
 export interface Phrase { text: string; alt?: string[] }
 type Book = Record<string, Phrase>;
 
 // 앱 번들에 포함되므로 첫 실행부터, 모델을 받기 전에도 오프라인에서 동작한다.
-const files = import.meta.glob<Book>(['../phrasebooks/*.json', '!../phrasebooks/index.json', '!../phrasebooks/grammar.*.json'], { eager: true, import: 'default' });
+const files = import.meta.glob<Book>(['../phrasebooks/*.json', '!../phrasebooks/index.json', '!../phrasebooks/grammar.json'], { eager: true, import: 'default' });
 const books = new Map(Object.entries(files).map(([p, b]) => [p.match(/([^/]+)\.json$/)![1], b]));
+const only: Record<string, string> = index.only;
+const usable = (id: string, a: string, b: string) => !only[id] || only[id] === a || only[id] === b;
 const byLocal = new Set<string>(index.spokenByLocal);
 
 export const chips = index.categories.filter((c) => c.chip);
@@ -41,7 +43,7 @@ function table(lang: string) {
 const isQ = (s: string) => /\?\s*$/.test(s);
 /** 말투·군말·조동사 차이를 없앤 열쇠. "혹시 화장실 어디 있나요" = "화장실 어디 있어요" */
 const loose = (s: string, lang: string) => lang === 'ko' ? canonKo(s)
-  : lang === 'en' ? canonEn(s).replace(/^(?:could|would|will|may|can) (i|we|you)\b/, 'can $1').replace(/^can i (?:grab|have|get)\b/, 'can i get').replace(/ today$/, '').replace(/\b(?:just|really|actually) /g, '').replace(/[ '.]/g, '') : normalize(s);
+  : lang === 'en' ? canonEn(s).replace(/^(?:could|would|will|may|can) (i|we|you)\b/, 'can $1').replace(/^can i (?:grab|have|get)\b/, 'can i get').replace(/ today$/, '').replace(/\b(?:just|really|actually) /g, '').replace(/[ '.]/g, '') : lang === 'id' ? canonId(s).replace(/ /g, '') : normalize(s);
 
 /** 열쇠 -> [평서문 id, 의문문 id]. "괜찮아요."와 "괜찮아요?"는 다른 말이다. */
 type Index = Map<string, [string?, string?]>;
@@ -58,7 +60,7 @@ function indexFor(lang: string) {
     for (const [id, p] of Object.entries(books.get(lang) ?? {}))
       for (const f of [p.text, ...(p.alt ?? [])]) {
         // 영어 alt 는 물음표 없이 적으므로 대표 문장을 따른다
-        const q = lang === 'en' && f !== p.text ? isQ(p.text) || /^(?:what|where|when|how|who|which|why|do|does|did|is|are|can|could|would|have|has|any|need|shall|should)\b/.test(f) : isQ(f);
+        const q = lang === 'en' && f !== p.text ? isQ(p.text) || /^(?:what|where|when|how|who|which|why|do|does|did|is|are|can|could|would|have|has|any|need|shall|should)\b/.test(f) : lang === 'id' ? isQ(p.text) : isQ(f);
         put(x.strict, normalize(f), q, id);
         put(x.loose, loose(f, lang), q, id);
       }
@@ -109,6 +111,7 @@ export function suggest(text: string, from: string, to: string, limit = 3): Sugg
   if (q.length < 2) return [];
   const qg = grams(q), best = new Map<string, Suggestion>();
   for (const r of table(from)) {
+    if (!usable(r.id, from, to)) continue;
     let hit = 0;
     for (const g of qg) if (r.grams.has(g)) hit++;
     const score = (2 * hit) / (qg.size + r.grams.size) + (r.norm.includes(q) ? 0.3 : 0);
@@ -123,7 +126,7 @@ export function suggest(text: string, from: string, to: string, limit = 3): Sugg
 export function phrasesFor(category: string, from: string, to: string, travellerSpeaks: boolean): Suggestion[] {
   const c = index.categories.find((x) => x.id === category);
   return (c?.phrases ?? [])
-    .filter((id) => byLocal.has(id) !== travellerSpeaks)
+    .filter((id) => byLocal.has(id) !== travellerSpeaks && usable(id, from, to))
     .map((id) => ({ id, source: books.get(from)?.[id]?.text ?? '', target: books.get(to)?.[id]?.text ?? '', score: 1 }))
     .filter((p) => p.source && p.target);
 }

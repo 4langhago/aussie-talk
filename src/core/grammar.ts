@@ -1,12 +1,13 @@
-import data from '../phrasebooks/grammar.ko-en.json';
+import data from '../phrasebooks/grammar.json';
 
 /**
  * 문형 엔진: "{음식} {수}잔 주세요" 같은 틀에 단어·숫자·시각을 끼워 번역한다.
  * 틀 전체가 정확히 맞을 때만 답하므로, 모델과 달리 뜻을 지어내지 않는다.
  */
-interface Word { ko: string[]; a: string; en: string[]; pl: string }
+type Lang = 'ko' | 'en' | 'id';
+interface Word { ko: string[]; id: string[]; a: string; en: string[]; pl: string }
 const words = data.words as Record<string, Word[]>;
-const patterns = data.patterns as unknown as Record<string, [string, string][]>;
+const patterns = data.patterns as unknown as Record<Lang, [string, Partial<Record<Lang, string>>][]>;
 
 // ── 정규화 ───────────────────────────────────────────
 /** 뜻이 같은 어미·군말을 하나로 모은다. 부정·시제는 건드리지 않는다. */
@@ -54,6 +55,45 @@ const digits = (t: string) => t
   .replace(/\b(\d) hundred(?: and)?(?: (\d{1,2}))?\b/g, (_, a, b) => String(+a * 100 + (+b || 0)))
   .replace(/\b(\d+) times\b/g, '$1 times');
 
+// ── 인도네시아어 ─────────────────────────────────────
+const ID_N: Record<string, number> = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10, sebelas: 11, seratus: 100, seribu: 1000, sejuta: 1000000 };
+const ID_WORDS = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'];
+const ID_SLANG: Record<string, string> = { nggak: 'tidak', enggak: 'tidak', gak: 'tidak', ga: 'tidak', ngga: 'tidak', ndak: 'tidak', tak: 'tidak', udah: 'sudah', aja: 'saja', gimana: 'bagaimana', kalo: 'kalau', dimana: 'di mana', kemana: 'ke mana', pake: 'pakai', silahkan: 'silakan', makasih: 'terima kasih', gapapa: 'tidak apa apa', setelah: 'sesudah' };
+
+/** "lima puluh ribu", "50.000", "50 ribu", "50k" -> 50000 */
+function idDigits(t: string): string {
+  t = t.replace(/\brp\.? ?(?=\d)/g, '').replace(/\brupiah\b/g, '').replace(/\b(\d{1,3}(?:[.,]\d{3})+)\b/g, (m) => m.replace(/[.,]/g, ''))
+    .replace(/\b(\d+)[.,](\d) ?juta\b/g, (_, a, b) => String(+a * 1e6 + +b * 1e5)).replace(/\b(\d+) ?(?:k|rb)\b/g, (_, a) => String(+a * 1000)).replace(/\b(\d{1,2})[.:](\d\d)\b/g, '$1 $2');
+  const out: string[] = [];
+  let total = 0, cur = 0, on = false;
+  const flush = () => { if (on) out.push(String(total + cur)); total = cur = 0; on = false; };
+  const ws = t.split(/\s+/).filter(Boolean);
+  for (let i = 0; i < ws.length; i++) {
+    const w = ws[i];
+    if (w in ID_N && ID_N[w] < 1000) { cur += ID_N[w]; on = true; }
+    else if (on && w === 'belas') cur += 10;
+    else if (on && w === 'puluh') cur = cur - (cur % 10) + (cur % 10) * 10;
+    else if (on && w === 'ratus') cur *= 100;
+    else if (w === 'seribu') { total += 1000; on = true; }
+    else if (w === 'sejuta') { total += 1e6; on = true; }
+    else if (on && w === 'ribu') { total += cur * 1000; cur = 0; }
+    else if (on && w === 'juta') { total += cur * 1e6; cur = 0; }
+    else if (/^\d+$/.test(w) && /^(?:ribu|juta|ratus|puluh)$/.test(ws[i + 1] ?? '')) { cur += +w; on = true; }
+    else { flush(); out.push(w); }
+  }
+  flush();
+  return out.join(' ').replace(/\bjam setengah (\d+)\b/g, (_, h) => `jam ${+h === 1 ? 12 : h - 1} 30`) // setengah delapan = 7시 반
+    .replace(/\bjam (\d+) lewat (\d+)\b/g, 'jam $1 $2').replace(/\bjam (\d+) kurang (\d+)\b/g, (_, h, m) => `jam ${h - 1} ${60 - m}`);
+}
+
+export function canonId(s: string): string {
+  let t = ` ${s.toLowerCase().replace(/-/g, ' ').replace(/[^\p{L}\p{N}.,:%]/gu, ' ').replace(/[.,:](?!\d)/g, ' ').replace(/\s+/g, ' ').trim()} `;
+  t = t.replace(/[a-z]+/g, (w) => (w in ID_SLANG ? ID_SLANG[w] : w));
+  // 부르는 말·추임새
+  t = t.replace(/ (?:ya|dong|sih|nih|kok|deh|kan|pak|bapak|bu|mas|mbak|kak|kakak|bang|bli|mbok|mister|om|anda|lho|loh|oh|eh|halo) (?=\S)/g, ' ').replace(/ (?:ya|dong|sih|nih|kok|deh|kan|pak|bu|mas|mbak|kak|kakak|bang|bli|mbok|mister|om|lho|loh|terima kasih) $/, ' ').replace(/^ (?:permisi|maaf|baik|ok|oke) (?=\S+ \S)/, ' ');
+  return t.replace(/\b([a-z]{4,})nya\b/g, (m, w) => (/^(?:biasa|hanya|tanya|punya)/.test(m) ? m : w)).replace(/\s+/g, ' ').trim();
+}
+
 // ── 한국어 수·시각 ───────────────────────────────────
 const NATIVE = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
 const KN: Record<string, number> = {};
@@ -85,6 +125,51 @@ function timeEnKo(s: string): string {
   const part = ap === 'am' ? '오전 ' : ap === 'pm' ? '오후 ' : '';
   return `${part}${+h}시${m && +m ? ` ${+m}분` : ''}`;
 }
+function timeKo(s: string): { part?: string; hour: number; min: number } {
+  const [, part, h, m] = s.match(new RegExp(`^(오전|오후|아침|점심|저녁|밤|새벽)?(${KN_RE})시(반|(?:${KN_RE})분)?$`))!;
+  return { part, hour: num(h), min: !m ? 0 : m === '반' ? 30 : num(m.slice(0, -1)) };
+}
+function timeKoId(s: string): string {
+  const { part, hour, min } = timeKo(s), c = `jam ${hour}${min ? `.${String(min).padStart(2, '0')}` : ''}`;
+  if (!part) return c;
+  if (/오전|아침|새벽/.test(part)) return `${c} pagi`;
+  if (/저녁|밤/.test(part)) return `${c} malam`;
+  return `${c} ${hour === 12 || hour < 3 ? 'siang' : hour < 7 ? 'sore' : 'malam'}`;
+}
+function timeIdKo(s: string): string {
+  const [, h, m, p] = s.match(/^(?:jam |pukul )(\d{1,2})(?: (\d\d))?(?: (pagi|siang|sore|malam))?$/)!;
+  const part = !p ? '' : p === 'pagi' || (p === 'siang' && +h < 12 && +h > 9) ? '오전 ' : '오후 ';
+  return `${part}${+h}시${m && +m ? ` ${+m}분` : ''}`;
+}
+/** 50000 -> 5만 루피아 */
+function rupiahKo(n: number): string {
+  const man = Math.floor(n / 10000), cheon = Math.floor((n % 10000) / 1000), rest = n % 1000;
+  return `${[man && `${man}만`, cheon && `${cheon}천`, rest].filter(Boolean).join(' ')} 루피아`;
+}
+/** 오만·5만·이십오만오천·50000 -> 숫자 */
+function koRupiah(s: string): number {
+  let t = s.replace(/루피아?$/, ''), total = 0;
+  const small = (x: string): number => {
+    if (!x) return 0;
+    if (/^\d+$/.test(x)) return +x;
+    let v = 0, d = 0;
+    for (const c of x.match(/\d+|./g)!) {
+      if (/\d/.test(c)) d = +c;
+      else if (SINO.includes(c)) d = SINO.indexOf(c) + 1;
+      else { v += (d || 1) * ({ 십: 10, 백: 100, 천: 1000 } as Record<string, number>)[c]; d = 0; }
+    }
+    return v + d;
+  };
+  const i = t.indexOf('만');
+  if (i >= 0) { total = (small(t.slice(0, i)) || 1) * 10000; t = t.slice(i + 1); }
+  return total + small(t);
+}
+const DAYS_ID: Record<string, string> = { 오늘저녁: 'nanti malam', 오늘밤: 'nanti malam', 오늘: 'hari ini', 내일저녁: 'besok malam', 내일: 'besok', 모레: 'lusa', 이번주말: 'akhir pekan ini',
+  월요일: 'hari Senin', 화요일: 'hari Selasa', 수요일: 'hari Rabu', 목요일: 'hari Kamis', 금요일: 'hari Jumat', 토요일: 'hari Sabtu', 일요일: 'hari Minggu' };
+const DIRS_ID: Record<string, string> = { 'di sebelah kiri': '왼쪽에 있어요', 'sebelah kiri': '왼쪽에 있어요', 'di kiri': '왼쪽에 있어요', 'di sebelah kanan': '오른쪽에 있어요', 'sebelah kanan': '오른쪽에 있어요', 'di kanan': '오른쪽에 있어요',
+  'di sana': '저쪽에 있어요', 'sebelah sana': '저쪽에 있어요', 'di sebelah sana': '저쪽에 있어요', 'di situ': '저기 있어요', 'di sini': '여기 있어요', 'di depan': '앞쪽에 있어요', 'di belakang': '뒤쪽에 있어요', 'di samping': '바로 옆에 있어요', 'di sebelah': '바로 옆에 있어요',
+  'di seberang jalan': '길 건너편에 있어요', 'di seberang': '맞은편에 있어요', 'di atas': '위층에 있어요', 'di lantai atas': '위층에 있어요', 'di bawah': '아래층에 있어요', 'di luar': '밖에 있어요', 'di dalam': '안에 있어요', 'di ujung': '끝에 있어요', 'di pojok': '구석에 있어요', 'dekat sini': '이 근처에 있어요', 'lurus saja': '쭉 가시면 돼요' };
+const MEALS_ID: Record<string, string> = { 'sesudah makan': '식후에', 'habis makan': '식후에', 'sebelum makan': '식전에', 'sebelum tidur': '자기 전에', 'saat makan': '식사와 함께' };
 const DAYS: Record<string, string> = { 오늘저녁: 'tonight', 오늘밤: 'tonight', 오늘: 'today', 내일저녁: 'tomorrow night', 내일: 'tomorrow', 모레: 'the day after tomorrow', 이번주말: 'this weekend',
   월요일: 'on Monday', 화요일: 'on Tuesday', 수요일: 'on Wednesday', 목요일: 'on Thursday', 금요일: 'on Friday', 토요일: 'on Saturday', 일요일: 'on Sunday' };
 const DIRS: Record<string, string> = {
@@ -102,30 +187,33 @@ const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const enForm = (s: string) => canonEn(s);
 const DET = "(?:any|some|a|an|the|your|my|another|extra) ";
 
-const index: Record<'ko' | 'en', Record<string, Map<string, Word>>> = { ko: {}, en: {} };
+const index: Record<Lang, Record<string, Map<string, Word>>> = { ko: {}, en: {}, id: {} };
 for (const [type, list] of Object.entries(words)) {
-  const k = (index.ko[type] = new Map<string, Word>()), e = (index.en[type] = new Map<string, Word>());
+  const k = (index.ko[type] = new Map<string, Word>()), e = (index.en[type] = new Map<string, Word>()), d = (index.id[type] = new Map<string, Word>());
   for (const w of list) {
     for (const f of w.ko) if (!k.has(squash(f))) k.set(squash(f), w);
+    for (const f of w.id) if (!d.has(canonId(f))) d.set(canonId(f), w);
     for (const f of [...w.en, w.pl, ...(type === 'spot' ? [w.a] : [])]) if (!e.has(enForm(f))) e.set(enForm(f), w);
   }
 }
 
 const MONEY = '\\$\\d+(?:\\.\\d\\d)?|\\d+ dollars?(?:(?: and)? \\d\\d?(?: cents)?)?';
-function slotRe(lang: 'ko' | 'en', type: string): string {
+function slotRe(lang: Lang, type: string): string {
   if (index[lang][type]) return alt([...index[lang][type].keys()]);
-  if (lang === 'ko') return ({ n: KN_RE, time: KO_TIME, day: Object.keys(DAYS).join('|') } as Record<string, string>)[type];
+  if (lang === 'ko') return ({ n: KN_RE, time: KO_TIME, day: Object.keys(DAYS).join('|'), rp: `(?:\\d{1,4}|[${SINO}십백천]+)?만(?:\\d?천|[${SINO}]천|\\d{4})?(?:루피아?)?|(?:\\d{4,8}|\\d천|[${SINO}]천)루피아?|\\d{5,8}` } as Record<string, string>)[type];
+  if (lang === 'id') return ({ n: '\\d{1,3}', rp: '\\d{4,9}', time: '(?:jam |pukul )\\d{1,2}(?: \\d\\d)?(?: (?:pagi|siang|sore|malam))?', dir: alt(Object.keys(DIRS_ID)), meal: alt(Object.keys(MEALS_ID)) } as Record<string, string>)[type];
   return ({ n: '\\d{1,4}', time: "\\d{1,2}(?:[: ]\\d\\d)?(?: ?(?:am|pm|o'clock))?", money: MONEY, cash: `${MONEY}|\\d+ \\d\\d`, dir: alt([...Object.keys(DIRS)]), meal: alt(Object.keys(MEALS)) } as Record<string, string>)[type];
 }
 
-interface Rule { re: RegExp; slots: { name: string; type: string }[]; out: string }
+interface Rule { re: RegExp; slots: { name: string; type: string }[]; out: Partial<Record<Lang, string>> }
 const compiled = new Map<string, Rule[]>();
-function rules(lang: 'ko' | 'en'): Rule[] {
+function rules(lang: Lang): Rule[] {
   let r = compiled.get(lang);
   if (!r) {
     r = patterns[lang].map(([src, out]) => {
       const slots: Rule['slots'] = [];
-      const body = src.replace(/\{(\w+)\}/g, (_, name: string) => {
+      // 인니어 입력은 -nya 를 떼고 비교하므로 틀에서도 있어도 되고 없어도 되게 한다
+      const body = (lang === 'id' ? src.replace(/([a-z]{4,})nya/g, '$1(?:nya)?') : src).replace(/\{(\w+)\}/g, (_, name: string) => {
         if (name === 'o') return '(?:은|는|이|가|을|를|도|만)?';
         if (name === 'cnt') return '(?:개|잔|병|인분|접시|그릇|조각|명|장|캔|컵|켤레|벌|줄|세트|판)?';
         if (name === 'det') return DET;
@@ -167,43 +255,70 @@ const lastHasBatchim = (s: string) => {
   return c ? (c.charCodeAt(0) - 0xac00) % 28 > 0 : false;
 };
 
-function apply(lang: 'ko' | 'en', text: string): string | null {
-  for (const { re, slots, out } of rules(lang)) {
-    const m = text.match(re);
+const MISSING = Symbol();
+type Slot = { type: string; raw?: string };
+
+function toEn(x: Slot, form: string | undefined, n: number, w?: Word): string {
+  const raw = x.raw!;
+  if (w) return /^n\d?$/.test(form ?? '') ? wordEn(w, x.type, 'n', n) : wordEn(w, x.type, form, n);
+  if (x.type === 'time') return timeKoEn(raw);
+  if (x.type === 'day') return `${form ?? ''}${DAYS[raw]}`;
+  if (x.type === 'rp') return `${koRupiah(raw).toLocaleString('en')} rupiah`;
+  const v = num(raw);
+  return form === 's' ? (v === 1 ? '' : 's') : form === 'child' ? (v === 1 ? 'child' : 'children') : EN_N(v);
+}
+function toId(x: Slot, form: string | undefined, n: number, w?: Word): string | typeof MISSING {
+  const raw = x.raw!, idn = (v: number) => ID_WORDS[v] || String(v);
+  if (w) return !w.id[0] ? MISSING : /^n\d?$/.test(form ?? '') ? `${idn(n)} ${w.id[0]}` : form === 'A' ? cap(w.id[0]) : w.id[0];
+  if (x.type === 'time') return timeKoId(raw);
+  if (x.type === 'day') return `${form ?? ''}${DAYS_ID[raw]}`;
+  if (x.type === 'rp') return `Rp${koRupiah(raw).toLocaleString('de')}`;
+  return idn(num(raw));
+}
+function toKo(x: Slot, from: Lang, w?: Word): string {
+  const raw = x.raw!, id = from === 'id';
+  if (w) return w.ko[0];
+  if (x.type === 'time') return id ? timeIdKo(raw) : timeEnKo(raw);
+  if (x.type === 'money' || x.type === 'cash') return money(raw);
+  if (x.type === 'rp') return rupiahKo(+raw);
+  if (x.type === 'dir') return (id ? DIRS_ID : DIRS)[raw];
+  return x.type === 'meal' ? (id ? MEALS_ID : MEALS)[raw] : raw;
+}
+
+const PLURAL_NOUN = /How much is (the|this) (.*(?:glasses|shoes|sneakers|trousers|shorts|socks|gloves|slippers|earphones|clubs|balls|chips|noodles|nuggets|vitamins|snacks|nappies|pads|painkillers))\?/;
+
+function apply(from: Lang, to: Lang, text: string): string | null {
+  for (const { re, slots, out } of rules(from)) {
+    const template = out[to], m = template && text.match(re);
     if (!m) continue;
-    const v = new Map(slots.map((s, i) => [s.name, { type: s.type, raw: m[i + 1] as string | undefined }]));
-    let res = out.replace(/\{(\w+)(?::([^}]*))?\}/g, (_, name: string, form?: string) => {
+    const v = new Map<string, Slot>(slots.map((s, i) => [s.name, { type: s.type, raw: m[i + 1] }]));
+    let missing = false;
+    const res = template.replace(/\{(\w+)(?::([^}]*))?\}/g, (_, name: string, form?: string) => {
       const x = v.get(name);
       if (!x?.raw) return '';
-      const w = index[lang][x.type]?.get(x.raw);
-      if (lang === 'ko') {
-        if (w) {
-          const isN = form?.match(/^n(\d?)$/);
-          if (form === 'more') return wordEn(w, x.type, 'more', num(v.get('n')!.raw!));
-          return isN ? wordEn(w, x.type, 'n', num(v.get(`n${isN[1]}`)!.raw!)) : wordEn(w, x.type, form);
-        }
-        if (x.type === 'time') return timeKoEn(x.raw);
-        if (x.type === 'day') return `${form ?? ''}${DAYS[x.raw]}`;
-        const n = num(x.raw);
-        return form === 's' ? (n === 1 ? '' : 's') : form === 'child' ? (n === 1 ? 'child' : 'children') : EN_N(n);
-      }
-      if (w) return w.ko[0];
-      return x.type === 'time' ? timeEnKo(x.raw) : x.type === 'money' || x.type === 'cash' ? money(x.raw) : x.type === 'dir' ? DIRS[x.raw] : x.type === 'meal' ? MEALS[x.raw] : x.raw;
+      const w = index[from][x.type]?.get(x.raw);
+      const count = v.get(form && /^n\d$/.test(form) ? form : 'n')?.raw;
+      const n = count ? num(count) : 0;
+      const t = to === 'en' ? toEn(x, form, n, w) : to === 'id' ? toId(x, form, n, w) : toKo(x, from, w);
+      if (t === MISSING) { missing = true; return ''; }
+      return t as string;
     });
-    if (lang === 'ko') return cap(res.replace(/ (a|p)m\./, ' $1m.').replace(/How much is (the|this) (.*(?:glasses|shoes|sneakers|trousers|shorts|socks|gloves|slippers|earphones|clubs|balls|chips|noodles|nuggets|vitamins|snacks|nappies|pads|painkillers))\?/, (_, d, x) => `How much are ${d === 'this' ? 'these' : 'the'} ${x}?`).replace(/^My (.*(?:glasses|sunglasses|shoes|earphones)) has been/, 'My $1 have been'));
-    res = res.replace(/(.?)\{(.)\/(.)\}/g, (_, p, a, b) => p + (lastHasBatchim(p) ? a : b));
-    return res.replace(/(\d) (?=정거장)/g, '$1');
+    if (missing) continue;
+    if (to === 'en') return cap(res.replace(/ (a|p)m\./, ' $1m.').replace(PLURAL_NOUN, (_, d, x) => `How much are ${d === 'this' ? 'these' : 'the'} ${x}?`).replace(/^My (.*(?:glasses|sunglasses|shoes|earphones)) has been/, 'My $1 have been'));
+    if (to === 'id') return cap(res);
+    return res.replace(/(.?)\{(.)\/(.)\}/g, (_, p, a, b) => p + (lastHasBatchim(p) ? a : b)).replace(/(\d) (?=정거장)/g, '$1');
   }
   return null;
 }
 
 /** 문형으로 번역한다. 맞는 틀이 없으면 null. */
 export function translateByGrammar(text: string, from: string, to: string): string | null {
-  if (from === 'ko' && to === 'en') {
-    const out = apply('ko', canonKo(text));
+  if (from === 'ko' && (to === 'en' || to === 'id')) {
+    const out = apply('ko', to, canonKo(text));
     // "영수증 있어요."(가지고 있다)와 "영수증 있어요?"(있나요)를 문장부호로 구분한다.
     return out?.endsWith('?') && /[.!]\s*$/.test(text) && !/(주세요|주시겠어요|까요|나요|싶어요|해요)[.!]\s*$/.test(text) ? null : out;
   }
-  if (from === 'en' && to === 'ko') return apply('en', digits(canonEn(text)));
+  if (from === 'en' && to === 'ko') return apply('en', 'ko', digits(canonEn(text)));
+  if (from === 'id' && to === 'ko') return apply('id', 'ko', idDigits(canonId(text)));
   return null;
 }

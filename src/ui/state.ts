@@ -4,12 +4,13 @@ import { languages, language } from '../languages/registry';
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* 비공개 모드 */ } };
 
-const codes = languages().map((l) => l.code);
+const order = ['ko', 'en', 'id'];
+const codes = languages().map((l) => l.code).sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
 export const HOME = codes.includes('ko') ? 'ko' : codes[0]; // 여행자 언어
 const subs = new Set<() => void>();
 
-let from = HOME;
-let to = codes.find((c) => c !== HOME)!;
+const saved = (read('pair') ?? '').split('-');
+let [from, to] = saved.length === 2 && saved.every((c) => codes.includes(c)) && saved[0] !== saved[1] ? saved : [HOME, codes.find((c) => c !== HOME)!];
 
 export const state = {
   get from() { return language(from); },
@@ -18,8 +19,11 @@ export const state = {
     if (f === t) t = codes.find((c) => c !== f)!;
     if (f === from && t === to) return;
     from = f; to = t;
+    write('pair', `${from}-${to}`);
     subs.forEach((s) => s());
   },
+  /** 마이크 버튼 자리는 방향과 무관하게 고정: 왼쪽은 내 언어 */
+  get sides() { return (to === HOME ? [to, from] : from === HOME ? [from, to] : [from, to].sort()).map(language); },
   swap() { this.set(to, from); },
   subscribe(fn: () => void) { subs.add(fn); },
   get autoSpeak() { return read('autoSpeak') !== '0'; },

@@ -21,7 +21,10 @@ const emit = () => listeners.forEach((l) => l());
 export const packStatus = (g: Group) => status[g];
 export const onPackChange = (fn: () => void) => { listeners.add(fn); return () => listeners.delete(fn); };
 
-const packUrls = () => [ENGINE_URL, ...languages().map((l) => l.offlinePackUrl)];
+let active = languages().map((l) => l.code).slice(0, 2);
+/** 지금 고른 두 언어에 필요한 파일만 센다. 인니어를 안 쓰면 인니어 팩을 받지 않는다. */
+export function setActiveLanguages(codes: string[]) { active = codes; return refreshPacks(); }
+const packUrls = () => [ENGINE_URL, ...languages().filter((l) => active.includes(l.code)).map((l) => l.offlinePackUrl)];
 const abs = (manifest: string, part: string) => new URL(part, new URL(manifest, document.baseURI)).href;
 
 /** 처음엔 캐시된 목록으로 즉시 판단하고, 없을 때만 네트워크에서 가져온다. */
@@ -39,7 +42,7 @@ async function loadManifests(cache: Cache) {
 }
 
 function* partsOf(group: Group) {
-  for (const [m, man] of manifests)
+  for (const [m, man] of manifests) if (packUrls().includes(m))
     for (const f of man.files) if (f.group === group)
       for (const p of f.parts) yield { ...p, url: abs(m, p.url) };
 }
@@ -52,10 +55,10 @@ export async function refreshPacks() {
     for (const g of ['text', 'voice'] as Group[]) {
       let got = 0, total = 0;
       for (const p of partsOf(g)) { total += p.bytes; if (have.has(p.url)) got += p.bytes; }
-      Object.assign(status[g], { have: got, total, ready: total > 0 && got === total });
+      Object.assign(status[g], { have: got, total, ready: total > 0 && got === total, error: undefined });
     }
   } catch (e) {
-    for (const s of Object.values(status)) s.error = s.ready ? undefined : message(e);
+    for (const s of Object.values(status)) Object.assign(s, { ready: false, error: message(e) });
   }
   emit();
 }
@@ -87,8 +90,10 @@ export async function downloadPack(group: Group) {
   } catch (e) {
     s.error = message(e);
   }
+  const failed = s.error;
   s.busy = false;
   await refreshPacks();
+  if (failed && !s.ready) { s.error = failed; emit(); }
 }
 
 export async function deletePacks() {

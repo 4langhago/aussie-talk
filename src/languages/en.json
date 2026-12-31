@@ -82,6 +82,10 @@
     "restroom": "toilet",
     "trash can": "bin"
   },
+  "emergency": {
+    "number": "000",
+    "label": "긴급전화 000 (경찰·소방·구급)"
+  },
   "ui": {
     "holdToTalk": "Hold to talk",
     "speak": "Read aloud"

@@ -76,9 +76,9 @@ export class TalkLog {
 
   phrases(id: string, title: string) {
     this.view = 'phrases';
-    const mine = state.from.code === HOME;
+    const mine = state.from.code === HOME, sos = [state.from, state.to].find((l) => l.emergency)?.emergency;
     this.el.replaceChildren(h('div', { className: 'list' },
-      id === 'medical' && h('a', { className: 'sos', href: 'tel:000' }, '긴급전화 000 (경찰·소방·구급)'),
+      (id === 'medical' || id === 'trouble') && !!sos && h('a', { className: 'sos', href: `tel:${sos.number}` }, sos.label),
       h('h2', {}, mine ? `${title} · 누르면 읽어 줍니다` : `${title} · 상대가 자주 하는 말`),
       ...phrasesFor(id, state.from.code, state.to.code, mine).map((s) => this.row(s))));
     this.el.scrollTop = 0;

@@ -1,311 +1,333 @@
-// 문형에 끼워 넣는 단어. 한국어;다른말 | 관사 붙인 영어 | 다른 영어 표현 | 복수형(불규칙일 때만)
+// 문형에 끼워 넣는 단어. 한국어;다른말 | 관사 붙인 영어 | 다른 영어 표현 | 복수형(불규칙일 때만) | 인도네시아어
 // 셀 수 없는 것은 some 으로 적는다.
 
 # food 주문하는 음식·음료
-커피 | a coffee
-아메리카노;롱블랙 | a long black | americano
-아이스 아메리카노;아아 | an iced long black | iced americano
-라테;라떼;카페라테;카페라떼 | a latte
-아이스 라테;아이스 라떼;아이스라떼 | an iced latte
-카푸치노 | a cappuccino
-플랫 화이트;플랫화이트 | a flat white
-모카 | a mocha
-에스프레소 | an espresso | short black
-핫초코;핫초콜릿 | a hot chocolate
-차;홍차 | a tea | cup of tea
-녹차 | a green tea
-물 | some water
-생수;물병 | a bottle of water | bottled water | bottles of water
-탄산수 | some sparkling water
-수돗물 | some tap water
-콜라 | a Coke | cola
-제로콜라;콜라제로 | a Coke Zero | coke no sugar
-사이다;스프라이트 | a Sprite | lemonade
-주스 | a juice
-오렌지 주스 | an orange juice | oj
-사과 주스 | an apple juice
-우유 | some milk
-맥주 | a beer
-생맥주 | a draught beer | beer on tap
-와인 | a glass of wine | wine | glasses of wine
-레드 와인 | a glass of red wine | red wine;red | glasses of red wine
-화이트 와인 | a glass of white wine | white wine | glasses of white wine
-햄버거;버거 | a burger | hamburger
-치즈버거 | a cheeseburger
-샌드위치 | a sandwich
-피자 | a pizza
-파스타 | a pasta
-스파게티 | a spaghetti
-스테이크 | a steak
-샐러드 | a salad
-수프;스프 | a soup | soup of the day
-피시 앤 칩스;피쉬앤칩스 | the fish and chips
-감자튀김 | some chips | fries;hot chips
-치킨 | some fried chicken
-치킨 너겟;너겟 | some chicken nuggets | nuggets
-미트파이;파이 | a meat pie | pie
-소시지 | a sausage | sausage roll
-핫도그 | a hot dog
-볶음밥 | a fried rice
-밥;공깃밥 | some rice
-국수;쌀국수 | some noodles
-빵 | some bread
-토스트 | some toast
-크루아상;크로와상 | a croissant
-머핀 | a muffin
-케이크 | a piece of cake | cake | pieces of cake
-쿠키 | a cookie | biscuit
-도넛 | a doughnut | donut
-아이스크림 | an ice cream
-팬케이크 | some pancakes
-아침 메뉴 | a breakfast menu
-오믈렛 | an omelette
-어린이 메뉴 | a kids' meal | kids meal
-굴 | some oysters
-새우 | some prawns
-연어 | the salmon
-양고기 | the lamb
-디저트 | a dessert
+커피 | a coffee |  |  | kopi
+아메리카노;롱블랙 | a long black | americano |  | americano;kopi hitam
+아이스 아메리카노;아아 | an iced long black | iced americano |  | es americano
+라테;라떼;카페라테;카페라떼 | a latte |  |  | latte;kopi susu
+아이스 라테;아이스 라떼;아이스라떼 | an iced latte |  |  | es latte;es kopi susu
+카푸치노 | a cappuccino |  |  | cappuccino
+플랫 화이트;플랫화이트 | a flat white |  |  | flat white
+모카 | a mocha |  |  | mocha
+에스프레소 | an espresso | short black |  | espresso
+핫초코;핫초콜릿 | a hot chocolate |  |  | cokelat panas
+차;홍차 | a tea | cup of tea |  | teh
+녹차 | a green tea |  |  | teh hijau
+물 | some water |  |  | air putih;air
+생수;물병 | a bottle of water | bottled water | bottles of water | air mineral;aqua
+탄산수 | some sparkling water |  |  | air soda
+수돗물 | some tap water |  |  | air keran
+콜라 | a Coke | cola |  | Coca-Cola;coke;cola
+제로콜라;콜라제로 | a Coke Zero | coke no sugar |  | Coke Zero
+사이다;스프라이트 | a Sprite | lemonade |  | Sprite
+주스 | a juice |  |  | jus
+오렌지 주스 | an orange juice | oj |  | jus jeruk
+사과 주스 | an apple juice |  |  | jus apel
+우유 | some milk |  |  | susu
+맥주 | a beer |  |  | bir
+생맥주 | a draught beer | beer on tap |  | bir draft
+와인 | a glass of wine | wine | glasses of wine | anggur;wine
+레드 와인 | a glass of red wine | red wine;red | glasses of red wine | anggur merah;red wine
+화이트 와인 | a glass of white wine | white wine | glasses of white wine | anggur putih;white wine
+햄버거;버거 | a burger | hamburger |  | burger
+치즈버거 | a cheeseburger |  |  | burger keju
+샌드위치 | a sandwich |  |  | sandwich;roti lapis
+피자 | a pizza |  |  | pizza
+파스타 | a pasta |  |  | pasta
+스파게티 | a spaghetti |  |  | spageti
+스테이크 | a steak |  |  | steak
+샐러드 | a salad |  |  | salad
+수프;스프 | a soup | soup of the day |  | sup
+피시 앤 칩스;피쉬앤칩스 | the fish and chips |  |  | fish and chips
+감자튀김 | some chips | fries;hot chips |  | kentang goreng
+치킨 | some fried chicken |  |  | ayam goreng
+치킨 너겟;너겟 | some chicken nuggets | nuggets |  | nugget ayam;nugget
+미트파이;파이 | a meat pie | pie |  | pai daging
+소시지 | a sausage | sausage roll |  | sosis
+핫도그 | a hot dog |  |  | hot dog
+볶음밥 | a fried rice |  |  | nasi goreng
+밥;공깃밥 | some rice |  |  | nasi putih;nasi
+국수;쌀국수 | some noodles |  |  | mi;mie
+빵 | some bread |  |  | roti
+토스트 | some toast |  |  | roti panggang
+크루아상;크로와상 | a croissant |  |  | croissant
+머핀 | a muffin |  |  | muffin
+케이크 | a piece of cake | cake | pieces of cake | kue
+쿠키 | a cookie | biscuit |  | kue kering;biskuit
+도넛 | a doughnut | donut |  | donat
+아이스크림 | an ice cream |  |  | es krim
+팬케이크 | some pancakes |  |  | panekuk;pancake
+아침 메뉴 | a breakfast menu |  |  | menu sarapan
+오믈렛 | an omelette |  |  | telur dadar;omelet
+어린이 메뉴 | a kids' meal | kids meal |  | menu anak
+굴 | some oysters |  |  | tiram
+새우 | some prawns |  |  | udang
+연어 | the salmon |  |  | salmon
+양고기 | the lamb |  |  | daging domba
+디저트 | a dessert |  |  | makanan penutup
+나시고렝 | a nasi goreng ||| nasi goreng
+미고렝 | a mie goreng ||| mie goreng;mi goreng
+나시짬뿌르 | a nasi campur ||| nasi campur
+박소 | a bakso | meatball soup || bakso
+소토 | a soto ||| soto;soto ayam
+른당;렌당 | some rendang ||| rendang
+사테;꼬치구이 | some satay ||| sate;satay
+가도가도 | a gado-gado ||| gado gado;gado-gado
+이칸바카르;생선구이 | a grilled fish || grilled fish | ikan bakar
+코코넛;코코넛 워터 | a young coconut | coconut || kelapa muda
+아이스티 | an iced tea ||| es teh;es teh manis
+발리 커피;발리커피 | a Balinese coffee ||| kopi bali
+빈땅;빈땅 맥주 | a Bintang ||| bintang;bir bintang
 
 # ingr 재료·알레르기
-견과류 | some nuts | nuts
-땅콩 | some peanuts | peanut
-아몬드 | some almonds | almond
-캐슈넛 | some cashews | cashew
-호두 | some walnuts | walnut
-우유 | some milk
-유제품 | some dairy | dairy products
-달걀;계란 | some eggs | egg
-밀가루;밀 | some wheat
-글루텐 | some gluten
-콩;대두 | some soy
-참깨;깨 | some sesame | sesame seeds
-새우 | some prawns | prawn;shrimp
-게 | some crab
-조개 | some clams | clam
-갑각류 | some shellfish | crustaceans
-생선 | some fish
-해산물 | some seafood
-복숭아 | some peaches | peach
-키위 | some kiwi fruit | kiwi
-딸기 | some strawberries | strawberry
-토마토 | some tomato | tomatoes
-양파 | some onion | onions
-마늘 | some garlic
-고수 | some coriander | cilantro
-오이 | some cucumber
-버섯 | some mushrooms | mushroom
-피클 | some pickles | pickle
-고추 | some chilli | chili
-치즈 | some cheese
-버터 | some butter
-마요네즈 | some mayonnaise | mayo
-케첩 | some tomato sauce | ketchup
-머스터드 | some mustard
-소스 | some sauce
-소금 | some salt
-설탕 | some sugar
-후추 | some pepper
-얼음 | some ice
-돼지고기 | some pork
-소고기 | some beef
-닭고기 | some chicken
-양고기 | some lamb
-베이컨 | some bacon
-햄 | some ham
-알코올;술 | some alcohol
-페니실린 | some penicillin
-항생제 | some antibiotics
-아스피린 | some aspirin
-이부프로펜 | some ibuprofen | nurofen
-꿀 | some honey
-벌 | some bees | bee stings
-꽃가루 | some pollen
-고양이 | some cats | cat
+견과류 | some nuts | nuts |  | kacang
+땅콩 | some peanuts | peanut |  | kacang tanah
+아몬드 | some almonds | almond |  | almond
+캐슈넛 | some cashews | cashew |  | kacang mete;mete
+호두 | some walnuts | walnut |  | kenari
+우유 | some milk |  |  | susu
+유제품 | some dairy | dairy products |  | produk susu
+달걀;계란 | some eggs | egg |  | telur
+밀가루;밀 | some wheat |  |  | gandum;terigu
+글루텐 | some gluten |  |  | gluten
+콩;대두 | some soy |  |  | kedelai
+참깨;깨 | some sesame | sesame seeds |  | wijen
+새우 | some prawns | prawn;shrimp |  | udang
+게 | some crab |  |  | kepiting
+조개 | some clams | clam |  | kerang
+갑각류 | some shellfish | crustaceans |  | udang dan kepiting
+생선 | some fish |  |  | ikan
+해산물 | some seafood |  |  | makanan laut;seafood
+복숭아 | some peaches | peach |  | persik
+키위 | some kiwi fruit | kiwi |  | kiwi
+딸기 | some strawberries | strawberry |  | stroberi
+토마토 | some tomato | tomatoes |  | tomat
+양파 | some onion | onions |  | bawang bombai;bawang
+마늘 | some garlic |  |  | bawang putih
+고수 | some coriander | cilantro |  | daun ketumbar;ketumbar
+오이 | some cucumber |  |  | timun
+버섯 | some mushrooms | mushroom |  | jamur
+피클 | some pickles | pickle |  | acar
+고추 | some chilli | chili |  | cabai;cabe;sambal
+치즈 | some cheese |  |  | keju
+버터 | some butter |  |  | mentega
+마요네즈 | some mayonnaise | mayo |  | mayones
+케첩 | some tomato sauce | ketchup |  | saus tomat
+머스터드 | some mustard |  |  | mustard
+소스 | some sauce |  |  | saus
+소금 | some salt |  |  | garam
+설탕 | some sugar |  |  | gula
+후추 | some pepper |  |  | merica;lada
+얼음 | some ice |  |  | es;es batu
+돼지고기 | some pork |  |  | daging babi;babi
+소고기 | some beef |  |  | daging sapi;sapi
+닭고기 | some chicken |  |  | daging ayam;ayam
+양고기 | some lamb |  |  | daging domba;kambing
+베이컨 | some bacon |  |  | bacon
+햄 | some ham |  |  | ham
+알코올;술 | some alcohol |  |  | alkohol
+페니실린 | some penicillin |  |  | penisilin
+항생제 | some antibiotics |  |  | antibiotik
+아스피린 | some aspirin |  |  | aspirin
+이부프로펜 | some ibuprofen | nurofen |  | ibuprofen
+꿀 | some honey |  |  | madu
+벌 | some bees | bee stings |  | lebah
+꽃가루 | some pollen |  |  | serbuk bunga
+고양이 | some cats | cat |  | kucing
 
 # item 물건
-빨대 | a straw
-냅킨;휴지 | a napkin | serviette
-물티슈 | some wet wipes
-포크 | a fork
-숟가락;수저 | a spoon
-나이프;칼 | a knife || knives
-젓가락 | some chopsticks
-접시 | a plate
-컵 | a cup
-잔;유리잔 | a glass
-그릇 | a bowl
-봉투;봉지;비닐봉지 | a bag
-메뉴판;메뉴 | a menu
-아기 의자;유아 의자 | a high chair
-수건 | a towel
-비누 | some soap
-샴푸 | some shampoo
-칫솔 | a toothbrush || toothbrushes
-치약 | some toothpaste
-화장지 | some toilet paper
-드라이기;헤어드라이어 | a hairdryer
-다리미 | an iron
-담요;이불 | a blanket
-베개 | a pillow
-옷걸이 | a coat hanger
-슬리퍼 | some slippers
-충전기 | a charger
-어댑터;돼지코;변환 플러그 | a power adaptor | adapter;adaptor
-보조 배터리;보조배터리 | a power bank
-케이블;충전 케이블 | a charging cable | cable
-이어폰 | some earphones
-유심;유심칩;심카드 | a SIM card | sim
-우산 | an umbrella
-우비 | a raincoat
-모자 | a hat
-선글라스 | some sunglasses | sunnies
-선크림;썬크림;자외선차단제 | some sunscreen
-수영복 | a swimsuit | swimmers;bathers
-티셔츠;티 | a T-shirt | t shirt
-바지 | some trousers | pants
-반바지 | some shorts
-치마 | a skirt
-원피스 | a dress
-재킷;자켓;외투;점퍼 | a jacket
-스웨터 | a jumper | sweater
-양말 | some socks
-신발 | some shoes
-운동화 | some sneakers | runners
-장갑 | some gloves
-가방 | a bag
-배낭 | a backpack
-캐리어;여행 가방;여행가방 | a suitcase
-시계 | a watch
-반지 | a ring
-목걸이 | a necklace
-기념품 | a souvenir
-엽서 | a postcard
-자석;마그넷 | a fridge magnet | magnet
-인형 | a soft toy | plush toy
-코알라 인형 | a toy koala
-장난감 | a toy
-영양제;비타민 | some vitamins
-마누카 꿀;마누카꿀 | some manuka honey
-초콜릿 | some chocolate
-과자 | some snacks
-과일 | some fruit
-기저귀 | some nappies | diapers
-분유 | some baby formula | formula
-생리대 | some sanitary pads | pads
-마스크 | a mask
-반창고;밴드 | a band-aid | plaster;bandaid
-체온계 | a thermometer
-진통제 | some painkillers | panadol
-감기약 | some cold medicine
-소화제 | some indigestion medicine
-멀미약 | some motion sickness tablets
-모기약;벌레퇴치제 | some insect repellent | mosquito repellent
-연고 | some ointment
-지갑 | a wallet
-여권 | a passport
-핸드폰;휴대폰;전화기 | a phone | mobile;mobile phone
-카메라 | a camera
-카드;신용카드 | a credit card | card
-열쇠;키 | a key
-카드키;방 키 | a key card | room key
-안경 | some glasses
-신분증 | some photo ID | id;identification
-면허증;운전면허증 | a driver's licence | drivers licence;licence;driver's license
-영수증 | a receipt
-표;티켓 | a ticket
-교통카드;마이키;마이키 카드 | a myki card | myki;travel card
-지도 | a map
-볼펜;펜 | a pen
-종이 | some paper
-유모차 | a pram | stroller
-휠체어 | a wheelchair
-카시트;어린이 카시트 | a child seat | car seat;booster seat
-자전거 | a bike | bicycle
-서핑보드 | a surfboard
-구명조끼 | a life jacket
-골프채 | some golf clubs
-골프공 | some golf balls
+빨대 | a straw |  |  | sedotan
+냅킨;휴지 | a napkin | serviette |  | serbet;tisu
+물티슈 | some wet wipes |  |  | tisu basah
+포크 | a fork |  |  | garpu
+숟가락;수저 | a spoon |  |  | sendok
+나이프;칼 | a knife |  | knives | pisau
+젓가락 | some chopsticks |  |  | sumpit
+접시 | a plate |  |  | piring
+컵 | a cup |  |  | cangkir
+잔;유리잔 | a glass |  |  | gelas
+그릇 | a bowl |  |  | mangkuk
+봉투;봉지;비닐봉지 | a bag |  |  | kantong;plastik;kresek
+메뉴판;메뉴 | a menu |  |  | menu
+아기 의자;유아 의자 | a high chair |  |  | kursi bayi
+수건 | a towel |  |  | handuk
+비누 | some soap |  |  | sabun
+샴푸 | some shampoo |  |  | sampo
+칫솔 | a toothbrush |  | toothbrushes | sikat gigi
+치약 | some toothpaste |  |  | pasta gigi;odol
+화장지 | some toilet paper |  |  | tisu toilet
+드라이기;헤어드라이어 | a hairdryer |  |  | pengering rambut;hair dryer
+다리미 | an iron |  |  | setrika
+담요;이불 | a blanket |  |  | selimut
+베개 | a pillow |  |  | bantal
+옷걸이 | a coat hanger |  |  | gantungan baju
+슬리퍼 | some slippers |  |  | sandal
+충전기 | a charger |  |  | charger;casan
+어댑터;돼지코;변환 플러그 | a power adaptor | adapter;adaptor |  | adaptor;colokan
+보조 배터리;보조배터리 | a power bank |  |  | power bank
+케이블;충전 케이블 | a charging cable | cable |  | kabel charger;kabel
+이어폰 | some earphones |  |  | earphone
+유심;유심칩;심카드 | a SIM card | sim |  | kartu SIM;sim card
+우산 | an umbrella |  |  | payung
+우비 | a raincoat |  |  | jas hujan
+모자 | a hat |  |  | topi
+선글라스 | some sunglasses | sunnies |  | kacamata hitam
+선크림;썬크림;자외선차단제 | some sunscreen |  |  | tabir surya;sunscreen;sunblock
+수영복 | a swimsuit | swimmers;bathers |  | baju renang
+티셔츠;티 | a T-shirt | t shirt |  | kaus;kaos
+바지 | some trousers | pants |  | celana
+반바지 | some shorts |  |  | celana pendek
+치마 | a skirt |  |  | rok
+원피스 | a dress |  |  | gaun;dress
+재킷;자켓;외투;점퍼 | a jacket |  |  | jaket
+스웨터 | a jumper | sweater |  | sweter
+양말 | some socks |  |  | kaus kaki
+신발 | some shoes |  |  | sepatu
+운동화 | some sneakers | runners |  | sepatu olahraga
+장갑 | some gloves |  |  | sarung tangan
+가방 | a bag |  |  | tas
+배낭 | a backpack |  |  | ransel
+캐리어;여행 가방;여행가방 | a suitcase |  |  | koper
+시계 | a watch |  |  | jam tangan
+반지 | a ring |  |  | cincin
+목걸이 | a necklace |  |  | kalung
+기념품 | a souvenir |  |  | oleh-oleh;suvenir
+엽서 | a postcard |  |  | kartu pos
+자석;마그넷 | a fridge magnet | magnet |  | magnet kulkas;magnet
+인형 | a soft toy | plush toy |  | boneka
+코알라 인형 | a toy koala |  |  | boneka koala
+장난감 | a toy |  |  | mainan
+영양제;비타민 | some vitamins |  |  | vitamin
+마누카 꿀;마누카꿀 | some manuka honey |  |  | madu manuka
+초콜릿 | some chocolate |  |  | cokelat
+과자 | some snacks |  |  | camilan;snack
+과일 | some fruit |  |  | buah;buah-buahan
+기저귀 | some nappies | diapers |  | popok
+분유 | some baby formula | formula |  | susu formula
+생리대 | some sanitary pads | pads |  | pembalut
+마스크 | a mask |  |  | masker
+반창고;밴드 | a band-aid | plaster;bandaid |  | plester
+체온계 | a thermometer |  |  | termometer
+진통제 | some painkillers | panadol |  | obat pereda nyeri;obat nyeri
+감기약 | some cold medicine |  |  | obat flu
+소화제 | some indigestion medicine |  |  | obat pencernaan
+멀미약 | some motion sickness tablets |  |  | obat mabuk
+모기약;벌레퇴치제 | some insect repellent | mosquito repellent |  | obat nyamuk;losion antinyamuk
+연고 | some ointment |  |  | salep
+지갑 | a wallet |  |  | dompet
+여권 | a passport |  |  | paspor
+핸드폰;휴대폰;전화기 | a phone | mobile;mobile phone |  | HP;handphone;ponsel
+카메라 | a camera |  |  | kamera
+카드;신용카드 | a credit card | card |  | kartu kredit;kartu
+열쇠;키 | a key |  |  | kunci
+카드키;방 키 | a key card | room key |  | kartu kunci;kunci kamar
+안경 | some glasses |  |  | kacamata
+신분증 | some photo ID | id;identification |  | kartu identitas;KTP;identitas
+면허증;운전면허증 | a driver's licence | drivers licence;licence;driver's license |  | SIM
+영수증 | a receipt |  |  | struk;kuitansi;bon
+표;티켓 | a ticket |  |  | tiket
+교통카드;마이키;마이키 카드 | a myki card | myki;travel card |  | kartu transportasi
+지도 | a map |  |  | peta
+볼펜;펜 | a pen |  |  | pulpen
+종이 | some paper |  |  | kertas
+유모차 | a pram | stroller |  | kereta bayi;stroller
+휠체어 | a wheelchair |  |  | kursi roda
+카시트;어린이 카시트 | a child seat | car seat;booster seat |  | kursi mobil anak;car seat
+자전거 | a bike | bicycle |  | sepeda
+서핑보드 | a surfboard |  |  | papan selancar
+구명조끼 | a life jacket |  |  | pelampung
+골프채 | some golf clubs |  |  | stik golf
+골프공 | some golf balls |  |  | bola golf
+사롱 | a sarong ||| sarung;kain sarung
+오토바이;스쿠터 | a scooter | motorbike || motor;sepeda motor
+헬멧 | a helmet ||| helm
+바틱;바틱 셔츠 | a batik shirt | batik || batik;kemeja batik
+스노클링 장비 | some snorkelling gear ||| alat snorkeling
 
 # device 고장 나는 것
-에어컨 | the air conditioning | air con;aircon
-히터;난방 | the heater | heating
-텔레비전;티비;티브이;TV | the TV
-리모컨 | the remote control | remote
-냉장고 | the fridge
-샤워기 | the shower
-변기;화장실 | the toilet
-세면대 | the sink
-전자레인지 | the microwave
-세탁기 | the washing machine
-커피 머신;커피머신 | the coffee machine
-전등;불;조명 | the light
-콘센트 | the power point | power outlet
-금고 | the safe
-엘리베이터 | the lift | elevator
-와이파이;인터넷 | the Wi-Fi | internet;wifi
-카드키 | the key card
-핸드폰;휴대폰 | the phone
-기계 | the machine
+에어컨 | the air conditioning | air con;aircon |  | AC
+히터;난방 | the heater | heating |  | pemanas
+텔레비전;티비;티브이;TV | the TV |  |  | TV
+리모컨 | the remote control | remote |  | remote
+냉장고 | the fridge |  |  | kulkas
+샤워기 | the shower |  |  | shower
+변기;화장실 | the toilet |  |  | toilet
+세면대 | the sink |  |  | wastafel
+전자레인지 | the microwave |  |  | microwave
+세탁기 | the washing machine |  |  | mesin cuci
+커피 머신;커피머신 | the coffee machine |  |  | mesin kopi
+전등;불;조명 | the light |  |  | lampu
+콘센트 | the power point | power outlet |  | colokan;stopkontak
+금고 | the safe |  |  | brankas
+엘리베이터 | the lift | elevator |  | lift
+와이파이;인터넷 | the Wi-Fi | internet;wifi |  | Wi-Fi;wifi;internet
+카드키 | the key card |  |  | kartu kunci
+핸드폰;휴대폰 | the phone |  |  | HP
+기계 | the machine |  |  | mesin
 
 # place 종류로 찾는 장소
-화장실 | a toilet | bathroom;restroom;toilets
-약국 | a chemist | pharmacy
-병원 | a hospital
-슈퍼;슈퍼마켓;마트 | a supermarket
-편의점 | a convenience store
-식당;음식점 | a restaurant
-한국 식당;한식당 | a Korean restaurant
-카페;커피숍 | a cafe
-빵집 | a bakery || bakeries
-은행 | a bank
-현금인출기;에이티엠;ATM | an ATM | cash machine
-환전소 | a currency exchange | money exchange
-주유소 | a petrol station | servo;gas station
-주차장 | a car park | parking lot
-버스 정류장;버스정류장 | a bus stop
-트램 정류장;트램정류장 | a tram stop
-기차역;역;전철역;지하철역 | a train station | station
-택시 승강장;택시 정류장 | a taxi rank
-쇼핑몰;백화점 | a shopping centre | mall;shopping mall
-시장 | a market
-우체국 | a post office
-경찰서 | a police station
-공원 | a park
-놀이터 | a playground
-해변;해수욕장;바닷가 | a beach
-수영장 | a swimming pool | pool
-호텔 | a hotel
-헬스장 | a gym
-빨래방 | a laundromat
-미용실 | a hairdresser
-서점 | a bookshop
-영화관 | a cinema
-박물관 | a museum
-미술관 | a gallery
-동물원 | a zoo
-교회 | a church
-골프장 | a golf course
-골프 연습장;골프연습장 | a driving range
-안내소;관광안내소;인포메이션 | an information centre | information desk;visitor centre
-서비스 센터 | a service centre
-엘리베이터 | a lift | elevator
-에스컬레이터 | an escalator
-계단 | some stairs | stairs
-출구;나가는 곳 | an exit
-입구 | an entrance
-흡연실;흡연 구역;흡연구역 | a smoking area
-수유실 | a parents' room | parents room;baby change room
-물 마시는 곳;식수대 | a drinking fountain | water fountain;bubbler
+화장실 | a toilet | bathroom;restroom;toilets |  | toilet;WC;kamar kecil
+약국 | a chemist | pharmacy |  | apotek
+병원 | a hospital |  |  | rumah sakit
+슈퍼;슈퍼마켓;마트 | a supermarket |  |  | supermarket
+편의점 | a convenience store |  |  | minimarket;indomaret;alfamart
+식당;음식점 | a restaurant |  |  | restoran;rumah makan
+한국 식당;한식당 | a Korean restaurant |  |  | restoran Korea
+카페;커피숍 | a cafe |  |  | kafe
+빵집 | a bakery |  | bakeries | toko roti
+은행 | a bank |  |  | bank
+현금인출기;에이티엠;ATM | an ATM | cash machine |  | ATM
+환전소 | a currency exchange | money exchange |  | tempat tukar uang;money changer
+주유소 | a petrol station | servo;gas station |  | pom bensin;SPBU
+주차장 | a car park | parking lot |  | tempat parkir;parkiran
+버스 정류장;버스정류장 | a bus stop |  |  | halte bus
+트램 정류장;트램정류장 | a tram stop |  |  | halte trem
+기차역;역;전철역;지하철역 | a train station | station |  | stasiun kereta;stasiun
+택시 승강장;택시 정류장 | a taxi rank |  |  | pangkalan taksi
+쇼핑몰;백화점 | a shopping centre | mall;shopping mall |  | mal;mall
+시장 | a market |  |  | pasar
+우체국 | a post office |  |  | kantor pos
+경찰서 | a police station |  |  | kantor polisi
+공원 | a park |  |  | taman
+놀이터 | a playground |  |  | taman bermain
+해변;해수욕장;바닷가 | a beach |  |  | pantai
+수영장 | a swimming pool | pool |  | kolam renang
+호텔 | a hotel |  |  | hotel
+헬스장 | a gym |  |  | gym
+빨래방 | a laundromat |  |  | binatu;laundry
+미용실 | a hairdresser |  |  | salon
+서점 | a bookshop |  |  | toko buku
+영화관 | a cinema |  |  | bioskop
+박물관 | a museum |  |  | museum
+미술관 | a gallery |  |  | galeri seni
+동물원 | a zoo |  |  | kebun binatang
+교회 | a church |  |  | gereja
+골프장 | a golf course |  |  | lapangan golf
+골프 연습장;골프연습장 | a driving range |  |  | driving range
+안내소;관광안내소;인포메이션 | an information centre | information desk;visitor centre |  | pusat informasi
+서비스 센터 | a service centre |  |  | pusat layanan
+엘리베이터 | a lift | elevator |  | lift
+에스컬레이터 | an escalator |  |  | eskalator
+계단 | some stairs | stairs |  | tangga
+출구;나가는 곳 | an exit |  |  | pintu keluar
+입구 | an entrance |  |  | pintu masuk
+흡연실;흡연 구역;흡연구역 | a smoking area |  |  | area merokok
+수유실 | a parents' room | parents room;baby change room |  | ruang menyusui
+물 마시는 곳;식수대 | a drinking fountain | water fountain;bubbler |  | tempat air minum
+마사지샵;마사지 가게;스파 | a massage place | spa || tempat pijat;spa
+사원;절 | a temple ||| pura
+기념품 가게 | a souvenir shop ||| toko oleh-oleh
+클리닉;의원 | a clinic | medical centre || klinik
 
 # spot 정해진 장소
-공항;멜버른 공항;멜번 공항 | the airport
+공항;멜버른 공항;멜번 공항 | the airport |  |  | bandara
 아발론 공항;아발론공항 | Avalon Airport
-시내;도심;시티 | the city | city centre;cbd
-호텔 | my hotel | the hotel
-이 호텔 | this hotel
-이 주소 | this address
-여기 | this place
+시내;도심;시티 | the city | city centre;cbd |  | pusat kota
+호텔 | my hotel | the hotel |  | hotel saya;hotel
+이 호텔 | this hotel |  |  | hotel ini
+이 주소 | this address |  |  | alamat ini
+여기 | this place |  |  | sini
 서던크로스역;서던 크로스 역 | Southern Cross Station
 플린더스 스트리트 역;플린더스역;플린더스 스트리트역 | Flinders Street Station
 페더레이션 스퀘어 | Federation Square | fed square
@@ -326,29 +348,48 @@
 야라 밸리;야라밸리 | the Yarra Valley
 차이나타운 | Chinatown
 도클랜즈;도클랜드 | Docklands
-시드니 | Sydney
+시드니 | Sydney |  |  | Sydney
 오페라 하우스;오페라하우스 | the Opera House
+우붓 | Ubud ||| Ubud
+스미냑 | Seminyak ||| Seminyak
+꾸따;쿠타;꾸따 해변 | Kuta ||| Kuta;pantai kuta
+사누르 | Sanur ||| Sanur
+짱구;창구 | Canggu ||| Canggu
+누사두아 | Nusa Dua ||| Nusa Dua
+짐바란 | Jimbaran ||| Jimbaran
+울루와뚜;울루와투;울루와뚜 사원 | Uluwatu ||| Uluwatu;pura uluwatu
+따나롯;타나롯;따나롯 사원 | Tanah Lot ||| Tanah Lot
+덴파사르;덴파사 | Denpasar ||| Denpasar
+누사페니다;누사 페니다 | Nusa Penida ||| Nusa Penida
+발리 | Bali ||| Bali
+발리 공항;응우라라이 공항 | Ngurah Rai Airport ||| Bandara Ngurah Rai
+할림 공항 | Halim Airport ||| Bandara Halim
+자카르타 | Jakarta ||| Jakarta
+카라왕 | Karawang ||| Karawang
+찌카랑;치카랑 | Cikarang ||| Cikarang
+브카시 | Bekasi ||| Bekasi
+쿠닝안 | Kuningan ||| Kuningan
 
 # body 신체
-머리 | a head
-눈 | an eye
-귀 | an ear
-코 | a nose
-목 | a throat | neck
-어깨 | a shoulder
-팔 | an arm
-팔꿈치 | an elbow
-손 | a hand
-손목 | a wrist
-손가락 | a finger
-가슴 | a chest
-배 | a stomach | tummy;belly
-허리;등 | a back
-엉덩이 | a bottom | hip
-다리 | a leg
-무릎 | a knee
-발목 | an ankle
-발 | a foot || feet
-발가락 | a toe
-이;이빨;치아 | a tooth || teeth
-피부 | some skin
+머리 | a head |  |  | kepala
+눈 | an eye |  |  | mata
+귀 | an ear |  |  | telinga
+코 | a nose |  |  | hidung
+목 | a throat | neck |  | tenggorokan;leher
+어깨 | a shoulder |  |  | bahu;pundak
+팔 | an arm |  |  | lengan
+팔꿈치 | an elbow |  |  | siku
+손 | a hand |  |  | tangan
+손목 | a wrist |  |  | pergelangan tangan
+손가락 | a finger |  |  | jari
+가슴 | a chest |  |  | dada
+배 | a stomach | tummy;belly |  | perut
+허리;등 | a back |  |  | pinggang;punggung
+엉덩이 | a bottom | hip |  | pantat;pinggul
+다리 | a leg |  |  | kaki
+무릎 | a knee |  |  | lutut
+발목 | an ankle |  |  | pergelangan kaki
+발 | a foot |  | feet | kaki
+발가락 | a toe |  |  | jari kaki
+이;이빨;치아 | a tooth |  | teeth | gigi
+피부 | some skin |  |  | kulit

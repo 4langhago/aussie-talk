@@ -1,7 +1,6 @@
-import type { STTSession, STTState } from '../core/types';
+import type { LanguagePack, STTSession, STTState } from '../core/types';
 import { NoSpeechEngine, type SpeechService } from '../speech/speech-service';
 import { state } from './state';
-import { $ } from './dom';
 
 const TAP_MS = 300;       // 이보다 짧게 누르면 "켜 두기"로 본다(아이·부모님 배려)
 const MAX_MS = 20000;
@@ -10,30 +9,39 @@ export interface MicEvents {
   onPress(): void;
   onPartial(text: string): void;
   onFinal(text: string): void;
+  /** 실시간 통역 중 한 문장이 끝날 때 */
+  onSegment(text: string): void;
   onProblem(message: string): void;
 }
 
-/** 누르는 동안 듣고, 떼면 번역. 짧게 톡 누르면 다시 누를 때까지 듣는다. */
-export function mountMic(speech: SpeechService, ev: MicEvents) {
-  const btn = $<HTMLButtonElement>('mic'), label = btn.querySelector('span')!;
+/** 누르는 동안 듣고, 떼면 번역. 짧게 톡 누르면 실시간 통역: 다시 누를 때까지 문장마다 번역한다. */
+export function mountMic(btn: HTMLButtonElement, side: () => LanguagePack, speech: SpeechService, ev: MicEvents) {
+  const label = btn.querySelector('span')!, name = btn.querySelector('b')!;
   let session: STTSession | null = null;
   let phase: 'idle' | 'starting' | 'on' | 'closing' = 'idle';
   let downAt = 0, latched = false, releaseWanted = false, timer = 0;
 
   const draw = (s?: STTState) => {
     btn.dataset.s = s ?? '';
-    label.textContent = !s ? state.from.ui.holdToTalk
+    name.textContent = side().label;
+    btn.lang = side().locale;
+    btn.parentElement!.classList.toggle('busy', !!s);
+    label.textContent = !s ? side().ui.holdToTalk
       : s === 'preparing' ? '준비 중…'
       : s === 'recognizing' ? '알아듣는 중…'
-      : latched ? '듣고 있어요 · 다시 누르면 끝' : '듣고 있어요 · 떼면 번역';
+      : latched ? '실시간 통역 중 · 누르면 끝' : '듣는 중 · 떼면 번역';
   };
   const reset = () => { clearTimeout(timer); session = null; phase = 'idle'; latched = releaseWanted = false; draw(); };
 
   const begin = async () => {
     phase = 'starting';
+    const other = state.from.code === side().code ? null : state.from.code;
+    if (other) state.set(side().code, other);
     ev.onPress();
     try {
-      session = await speech.start(state.from, {
+      session = await speech.start(side(), {
+        continuous: () => latched,
+        onSegment: (t) => { if (phase !== 'idle') ev.onSegment(t); },
         onState: (s) => { if (phase !== 'idle') draw(s); },
         onPartial: (t) => { if (phase === 'on' || phase === 'closing') ev.onPartial(t); },
       });
@@ -43,7 +51,8 @@ export function mountMic(speech: SpeechService, ev: MicEvents) {
         reset();
         return ev.onProblem('마이크가 준비됐습니다. 다시 누르고 말해 주세요.');
       }
-      timer = window.setTimeout(finish, MAX_MS);
+      if (latched) draw('listening');
+      else timer = window.setTimeout(finish, MAX_MS);
     } catch (e) {
       reset();
       const m = e instanceof Error ? `${e.name} ${e.message}` : String(e);
@@ -56,11 +65,12 @@ export function mountMic(speech: SpeechService, ev: MicEvents) {
     if (phase !== 'on' || !session) return;
     phase = 'closing';
     clearTimeout(timer);
-    const s = session;
+    const s = session, live = latched;
     try {
       const text = await s.stop();
       reset();
-      text ? ev.onFinal(text) : ev.onProblem('잘 못 들었습니다. 버튼이 빨간색일 때 말해 주세요.');
+      if (text) ev.onFinal(text);
+      else if (!live) ev.onProblem('잘 못 들었습니다. 버튼이 빨간색일 때 말해 주세요.');
     } catch (e) {
       console.warn('음성 인식 실패', e);
       reset();
@@ -77,7 +87,7 @@ export function mountMic(speech: SpeechService, ev: MicEvents) {
   const up = () => {
     if (phase !== 'starting' && phase !== 'on') return;
     if (latched) return;
-    if (performance.now() - downAt < TAP_MS) { latched = true; if (phase === 'on') draw('listening'); return; }
+    if (performance.now() - downAt < TAP_MS) { latched = true; clearTimeout(timer); if (phase === 'on') draw('listening'); return; }
     if (phase === 'starting') { releaseWanted = true; return; }
     void finish();
   };

@@ -1,0 +1,19 @@
+{
+  "code": "id",
+  "locale": "id-ID",
+  "label": "Indonesia",
+  "enabled": true,
+  "rtl": false,
+  "speechModelId": "",
+  "offlinePackUrl": "packs/id/manifest.json",
+  "phrasebookPath": "phrasebooks/id.json",
+  "scriptPattern": "[A-Za-z]",
+  "emergency": { "number": "112", "label": "긴급전화 112 (경찰 110 · 구급 119)" },
+  "colloquial": {
+    "nggak": "tidak", "enggak": "tidak", "gak": "tidak", "ga": "tidak", "ngga": "tidak", "ndak": "tidak", "tak": "tidak",
+    "udah": "sudah", "udh": "sudah", "aja": "saja", "gimana": "bagaimana", "kalo": "kalau", "dimana": "di mana", "kemana": "ke mana",
+    "pake": "pakai", "bikin": "membuat", "ngapain": "melakukan apa", "gede": "besar", "banget": "sekali", "bgt": "sekali", "cuma": "hanya",
+    "nanya": "bertanya", "makasih": "terima kasih", "trims": "terima kasih", "silahkan": "silakan", "gapapa": "tidak apa-apa", "entar": "nanti", "ntar": "nanti"
+  },
+  "ui": { "holdToTalk": "Tekan & bicara", "speak": "Dengarkan" }
+}
