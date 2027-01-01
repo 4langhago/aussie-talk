@@ -64,8 +64,8 @@ export function mountTopBar(onCloudChange: () => void) {
     return h('div', { className: 'pack' },
       h('label', { className: 'toggle flat' }, '인터넷이 될 때 온라인 번역 쓰기', on),
       h('small', {}, '켜면 입력한 문장이 번역 서비스(MyMemory, 키를 넣으면 Google Gemini)로 전송됩니다. 민감한 내용은 끄고 쓰세요.'),
-      h('details', { open: false }, h('summary', {}, `고급 번역 (Gemini)${geminiKey.get() ? ' · 사용 중' : ''}`),
-        h('small', {}, '대화 흐름을 이해해 더 자연스럽게 번역합니다. ', h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener' }, 'Google AI Studio'), '에서 키를 만들어 붙여넣으세요.'),
+      h('details', { open: !geminiKey.get() }, h('summary', {}, `번역 품질 높이기 (Gemini)${geminiKey.get() ? ' · 사용 중' : ''}`),
+        h('small', {}, '앞뒤 대화를 보고 번역해 기본 번역보다 자연스럽습니다. ', h('a', { href: 'https://aistudio.google.com/apikey', target: '_blank', rel: 'noopener' }, 'Google AI Studio'), '에서 키를 만들어 붙여넣으세요.'),
         key, save, msg,
         !!geminiKey.get() && h('button', { type: 'button', className: 'plain', onclick: () => { geminiKey.set(''); onCloudChange(); drawSheet(); } }, '키 삭제')));
   };
@@ -77,7 +77,7 @@ export function mountTopBar(onCloudChange: () => void) {
       cloudBox(),
       h('h2', { className: 'next' }, `오프라인 준비 (${state.from.label} ↔ ${state.to.label})`),
       (iosBrowser && h('p', { className: 'note' }, '아이폰은 먼저 공유 버튼에서 "홈 화면에 추가"를 하고, 홈 화면 아이콘으로 연 뒤 받으세요. Safari에서 받은 팩은 홈 화면 앱과 따로 저장됩니다.')) || '',
-      pack('text', '번역팩', '인터넷 없이 모든 문장을 번역합니다.'),
+      pack('text', '번역팩', '인터넷이 없을 때 쓰는 비상용입니다. 뜻이 틀릴 수 있으니 짧게 말해 주세요.'),
       pack('voice', '음성팩', [state.from, state.to].some((l) => !l.speechModelId) ? `인터넷 없이 ${[state.from, state.to].filter((l) => l.speechModelId).map((l) => l.label).join(', ')}만 알아듣습니다. ${[state.from, state.to].filter((l) => !l.speechModelId).map((l) => l.label).join(', ')} 말소리는 인터넷이 필요합니다.` : '인터넷 없이 두 언어의 말소리를 알아듣습니다.'),
       h('label', { className: 'toggle' }, '누르고 말한 뒤 번역 읽어주기', auto),
       h('div', { className: 'sheet-end' },

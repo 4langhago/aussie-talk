@@ -6,7 +6,7 @@ import { HOME, state } from './state';
 import { iosBrowser, mb } from './top-bar';
 import { $, h } from './dom';
 
-const LABEL = { phrasebook: '여행 문장집', cache: '저장된 번역', neural: '기기에서 번역', cloud: '온라인 번역' } as const;
+const LABEL = { phrasebook: '여행 문장집', cache: '저장된 번역', neural: '기기 번역(참고용)', cloud: '온라인 번역' } as const;
 /** 자동 번역이 틀리면 위험한 말 */
 const HEALTH = /아파|아프|열이 |토했|토할|설사|배탈|알레르기|임신|피가|다쳤|숨을|숨쉬|혈압|당뇨|천식|처방|복용|약을|allerg|medicine|tablet|pill|dose|symptom|pregnan|blood/i;
 const KEEP = 60; // 화면에는 최근 대화만 둔다
@@ -49,7 +49,7 @@ export class TalkLog {
         const old = waiting && live ? el.querySelector('.out') : null;
         if (old) { old.classList.add('pending'); el.querySelector('.src')!.textContent = source; return; }
         el.replaceChildren(src,
-          h('p', { className: 'note' }, waiting ? '번역하는 중…'
+          h('p', { className: 'note' }, waiting ? (live ? '…' : '번역하는 중…')
             : r.suggestions.length ? '그대로 번역할 수 없어 비슷한 문장을 찾았습니다. 뜻이 맞는지 보고 고르세요.'
             : packStatus('text').ready ? '번역하지 못했습니다. 문장을 짧게 나눠 다시 입력해 주세요.'
             : r.online ? '온라인 번역을 지금 쓸 수 없고 번역팩도 없습니다. 왼쪽 위 상태를 눌러 번역팩을 받아 두세요.'

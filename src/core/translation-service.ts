@@ -2,13 +2,14 @@ import type { TranslateRequest, TranslationProvider, TranslationResult, Translat
 import { getCached, putCached } from './cache';
 import { ServiceError } from '../providers/cloud';
 import { runChain, withTimeout } from './fallback';
+import { lowMemory } from './memory';
 import { network } from './network';
 import { numbersKept } from './numbers';
 import { matchPieces, suggest } from './phrasebook';
 
 const CLOUD_TIMEOUT = 6500; // 서비스마다 3초씩, 기기 결과는 LOCAL_HOLD 뒤에 이미 보인다
 const LOCAL_HOLD = 900;
-const NEURAL_TIMEOUT = 15000; // 콜드 스타트(모델 올리기) 포함. 그동안 추천 문장이 이미 떠 있다.
+const NEURAL_TIMEOUT = 30000; // 콜드 스타트(모델 올리기) 포함. 그동안 추천 문장이 이미 떠 있다.
 
 /**
  * 순서
@@ -45,6 +46,9 @@ export class DefaultTranslationService implements TranslationService {
     const suggestions = suggest(text, from, to);
     emit(cached ? { text: cached.text, provider: 'cache' } : { status: 'pending', suggestions });
 
+    // 폰에서는 입력 중 미리보기에 무거운 모델을 쓰지 않는다
+    if (req.live && lowMemory) return emit({ status: 'pending', suggestions: [] });
+
     const neural = { id: 'neural', ready: () => this.neural.isReady(from, to), timeoutMs: NEURAL_TIMEOUT,
       // 아는 문장은 문장집 번역을 쓰고, 모르는 문장만 모델에 맡긴다
       run: async (s: AbortSignal) => {
@@ -60,8 +64,9 @@ export class DefaultTranslationService implements TranslationService {
     try {
       if (cloudReady) {
         // 기기 모델도 함께 돌리되, 온라인 결과가 LOCAL_HOLD 안에 오면 그것만 보여 준다(엉뚱한 문장이 먼저 번쩍이지 않게).
-        const local = cached ? null : runChain([neural], signal).then((r) => r.value);
-        local?.catch(() => {});
+        // 폰에서는 온라인이 실패했을 때만 모델을 올린다.
+        const start = () => { const p = runChain([neural], signal).then((r) => r.value); p.catch(() => {}); return p; };
+        const local = cached || lowMemory ? null : start();
         let done = false;
         const hold = setTimeout(() => { local?.then((v) => { if (!done) emit({ text: v, provider: 'neural' }); }, () => {}); }, LOCAL_HOLD);
         try {
@@ -72,7 +77,7 @@ export class DefaultTranslationService implements TranslationService {
           if (signal?.aborted) throw e;
           if (!(e instanceof ServiceError)) network.reportFailure(); // 한도 초과 등은 오프라인이 아니다
           if (cached) return settled!;
-          const v = await local!;
+          const v = await (local ?? start());
           done = true;
           return save(v, 'neural');
         } finally { clearTimeout(hold); }
