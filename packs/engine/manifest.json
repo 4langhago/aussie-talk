@@ -1,0 +1,29 @@
+{
+ "version": "1",
+ "files": [
+  {
+   "name": "bergamot.wasm",
+   "group": "text",
+   "size": 5176286,
+   "parts": [
+    {
+     "url": "bergamot.wasm.08bacd12.bin",
+     "bytes": 1911726,
+     "sha256": "08bacd1263e87c88cc3ca228a7e6b573bb697fa35920e9fbd65c30325c1e698a"
+    }
+   ]
+  },
+  {
+   "name": "ort.wasm",
+   "group": "voice",
+   "size": 14848852,
+   "parts": [
+    {
+     "url": "ort.wasm.2e0732a6.bin",
+     "bytes": 3827372,
+     "sha256": "2e0732a6750e924213588bd80dafd60046625a73101c5fb3bdfdd7263a4efde9"
+    }
+   ]
+  }
+ ]
+}

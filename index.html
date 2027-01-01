@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>바로통역</title>
+<meta name="description" content="오프라인에서도 되는 한국어·영어·인도네시아어 여행 통역">
+<meta name="theme-color" content="#eef3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="바로통역">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+  <script type="module" crossorigin src="./assets/index-DQzExdRc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-zW8yVjSD.css">
+</head>
+<body>
+<!-- 화면 골격은 HTML 에 바로 있어 스크립트가 뜨기 전부터 입력할 수 있다 -->
+<header id="top">
+  <button id="badge" type="button"><i></i><span>확인 중</span></button>
+  <div id="direction"></div>
+</header>
+<main id="log" aria-live="polite"></main>
+<footer id="composer">
+  <nav id="chips" aria-label="상황별 문장"></nav>
+  <form id="form">
+    <textarea id="input" rows="1" autofocus autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="여기에 입력"></textarea>
+    <button id="send" type="submit" aria-label="번역 확정" hidden>↵</button>
+  </form>
+  <div id="mics">
+  <button class="mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21a1 1 0 1 0 2 0v-3.08A7 7 0 0 0 19 11Z"/></svg><b>한국어</b><span>누르고 말하기</span></button>
+  <button class="mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21a1 1 0 1 0 2 0v-3.08A7 7 0 0 0 19 11Z"/></svg><b>English</b><span>Hold to talk</span></button>
+  </div>
+</footer>
+<dialog id="sheet"></dialog>
+<dialog id="big"></dialog>
+</body>
+</html>

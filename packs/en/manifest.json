@@ -1,0 +1,51 @@
+{
+ "version": "1",
+ "files": [
+  {
+   "name": "moonshine-tiny-en.encoder",
+   "group": "voice",
+   "size": 13281600,
+   "parts": [
+    {
+     "url": "moonshine-tiny-en.encoder.ec3cd3c8.bin",
+     "bytes": 6004549,
+     "sha256": "ec3cd3c828e2c4ca1960a8f9a73fc225fc54cfd72d61b720c44aad8194068f88"
+    }
+   ]
+  },
+  {
+   "name": "moonshine-tiny-en.decoder",
+   "group": "voice",
+   "size": 30412256,
+   "parts": [
+    {
+     "url": "moonshine-tiny-en.decoder.1496f032.bin",
+     "bytes": 8388608,
+     "sha256": "1496f03254eddda25a5380da9535b384bdfc3a6832c6131d22bbbb65d6c67839"
+    },
+    {
+     "url": "moonshine-tiny-en.decoder.d7a448f0.bin",
+     "bytes": 8388608,
+     "sha256": "d7a448f0925fcc14f412b7105aff584bf4c053ba2ca4b886af5b1109a42dd720"
+    },
+    {
+     "url": "moonshine-tiny-en.decoder.b25b5fef.bin",
+     "bytes": 5495776,
+     "sha256": "b25b5fefcdb690ce4489c3a9b959c2527c115466c77fd00ca269496253372c00"
+    }
+   ]
+  },
+  {
+   "name": "moonshine-tiny-en.tokens",
+   "group": "voice",
+   "size": 549350,
+   "parts": [
+    {
+     "url": "moonshine-tiny-en.tokens.30a11742.bin",
+     "bytes": 227064,
+     "sha256": "30a1174258703a2e834b484230e8c35706d79110162873baadf3bdba70262062"
+    }
+   ]
+  }
+ ]
+}

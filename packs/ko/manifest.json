@@ -1,0 +1,180 @@
+{
+ "version": "1",
+ "files": [
+  {
+   "name": "mt-ko-en.model",
+   "group": "text",
+   "size": 43977787,
+   "parts": [
+    {
+     "url": "mt-ko-en.model.4d3fd8f3.bin",
+     "bytes": 8388608,
+     "sha256": "4d3fd8f3c4414fdbf83d68e9ec6abc1c6df374793ebb1b8c27e9a0f83a8b04e2"
+    },
+    {
+     "url": "mt-ko-en.model.66b065a5.bin",
+     "bytes": 8388608,
+     "sha256": "66b065a549f66383aa517cd7d23d8f57003b2e44d9ec7371d6c31055faba8087"
+    },
+    {
+     "url": "mt-ko-en.model.fa711270.bin",
+     "bytes": 8388608,
+     "sha256": "fa7112705bd5916161c4498ab85a33138e46b9fb7a213c163fc61868111f92b4"
+    },
+    {
+     "url": "mt-ko-en.model.d9a3db9b.bin",
+     "bytes": 6288166,
+     "sha256": "d9a3db9bda80ab819f4df1593afa83b9adae60e643cd8f358cbed94d5303c7eb"
+    }
+   ]
+  },
+  {
+   "name": "mt-ko-en.lex",
+   "group": "text",
+   "size": 8617516,
+   "parts": [
+    {
+     "url": "mt-ko-en.lex.cd3adc72.bin",
+     "bytes": 4187710,
+     "sha256": "cd3adc7240efbcd95261f248ed3ce26716503434a1cdb1b6ec1d5d14cacdae19"
+    }
+   ]
+  },
+  {
+   "name": "mt-ko-en.vocab",
+   "group": "text",
+   "size": 1410063,
+   "parts": [
+    {
+     "url": "mt-ko-en.vocab.d5b1519d.bin",
+     "bytes": 723633,
+     "sha256": "d5b1519d94bacbab2a66f5d7bba530d3f0ff9d51b259ee33f1ad0cf03483146c"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-ko.model",
+   "group": "text",
+   "size": 43849787,
+   "parts": [
+    {
+     "url": "mt-en-ko.model.fa369120.bin",
+     "bytes": 8388608,
+     "sha256": "fa369120fac5b3342426867ac72bb81d3376f98fb0c55bf93f46549ebd552e64"
+    },
+    {
+     "url": "mt-en-ko.model.a3a13307.bin",
+     "bytes": 8388608,
+     "sha256": "a3a13307021f0955e9cfd2cf7de78e36229e12469cdbcd93dd651b0426e37bb0"
+    },
+    {
+     "url": "mt-en-ko.model.fc2c1ab0.bin",
+     "bytes": 8388608,
+     "sha256": "fc2c1ab0be1859bca842e6023cc6b2454d06f8a17ed6dfebe93c564dda9c41b3"
+    },
+    {
+     "url": "mt-en-ko.model.7d299e4e.bin",
+     "bytes": 8133391,
+     "sha256": "7d299e4e0758c4a16acd90f9bc7c7fb2830379f1966a2829ad0ded24b9436f63"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-ko.lex",
+   "group": "text",
+   "size": 6449612,
+   "parts": [
+    {
+     "url": "mt-en-ko.lex.05014391.bin",
+     "bytes": 3328383,
+     "sha256": "050143917b837690119f3b96e0d228a5223892b03f2e5d992d3be513dd899547"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-ko.srcvocab",
+   "group": "text",
+   "size": 791280,
+   "parts": [
+    {
+     "url": "mt-en-ko.srcvocab.bf9c9288.bin",
+     "bytes": 421683,
+     "sha256": "bf9c92881d70d46a9110dd995b6d9cda7f93aa30832519704b9cb115f982b5a2"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-ko.trgvocab",
+   "group": "text",
+   "size": 815353,
+   "parts": [
+    {
+     "url": "mt-en-ko.trgvocab.fa1268f0.bin",
+     "bytes": 433113,
+     "sha256": "fa1268f0836fc74c7d9745457543c8577316930a6e0602661e2a1a92a6a13e4d"
+    }
+   ]
+  },
+  {
+   "name": "moonshine-tiny-ko.encoder",
+   "group": "voice",
+   "size": 13238176,
+   "parts": [
+    {
+     "url": "moonshine-tiny-ko.encoder.ae9d16d3.bin",
+     "bytes": 8388608,
+     "sha256": "ae9d16d355250aa6e12298aea2e44b9fa13e52cccbed1015578790293991a855"
+    },
+    {
+     "url": "moonshine-tiny-ko.encoder.0b982c9d.bin",
+     "bytes": 2612224,
+     "sha256": "0b982c9db6268323988788553a2112c016471c6cd82833a1e8ed5790948314c4"
+    }
+   ]
+  },
+  {
+   "name": "moonshine-tiny-ko.decoder",
+   "group": "voice",
+   "size": 58327336,
+   "parts": [
+    {
+     "url": "moonshine-tiny-ko.decoder.77580102.bin",
+     "bytes": 8388608,
+     "sha256": "775801027e285e7a1bfa6adf224727875d1c90042507244258bcc2a0a159f9c5"
+    },
+    {
+     "url": "moonshine-tiny-ko.decoder.8f55e6c0.bin",
+     "bytes": 8388608,
+     "sha256": "8f55e6c09f06663bd610395befe6c38bdf723a3fc0ee1a87765e534f574efad2"
+    },
+    {
+     "url": "moonshine-tiny-ko.decoder.250177fa.bin",
+     "bytes": 8388608,
+     "sha256": "250177fa613e1cc54e70a9f3bd8a5034bfc979b171f7baa72dbf9792c0058436"
+    },
+    {
+     "url": "moonshine-tiny-ko.decoder.6270488a.bin",
+     "bytes": 8388608,
+     "sha256": "6270488a6d994c5fc1ea9804a60b5d26e1a3dcdbf5c10133b52c2ddc73ffca3b"
+    },
+    {
+     "url": "moonshine-tiny-ko.decoder.2dee5c37.bin",
+     "bytes": 3366181,
+     "sha256": "2dee5c37c4a8eaa1258e3c5f8ebd1941b4c7da8f99e745dffe1829949618f242"
+    }
+   ]
+  },
+  {
+   "name": "moonshine-tiny-ko.tokens",
+   "group": "voice",
+   "size": 549350,
+   "parts": [
+    {
+     "url": "moonshine-tiny-ko.tokens.30a11742.bin",
+     "bytes": 227064,
+     "sha256": "30a1174258703a2e834b484230e8c35706d79110162873baadf3bdba70262062"
+    }
+   ]
+  }
+ ]
+}

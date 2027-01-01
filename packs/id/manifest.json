@@ -1,0 +1,87 @@
+{
+ "version": "1",
+ "files": [
+  {
+   "name": "mt-en-id.model",
+   "group": "text",
+   "size": 17141051,
+   "parts": [
+    {
+     "url": "mt-en-id.model.d5609215.bin",
+     "bytes": 8388608,
+     "sha256": "d5609215e77862d824ce5c20720c47fab47d3f2de7e68add29f03228c138101e"
+    },
+    {
+     "url": "mt-en-id.model.df25d8a7.bin",
+     "bytes": 3840085,
+     "sha256": "df25d8a75e5bc23baae9c7f462d54d0b3dae9aba8ae902e16bb152bf564344a2"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-id.lex",
+   "group": "text",
+   "size": 3515428,
+   "parts": [
+    {
+     "url": "mt-en-id.lex.a8898a6b.bin",
+     "bytes": 1671387,
+     "sha256": "a8898a6b87626f67c10247469559e58de6ba2b29274f8c51b62e917a33248129"
+    }
+   ]
+  },
+  {
+   "name": "mt-en-id.vocab",
+   "group": "text",
+   "size": 773211,
+   "parts": [
+    {
+     "url": "mt-en-id.vocab.9ed5bec1.bin",
+     "bytes": 397695,
+     "sha256": "9ed5bec137b2cee4f74520b716f6ee54ed8fa65df20a80121db8ac448b297c9e"
+    }
+   ]
+  },
+  {
+   "name": "mt-id-en.model",
+   "group": "text",
+   "size": 17141051,
+   "parts": [
+    {
+     "url": "mt-id-en.model.f162c84a.bin",
+     "bytes": 8388608,
+     "sha256": "f162c84a733b29f0312f3d2cf2347c7ebce293048b81ae287ec0e9015611c840"
+    },
+    {
+     "url": "mt-id-en.model.be2b0620.bin",
+     "bytes": 4434386,
+     "sha256": "be2b06204a28e8d2f42cc740244394f5b7c17537471676ef593db5f98fff39d4"
+    }
+   ]
+  },
+  {
+   "name": "mt-id-en.lex",
+   "group": "text",
+   "size": 4050348,
+   "parts": [
+    {
+     "url": "mt-id-en.lex.c46e02e7.bin",
+     "bytes": 1760709,
+     "sha256": "c46e02e79aa0eb8c19e9bd868916c0ac76c706259d1a2f0004b20e96bd892169"
+    }
+   ]
+  },
+  {
+   "name": "mt-id-en.vocab",
+   "group": "text",
+   "size": 772941,
+   "parts": [
+    {
+     "url": "mt-id-en.vocab.7b9a780e.bin",
+     "bytes": 398004,
+     "sha256": "7b9a780eb4704f987ba996098d29bde39d3a167592d2320843a85b371cc70c59"
+    }
+   ]
+  }
+ ]
+}
